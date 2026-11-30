@@ -2,7 +2,7 @@
 
 Status: agreed voice-first workflow and approved Notes editorial umbrella. The private Notion project workspace, Idea Inbox, Living Creative Direction, and Session Synopses are created and accessible to ChatGPT. The Idea Inbox fields were verified on 2026-11-03. There is no automatic synchronization or publication.
 
-Updated 2026-11-17.
+Updated 2026-11-30.
 
 ## Editorial promise
 
@@ -45,7 +45,7 @@ Professional work follows the same formats and standards:
 
 Do not relabel professional Notes as portfolio entries or “case studies” by default. Be precise about contribution, collaborators, evidence, uncertainty, and supported results. The format follows the material rather than its professional or personal subject.
 
-Magnolia Cremations is the likely first professional Deep Note or Experiment. Its title, exact format, copy, design, and publication are not approved. This guide does not supply or imply those decisions.
+The Magnolia Deep Note reading design was visually accepted in draft [PR #15](https://github.com/JLyve/personal-website/pull/15). Its article copy, metadata, claims, and publication remain pending.
 
 ## Voice-first process
 
@@ -155,7 +155,7 @@ For every publicly approved Note, confirm:
 - author attribution;
 - initial publication date;
 - updated date only for meaningful changes;
-- approved text;
+- approved text, including any optional Marginalia;
 - appropriate topics and format;
 - unique SEO title and meta description;
 - correct canonical URL;
@@ -170,11 +170,15 @@ Cite external sources when they provide necessary support. Link related content 
 
 ## Website implementation boundary
 
-The current Astro theme uses `src/content/blog/` and `/blog/` for public Notes. The public label “Notes” does not by itself approve a URL migration; decide any URL scheme and redirects separately.
+The November 30, 2026 implementation preview uses `src/content/blog/` and the existing `/blog/` routes. It retires Projects as a separate content type and destination under PR #14. Use Notes for professional work and keep Reading and About separate. The proposed About wording and link are labeled for review in the preview.
 
-The approved target architecture retires Projects as a separate public content type and destination. The current implementation still contains the Projects navigation item, `/projects/` route, `projects` collection and homepage loading, and the About link. Their removal is awaiting a future reviewed implementation pull request. Until then, do not add new project entries or describe the migration as complete.
+### Optional Marginalia
 
-Reading and About remain separate experiences. Professional work belongs in Notes, but this decision does not invent replacement About copy, a replacement About link, a Magnolia title, a page design, or publication approval.
+Add `marginalia` as an optional plain-text field in a Note's YAML frontmatter when the author supplies and approves an annotation. Omit the field when there is no approved annotation. A short aside or follow-up question fits the inline reveal. Keep essential reading context in the Note itself. The site has no automatic annotation generation.
+
+The collection displays the annotation in a native disclosure that starts closed and uses the same behavior across all three formats. Only the revealed text uses Reenie Beanie by James Grieshaber. The self-hosted Latin WOFF2 comes from Fontsource 5.3.0 and is accompanied by its [SIL Open Font License 1.1](../public/fonts/reenie-beanie/OFL.txt).
+
+The implementation preview uses explicitly labeled neutral fixtures outside the Markdown collection. They never generate article routes. Normal builds omit the fixtures. Magnolia remains in its own editorial review pull request.
 
 Draft material must not appear in generated production pages, the sitemap, site search, or feeds.
 

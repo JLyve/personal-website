@@ -5,7 +5,6 @@ const relativePath = currentPath.replace(base.slice(0, -1), '') || '/';
 
 const links = [
   { label: 'Notes', href: `${base}blog/`, active: relativePath.startsWith('/blog') },
-  { label: 'Projects', href: `${base}projects/`, active: relativePath.startsWith('/projects') },
   { label: 'About', href: `${base}about/`, active: relativePath.startsWith('/about') },
 ];
 ---

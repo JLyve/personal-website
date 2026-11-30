@@ -30,6 +30,7 @@ const noteBase = z.object({
   heroImage: z.string().optional(),
   tags: z.array(nonEmptyString).optional(),
   homepage: z.enum(['featured', 'supporting']).optional(),
+  marginalia: nonEmptyString.optional(),
 });
 
 const noteSchema = z.discriminatedUnion('status', [
@@ -59,19 +60,4 @@ const blog = defineCollection({
   schema: noteSchema,
 });
 
-const projects = defineCollection({
-  loader: editorialLoader('projects', './src/content/projects'),
-  schema: z.object({
-    status: z.enum(['draft', 'published']),
-    title: nonEmptyString,
-    description: nonEmptyString,
-    image: z.string().optional(),
-    link: z.string().optional(),
-    github: z.string().optional(),
-    tags: z.array(nonEmptyString).optional(),
-    featured: z.boolean().default(false),
-    homepage: z.enum(['featured', 'supporting']).optional(),
-  }),
-});
-
-export const collections = { blog, projects };
+export const collections = { blog };

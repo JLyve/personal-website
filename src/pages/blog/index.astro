@@ -1,89 +1,224 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Navigation from '../../components/Navigation.astro';
-import ProvisionalEmptyState from '../../components/ProvisionalEmptyState.astro';
-import EditorialCard from '../../components/EditorialCard.astro';
+import NoteCollectionEntry from '../../components/NoteCollectionEntry.astro';
 import { getPublishedNotes } from '../../utils/content';
+import { notesReviewEnabled } from '../../utils/notesReview';
 
 const base = import.meta.env.BASE_URL;
-const allBlogPosts = await getPublishedNotes();
-const sortedPosts = allBlogPosts.sort((a, b) =>
-  b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
-);
+const notes = (await getPublishedNotes())
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .map(({ id, data }) => ({
+    format: data.format,
+    title: data.title,
+    description: data.description,
+    date: data.pubDate,
+    href: `${base}blog/${id}/`,
+    marginalia: data.marginalia,
+  }));
+
+const entries = notesReviewEnabled
+  ? (await import('../../fixtures/notesReview')).notesReviewEntries
+  : notes;
+const formats = [
+  { value: 'Field Note', label: 'Field Notes' },
+  { value: 'Deep Note', label: 'Deep Notes' },
+  { value: 'Experiment', label: 'Experiments' },
+].filter(({ value }) => entries.some(({ format }) => format === value));
 ---
 
-<BaseLayout
-  editorial
-  title={sortedPosts.length === 0 ? 'Notes — Structure preview' : 'Notes'}
-  description={sortedPosts.length === 0
-    ? 'A provisional Notes index. No articles or private drafts are published here.'
-    : 'Published Notes from the Curiosity Engine.'}
->
+<BaseLayout editorial title="Notes" description="Notes from Not Entirely Unrelated by Jason Lyvers.">
   <Navigation />
-  {sortedPosts.length === 0 ? (
-    <ProvisionalEmptyState
-      eyebrow="Notes · Structure preview"
-      title="Notes will begin here."
-      description="This provisional index is ready for approved Notes. No articles, private drafts, or Idea Inbox material are published here."
-      statusTitle="No Notes are published."
-      statusDescription="The original Darkness demo articles have been removed. Future entries will appear only after their content and publication details are approved."
-      structureLabel="Planned editorial formats"
-      structureItems={['Field Note', 'Deep Note', 'Experiment']}
-    />
-  ) : (
-    <main class="published-index">
-      <header>
-        <p>Notes</p>
-        <h1>Ideas worth returning to.</h1>
-      </header>
-      <div class="published-grid">
-        {sortedPosts.map((post) => (
-          <EditorialCard
-            kind={post.data.format ?? 'Note'}
-            title={post.data.title}
-            description={post.data.description}
-            href={`${base}blog/${post.id}/`}
-            action="Read Note"
-          />
-        ))}
-      </div>
-    </main>
-  )}
+  <main class="notes-page">
+    <header class="intro">
+      <h1>Ideas worth returning to.</h1>
+      <p>Observations, rabbit holes, experiments, and things I haven't quite figured out yet.</p>
+    </header>
+
+    <notes-collection>
+      {notesReviewEnabled && (
+        <p class="review-label">Review fixtures. These sample entries demonstrate the layout and Marginalia.</p>
+      )}
+      {formats.length > 1 && (
+        <nav aria-label="Filter Notes by format" hidden>
+          <button type="button" data-format="all" aria-pressed="true">All Notes</button>
+          {formats.map(({ value, label }) => (
+            <button type="button" data-format={value} aria-pressed="false">{label}</button>
+          ))}
+        </nav>
+      )}
+
+      {entries.length > 0 ? (
+        <ul class="entries" role="list">
+          {entries.map((entry) => (
+            <li data-note-format={entry.format}>
+              <NoteCollectionEntry {...entry} />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="empty-state">No Notes have been published yet.</p>
+      )}
+      {formats.length > 1 && <p class="filter-status" role="status"></p>}
+    </notes-collection>
+  </main>
 </BaseLayout>
 
-<style>
-  .published-index {
-    width: min(100% - 2rem, 1180px);
-    min-height: calc(100svh - 108px);
-    margin-inline: auto;
-    padding: clamp(8rem, 15vh, 9.5rem) 0 clamp(3.5rem, 7vw, 5.5rem);
+<script>
+  class NotesCollection extends HTMLElement {
+    connectedCallback() {
+      const filters = this.querySelector('nav');
+      const status = this.querySelector('[role="status"]');
+      if (!filters || !status) return;
+
+      const buttons = Array.from(filters.querySelectorAll('button'));
+      const entries = this.querySelectorAll<HTMLLIElement>('[data-note-format]');
+
+      filters.onclick = (event) => {
+        const button = event.target;
+        if (!(button instanceof HTMLButtonElement) || button.getAttribute('aria-pressed') === 'true') return;
+
+        for (const filter of buttons) {
+          filter.setAttribute('aria-pressed', String(filter === button));
+        }
+
+        let shown = 0;
+        for (const entry of entries) {
+          entry.hidden = button.dataset.format !== 'all' && entry.dataset.noteFormat !== button.dataset.format;
+          if (!entry.hidden) shown += 1;
+        }
+        status.textContent = `${button.textContent?.trim()}: ${shown} ${shown === 1 ? 'entry' : 'entries'} shown.`;
+      };
+      filters.hidden = false;
+    }
   }
 
-  header > p {
-    margin: 0 0 1.2rem;
-    color: #c4a16d;
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.17em;
-    text-transform: uppercase;
+  if (!customElements.get('notes-collection')) {
+    customElements.define('notes-collection', NotesCollection);
+  }
+</script>
+
+<style>
+  .notes-page {
+    --notes-gold: #c7a26c;
+    width: min(100% - 3rem, 1000px);
+    min-height: 100svh;
+    margin-inline: auto;
+    padding: clamp(8rem, 15vh, 9.5rem) 0 clamp(3.5rem, 7vw, 5.5rem);
+    color: var(--color-text);
+    font-family: var(--font-body);
   }
 
   h1 {
     max-width: 13ch;
     margin: 0;
     color: var(--color-text);
-    font-family: 'Newsreader', Georgia, serif;
-    font-size: clamp(3.5rem, 8vw, 6.5rem);
-    font-weight: 300;
+    font: 300 clamp(3.5rem, 8vw, 6.5rem)/0.94 var(--font-heading);
     letter-spacing: -0.045em;
-    line-height: 0.94;
     text-wrap: balance;
   }
 
-  .published-grid {
-    margin-top: clamp(3rem, 6vw, 5rem);
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-    gap: 1rem;
+  .intro p {
+    max-width: 58ch;
+    margin-top: 1.1rem;
+    color: var(--color-text-dim);
+    font-size: clamp(0.98rem, 1.4vw, 1.08rem);
+    line-height: 1.75;
+  }
+
+  notes-collection {
+    display: block;
+    margin-top: clamp(3.25rem, 8vw, 5.5rem);
+  }
+
+  .review-label {
+    margin-bottom: 0.5rem;
+    color: #ad9d88;
+    font-size: 0.76rem;
+    line-height: 1.6;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: clamp(0.9rem, 3.2vw, 2rem);
+  }
+
+  nav[hidden] {
+    display: none;
+  }
+
+  nav button {
+    position: relative;
+    min-height: 44px;
+    padding: 0.25rem 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--color-text-dim);
+    cursor: pointer;
+    font: 600 0.85rem/1.25 var(--font-body);
+    scroll-margin-top: 6rem;
+  }
+
+  nav button[aria-pressed='true'],
+  nav button:hover,
+  nav button:focus-visible {
+    color: var(--color-text);
+  }
+
+  nav button[aria-pressed='true']::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: var(--notes-gold);
+  }
+
+  .entries, .empty-state {
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  .entries {
+    list-style: none;
+    padding: 0;
+  }
+
+  .entries > li {
+    border-block-end: 1px solid var(--color-border);
+  }
+
+  .empty-state {
+    padding-block: 1.9rem;
+    color: var(--color-text-dim);
+    line-height: 1.7;
+  }
+
+  .filter-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 540px) {
+    .notes-page {
+      width: calc(100% - 2rem);
+      padding-top: 7.5rem;
+    }
+
+    h1 {
+      font-size: clamp(3.15rem, 12.5vw, 4.65rem);
+    }
+
+    nav {
+      column-gap: clamp(0.65rem, 3vw, 1rem);
+    }
+
+    nav button {
+      font-size: 0.78rem;
+    }
   }
 </style>
