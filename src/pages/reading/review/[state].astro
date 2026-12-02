@@ -1,0 +1,61 @@
+---
+import ReadingCollection from '../../../components/ReadingCollection.astro';
+import ReadingLayout from '../../../layouts/ReadingLayout.astro';
+import { getReadingEntries, hasReadingPage, type ReadingEntry } from '../../../utils/reading';
+import { readingReviewEnabled } from '../../../utils/readingReview';
+
+export async function getStaticPaths() {
+  if (!readingReviewEnabled) return [];
+
+  const entries = await getReadingEntries();
+  return [
+    { params: { state: 'empty' }, props: { review: 'empty' as const, entries: [] } },
+    { params: { state: 'sparse' }, props: {
+      review: 'sparse' as const,
+      entries: entries.filter((entry) => !hasReadingPage(entry)).slice(0, 1),
+    } },
+    { params: { state: 'sources' }, props: { review: 'sources' as const, entries: [] } },
+  ];
+}
+
+interface Props {
+  review: 'empty' | 'sparse' | 'sources';
+  entries: ReadingEntry[];
+}
+
+const { review, entries } = Astro.props;
+---
+
+{review === 'sources' ? (
+  <ReadingLayout title="Fictional sources | Reading preview" description="Sample passages written for the Reading review.">
+    <div class="reading-prose">
+      <a class="reading-link" href={`${import.meta.env.BASE_URL}reading/`}>← Back to Reading</a>
+      <h1>Fictional sources</h1>
+      <p>These sample passages were written for the Reading preview.</p>
+      <section id="the-shape-of-a-detour">
+        <h2>The Shape of a Detour</h2>
+        <p>A path can be direct or indirect only in relation to a destination. On a walk without one, the long way may be the only way that makes sense.</p>
+      </section>
+      <section id="what-the-bench-faces">
+        <h2>What the Bench Faces</h2>
+        <p>The benches by the station all face the platforms. On the other side of the tracks, two benches face each other. One arrangement gives waiting people something to watch. The other gives them a chance to talk.</p>
+      </section>
+      <section id="a-map-of-small-sounds">
+        <h2>A Map of Small Sounds</h2>
+        <p>On the map, I wrote down the sound of the bakery vent instead of the bakery’s name. By late afternoon the vent went quiet, and the street had a different landmark.</p>
+      </section>
+    </div>
+  </ReadingLayout>
+) : <ReadingCollection entries={entries} review={review} />}
+
+<style>
+  section {
+    scroll-margin-top: 6rem;
+  }
+
+  h1 {
+    font: 300 clamp(2.8rem, 7vw, 5.25rem)/1 var(--font-heading);
+    color: var(--color-text);
+    margin-block: 1.5rem 1rem;
+  }
+</style>

@@ -180,6 +180,28 @@ Magnolia Cremations is the likely first professional Deep Note or Experiment. It
 | `astro.config.mjs` | The main Astro settings, including the public website address. |
 | `dist/` | Generated production files. Codex creates this folder during a test build. It should not be edited by hand or saved to GitHub. |
 
+## Reading preview and content files
+
+The annotated Reading journal is approved for implementation preview. Cloudflare Pages serves the populated preview at `/reading/`, a complete commentary page at `/reading/the-shape-of-a-detour/`, and comparison views at `/reading/review/empty/` and `/reading/review/sparse/`. The shared navigation adds Reading on the review branch. The final heading, curation, ordering, and public navigation release require owner review.
+
+For approved content, keep one Markdown file per source in `src/content/reading/`. Use these frontmatter fields:
+
+- `status` is `draft` or `published`. Keep private drafts outside GitHub. Only `published` entries can appear in generated pages.
+- `sourceType` is `Book`, `Article`, `Essay`, `Research paper`, or `Other`. Add the source `title`, optional `sourceCredit` for the author or publication, and an HTTPS or HTTP `sourceUrl`.
+- `readingStatus` is `exploring` or `completed`. The collection labels work in progress. `dateAdded` temporarily sorts entries newest first, then by slug for ties.
+- `introduction` and `reflection` are concise plain text. An empty Markdown body makes a standalone entry. Add a body to create a full page, which reuses the same frontmatter and renders the additional commentary.
+- Optional `image.file` points to an approved repository-local image beside the Markdown. Set `image.alt` to a useful description, or an empty string if the title and credit already convey its purpose. Astro generates responsive WebP widths for the static Cloudflare deployment. Keep Reading fixtures and their original placeholder cover out of `public/`.
+
+The loader uses `src/fixtures/reading/` only when Pages sets `CF_PAGES=1` and `CF_PAGES_BRANCH=preview/reading-journal`. The review-only routes use the same guard. On normal builds the collection loads published Reading files and displays its empty state when there are none. The review build uses a local fictional source sheet to demonstrate source access. Keep `SITE_INDEXING_ENABLED = false`.
+
+To reproduce the branch preview in Codex Cloud, run:
+
+```sh
+CF_PAGES=1 CF_PAGES_BRANCH=preview/reading-journal npm run build
+npm run check:search
+npm run preview
+```
+
 ## How Codex makes and saves changes
 
 The owner can describe a change in ordinary language. For example:

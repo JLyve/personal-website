@@ -1,0 +1,132 @@
+.reading-shell {
+  --reading-gold: #d6b477;
+  width: min(100% - 3rem, 53rem);
+  min-height: 100svh;
+  margin-inline: auto;
+  padding-block: clamp(7.75rem, 14vh, 9.5rem) clamp(3.5rem, 8vw, 7rem);
+  font-family: var(--font-body);
+  overflow-wrap: anywhere;
+}
+
+.reading-kicker {
+  margin: 0 0 0.65rem;
+  color: var(--reading-gold);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.reading-status {
+  color: var(--color-text-dim);
+  font-size: 0.81rem;
+  letter-spacing: 0.025em;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.reading-status span {
+  margin-inline: 0.35em;
+}
+
+.reading-source-title {
+  margin: 0;
+  color: var(--color-text);
+  font: 400 clamp(2rem, 4.4vw, 3.15rem)/1.04 var(--font-heading);
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+.reading-credit {
+  margin-top: 0.45rem;
+  color: var(--color-text-dim);
+  font-size: 0.89rem;
+}
+
+.reading-introduction {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--color-text-dim);
+  line-height: 1.75;
+}
+
+.reading-reflection {
+  max-width: 39ch;
+  margin: 1.2rem 0 0.5rem;
+  padding-inline-start: clamp(0.85rem, 2.5vw, 1.4rem);
+  border-inline-start: 1px solid #886b44;
+  color: #eddbc0;
+  font: italic 400 clamp(1.28rem, 2.35vw, 1.58rem)/1.38 var(--font-heading);
+}
+
+.reading-review-label {
+  margin-top: 1.15rem;
+  color: var(--reading-gold);
+  font-size: 0.78rem;
+}
+
+.reading-link, .reading-prose a {
+  color: var(--reading-gold);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.reading-link {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.reading-link:hover, .reading-prose a:hover {
+  color: var(--color-text);
+}
+
+.reading-prose {
+  color: var(--color-text-dim);
+  line-height: 1.8;
+}
+
+.reading-prose h2, .reading-prose h3 {
+  margin: 2.4rem 0 0.75rem;
+  color: var(--reading-gold);
+  font: 400 clamp(1.7rem, 3.5vw, 2.35rem)/1.12 var(--font-heading);
+}
+
+.reading-prose h3 {
+  font-size: 1.6rem;
+}
+
+.reading-prose p + p {
+  margin-top: 1.15rem;
+}
+
+.reading-prose ul, .reading-prose ol, .reading-prose blockquote {
+  margin-block: 1.15rem;
+  padding-inline-start: 1.5rem;
+}
+
+.reading-prose blockquote {
+  border-inline-start: 1px solid var(--color-border);
+}
+
+.reading-prose pre {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 1rem;
+  background: var(--color-bg-darker);
+}
+
+.reading-prose img {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 380px) {
+  .reading-shell {
+    width: calc(100% - 2rem);
+  }
+}

@@ -1,0 +1,19 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Navigation from '../components/Navigation.astro';
+import '../styles/reading.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<BaseLayout editorial title={title} description={description}>
+  <Navigation />
+  <main class="reading-shell">
+    <slot />
+  </main>
+</BaseLayout>

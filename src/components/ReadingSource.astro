@@ -1,0 +1,21 @@
+---
+import type { ReadingEntry } from '../utils/reading';
+
+interface Props {
+  source: ReadingEntry['data'];
+  heading?: 'h1' | 'h2';
+}
+
+const { source, heading: Heading = 'h2' } = Astro.props;
+---
+
+<header>
+  <p class="reading-kicker">
+    {source.sourceType}
+    {source.readingStatus === 'exploring' && (
+      <span class="reading-status"><span aria-hidden="true">·</span> Currently exploring</span>
+    )}
+  </p>
+  <Heading class="reading-source-title">{source.title}</Heading>
+  {source.sourceCredit && <p class="reading-credit">{source.sourceCredit}</p>}
+</header>

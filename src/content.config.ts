@@ -2,6 +2,7 @@ import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import { existsSync, readdirSync } from 'node:fs';
 import { glob, type Loader } from 'astro/loaders';
+import { readingReviewEnabled } from './utils/readingReview';
 
 const hasMarkdownFiles = (base: string) =>
   existsSync(base) &&
@@ -59,6 +60,28 @@ const blog = defineCollection({
   schema: noteSchema,
 });
 
+const readingSource = z.url({ protocol: /^https?$/ });
+const reading = defineCollection({
+  loader: editorialLoader('reading', readingReviewEnabled ? './src/fixtures/reading' : './src/content/reading'),
+  schema: ({ image }) => z.object({
+    status: z.enum(['draft', 'published']),
+    sourceType: z.enum(['Book', 'Article', 'Essay', 'Research paper', 'Other']),
+    title: nonEmptyString,
+    sourceCredit: nonEmptyString.optional(),
+    sourceUrl: readingReviewEnabled
+      ? z.union([readingSource, z.string().regex(/^\/reading\/review\/sources\/#[-a-z]+$/)])
+      : readingSource,
+    readingStatus: z.enum(['exploring', 'completed']),
+    dateAdded: z.coerce.date(),
+    introduction: nonEmptyString,
+    reflection: nonEmptyString,
+    image: z.object({
+      file: image(),
+      alt: z.string(),
+    }).optional(),
+  }),
+});
+
 const projects = defineCollection({
   loader: editorialLoader('projects', './src/content/projects'),
   schema: z.object({
@@ -74,4 +97,4 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { blog, projects };
+export const collections = { blog, projects, reading };

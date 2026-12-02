@@ -66,6 +66,16 @@ Every article should serve visitors arriving directly from search as well as hom
 
 Approved future architecture has no separate Projects destination. **Notes**, **Reading**, and **About** remain distinct experiences, with discreet identity/logo and an accessible contact route. Notes are the publication label and editorial umbrella; “blog” may remain an internal technical content collection until an approved migration. Marketing, Books, Philosophy, Creativity, Life, Experiments, and professional work may be cross-cutting topics or material within Notes rather than separate top-level destinations. Exact taxonomy remains open.
 
+### Reading journal (approved for implementation preview only)
+
+Reading shares discoveries from written sources. Notes is where the author develops original ideas. Reading can draw on books, articles, essays, research papers, and other writing, including material still being explored or worth considering without endorsing it. The aim is to share an interesting idea or question through an annotation.
+
+Use a continuous, text-first journal with the existing espresso, cream, antique-gold palette and Newsreader headings. Give the source title more prominence than the annotation. Use generous spacing and quiet dividers. Present all source types and reading statuses in the same flow, without tabs, filters, grids, ratings, or decorative treatments.
+
+Each entry identifies the source and, when available, the author or publication. It pairs a concise introduction with a distinct, slightly indented reflection or question. A cover or relevant image and the “Currently exploring” label are optional. A short entry can live in the collection and link directly to its source. Substantial commentary uses a complete Reading page with source attribution, a source link, and contextual links in the prose where they fit.
+
+“Worth exploring.” is the provisional preview heading. The preview demonstrates empty, sparse, and populated states using clearly labeled fictional material and an original mock cover. The final heading, ordering, curation, approved contents, and public navigation release remain open. Approval covers review of the website preview.
+
 ### Homepage hierarchy (proposed)
 
 1. Restrained hero: intriguing idea, short explanation, clear route into content; identity present but understated.
