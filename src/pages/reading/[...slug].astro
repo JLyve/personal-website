@@ -22,14 +22,14 @@ const base = import.meta.env.BASE_URL;
 <ReadingLayout title={`${data.title} | Reading`} description={data.introduction}>
   <article class="full-entry">
     <a class="reading-link back-link" href={`${base}reading/`}>
-      <span aria-hidden="true">←</span> Back to Reading
+      Back to Reading
     </a>
     {readingReviewEnabled && <p class="reading-review-label">Review preview · Fictional source and annotation</p>}
     <ReadingSource source={data} heading="h1" />
     <div class="entry-opening">
       <ReadingAnnotation source={data} />
       <a class="reading-link" href={data.sourceUrl} aria-label={`Original source: ${data.title}`}>
-        Original source <span aria-hidden="true">↗</span>
+        Original source
       </a>
     </div>
     <div class="reading-prose">

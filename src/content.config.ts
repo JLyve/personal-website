@@ -55,11 +55,6 @@ const noteSchema = z.discriminatedUnion('status', [
   }
 });
 
-const blog = defineCollection({
-  loader: editorialLoader('blog', './src/content/blog'),
-  schema: noteSchema,
-});
-
 const readingSource = z.url({ protocol: /^https?$/ });
 const reading = defineCollection({
   loader: editorialLoader('reading', readingReviewEnabled ? './src/fixtures/reading' : './src/content/reading'),
@@ -80,6 +75,11 @@ const reading = defineCollection({
       alt: z.string(),
     }).optional(),
   }),
+});
+
+const blog = defineCollection({
+  loader: editorialLoader('blog', './src/content/blog'),
+  schema: noteSchema,
 });
 
 const projects = defineCollection({

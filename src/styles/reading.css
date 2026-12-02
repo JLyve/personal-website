@@ -4,6 +4,7 @@
   min-height: 100svh;
   margin-inline: auto;
   padding-block: clamp(7.75rem, 14vh, 9.5rem) clamp(3.5rem, 8vw, 7rem);
+  color: var(--color-text);
   font-family: var(--font-body);
   overflow-wrap: anywhere;
 }
@@ -76,7 +77,6 @@
   min-height: 44px;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
   font-size: 0.86rem;
   font-weight: 600;
 }

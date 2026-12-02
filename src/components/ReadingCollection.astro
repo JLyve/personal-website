@@ -53,12 +53,12 @@ const reviewLabel = review === 'empty'
                 {hasPage ? (
                   <a class="reading-link" href={`${base}reading/${entry.id}/`}
                     aria-label={`Continue reading about ${data.title}`}>
-                    Continue reading <span aria-hidden="true">→</span>
+                    Continue reading
                   </a>
                 ) : (
                   <a class="reading-link" href={data.sourceUrl}
                     aria-label={`Original source: ${data.title}`}>
-                    Original source <span aria-hidden="true">↗</span>
+                    Original source
                   </a>
                 )}
               </div>
