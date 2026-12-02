@@ -57,7 +57,7 @@
   padding-inline-start: clamp(0.85rem, 2.5vw, 1.4rem);
   border-inline-start: 1px solid #886b44;
   color: #eddbc0;
-  font: italic 400 clamp(1.28rem, 2.35vw, 1.58rem)/1.38 var(--font-heading);
+  font: 400 clamp(1.28rem, 2.35vw, 1.58rem)/1.38 var(--font-heading);
 }
 
 .reading-review-label {
