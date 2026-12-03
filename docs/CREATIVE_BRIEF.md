@@ -1,6 +1,6 @@
 # Personal Website -- Creative & Strategy Brief
 
-Status: approved production starting baseline for the search-hidden site, plus an approved future Notes architecture that is not yet implemented. The design and copy may continue to evolve. Updated 2026-11-17.
+Status: approved production starting baseline for the search-hidden site and an approved Notes collection implementation preview. Updated 2026-11-30.
 
 ## Production starting baseline (approved 2026-11-17)
 
@@ -29,9 +29,9 @@ The following publication safeguards remain in force:
 
 PR #13 also shipped empty Notes and Projects states and treated Projects as a public destination. That remains accurate historical context for the production starting baseline. The later approved direction below supersedes Projects as the future architecture; it does not rewrite PR #13 as though Projects never existed.
 
-## Notes architecture (approved 2026-11-17; awaiting implementation)
+## Notes architecture (approved 2026-11-17)
 
-This is an approved creative and information-architecture decision. The website code has not been changed yet.
+PR #14 records the approved information architecture.
 
 - Retire Projects as a separate content type and public destination.
 - Use Notes as the editorial umbrella for short observations, researched explorations, professional work, and experiments.
@@ -39,10 +39,18 @@ This is an approved creative and information-architecture decision. The website 
 - Let professional credibility emerge through relevant Notes rather than a separate portfolio or “case study” presentation.
 - Keep Reading and About as separate experiences.
 - Preserve the collection-first homepage direction. Professional Notes may participate in its intentional curation alongside other approved collection material.
-- Magnolia Cremations is the likely first professional Deep Note or Experiment. Its title, exact format, copy, design, and publication are not approved.
+- The Magnolia Deep Note reading design was visually accepted in draft PR #15. Its article copy, metadata, claims, and publication remain open.
 - Keep `SITE_INDEXING_ENABLED = false`.
 
-The current implementation still includes Projects in primary navigation, a `/projects/` page, a `projects` content collection and homepage loader, and the About page's Projects link. Removing those surfaces is **awaiting a future reviewed implementation pull request**. This documentation-only decision does not authorize replacement About copy, a replacement link destination, redirects, a Note title, a page design, or publication.
+### Notes collection design (approved for implementation preview 2026-11-30)
+
+- Keep the H1 **Ideas worth returning to.** The provisional introduction goes immediately beneath it: **Observations, rabbit holes, experiments, and things I haven't quite figured out yet.**
+- Give the introduction breathing room before the format navigation. Use **All Notes**, **Field Notes**, **Deep Notes**, and **Experiments** with a quiet antique-gold active underline. Show format controls when the collection contains at least two formats and list the formats actually present.
+- Replace index cards with a continuous text-first collection of serif titles, short descriptions, subtle metadata, restrained dividers, and generous spacing. Use the existing warm espresso, cream, and antique-gold palette with Newsreader and Manrope.
+- Keep a shared entry layout across formats. Field Notes have an antique-gold dot grid at 8.4% base opacity, 13px spacing, and about 0.8px radius, softened beneath copy. Deep Notes have a clean surface. Experiments use dashed connections and nodes at about 14% base opacity, with a restrained lift on hover and keyboard focus.
+- Use 10% Field Note grid opacity at viewport widths up to 760px in the phone preview. Keep the mobile mask that softens the grid beneath the copy.
+- Optional Marginalia starts collapsed. A small gold sparkle, invitation, and chevron open the note inline by touch or keyboard. Only the annotation uses James Grieshaber's self-hosted Reenie Beanie, in muted gold with a readable serif fallback. Keep visible focus and honor reduced motion.
+- Review the neutral fixtures with all three formats alongside the empty and sparse states. The approval covers this website preview, including the architecture retirement in PR #14. The Notes introduction remains provisional and the proposed About edits and redirect are open for review. Production approval and decisions about Reading, homepage design, broader atmosphere, and individual article presentation remain separate.
 
 ## Purpose and positioning
 
@@ -92,7 +100,7 @@ Content priority: reader clarity first, editorial curation second, magical rewar
 
 The dated subsections below preserve the review instructions and approval boundaries that applied while PR #13 was being developed. Statements that the current PR #13 result was not approved for merge or production were superseded by the production starting-baseline approval on 2026-11-17. The restrictions on example content, search indexing, private material, and separate future decisions remain active.
 
-References below to Projects, the Projects route, and “Explore selected projects” are preserved as PR #13 history. They do not override the later approved Notes architecture above, and their implementation remains unchanged until a future reviewed code PR.
+References below to Projects, the Projects route, and “Explore selected projects” are preserved as PR #13 history. See the November 30 Notes preview above for the current review scope.
 
 ### Revised opening and collection direction (authorized for preview 2026-11-11)
 
@@ -251,7 +259,7 @@ This is a preview-only refinement in PR #13. Final design approval, merge, and p
 - **Newsreader**: thin, literary serif for prominent headings and card titles.
 - **Manrope**: clear, modern body text and UI/navigation.
 - **Fraunces Italic**: occasional expressive italic emphasis (for example, in a hero phrase). Use sparingly; it should remain special.
-- **Caveat**: small, rare handwritten marginalia. Keep major headings, navigational links, labels, and CTAs straight and aligned; do not angle key elements.
+- **Reenie Beanie** by James Grieshaber: only for the revealed Notes collection annotations. Keep headings, navigation, labels, and disclosure invitations in the standard editorial fonts.
 - Font weights, exact sizes, loading strategy, fallbacks, and contrast must be validated in the real responsive build, not copied blindly from mockups.
 
 ### Imagery, color and enchantment
@@ -271,7 +279,7 @@ This is a preview-only refinement in PR #13. Final design approval, merge, and p
 
 ## Editorial presentation
 
-Notes index is text-first, approachable, filterable by useful topics, with curated features and clear format labels if helpful. Distinct adaptive reading experiences:
+The November 30 preview above governs the collection index. Topical filtering, curated features, and the individual reading experiences remain future design work. The editorial formats support these reading experiences:
 
 - **Field Note:** short, book-like, minimal layout.
 - **Deep Note:** longer, supports headings, quotations, evidence, optional TOC and media.
@@ -291,7 +299,7 @@ Astro's static pages should be crawlable and fast. Verify unique titles/descript
 
 ## Open decisions (do not guess)
 
-Possible future refinements to the site name and logo treatment, homepage wording, About copy, portrait treatment, and motion; exact palette and font-loading/performance decisions; content inventory; final layouts beyond the current Home and About baseline; taxonomy; custom domain; new pages; professional evidence; future content; and search-indexing launch approval. Magnolia's title, exact Note format, copy, design, and publication also remain open. The current production baseline may be revised through later reviewed pull requests; do not treat approval of PR #13 or the Notes-architecture decision as approval of these deferred decisions.
+Possible future refinements to the site name and logo treatment, homepage wording, About copy, portrait treatment, and motion; exact palette and font-loading/performance decisions; content inventory; final layouts beyond the current Home and About baseline; taxonomy; custom domain; new pages; professional evidence; future content; and search-indexing launch approval. Magnolia's article copy, metadata, claims, and publication also remain open. The current production baseline may be revised through later reviewed pull requests; do not treat approval of PR #13 or the Notes-architecture decision as approval of these deferred decisions.
 
 ## Links
 

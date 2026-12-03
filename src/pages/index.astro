@@ -3,10 +3,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Navigation from '../components/Navigation.astro';
 import Hero from '../components/Hero.astro';
 import CollectionCard from '../components/CollectionCard.astro';
-import { getPublishedNotes, getPublishedProjects } from '../utils/content';
+import { getPublishedNotes } from '../utils/content';
 
 type HomepageEntry = {
-  kind: 'Note' | 'Project' | 'Reading';
+  kind: 'Note' | 'Reading';
   title: string;
   excerpt: string;
   href?: string | undefined;
@@ -31,17 +31,7 @@ const notes = (await getPublishedNotes())
     featured: note.data.homepage === 'featured',
   }));
 
-const projects = (await getPublishedProjects())
-  .filter((project) => project.data.homepage)
-  .map((project): HomepageEntry => ({
-    kind: 'Project',
-    title: project.data.title,
-    excerpt: project.data.description,
-    href: project.data.link ?? project.data.github,
-    featured: project.data.homepage === 'featured',
-  }));
-
-let collectionEntries: HomepageEntry[] = [...notes, ...projects];
+let collectionEntries = notes;
 
 if (reviewExamplesEnabled) {
   const { homepagePreviewEntries } = await import('../fixtures/homepagePreview');
