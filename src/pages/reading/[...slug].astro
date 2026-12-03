@@ -53,7 +53,7 @@ const structuredData = commentary && {
     )}
     {commentary ? (
       <header>
-        <h1 class="reading-source-title">{commentary.title}</h1>
+        <h1 class="reading-commentary-title">{commentary.title}</h1>
         {commentary.subtitle && <p class="commentary-subtitle"><i>{commentary.subtitle}</i></p>}
         <p class="reading-credit">By {commentary.author}</p>
       </header>
@@ -86,8 +86,11 @@ const structuredData = commentary && {
 
   .full-entry :global(h1) {
     font-size: clamp(2.8rem, 7vw, 5.25rem);
-    font-weight: 300;
     letter-spacing: -0.045em;
+  }
+
+  .full-entry :global(.reading-commentary-title) {
+    font-weight: 300;
   }
 
   .commentary-subtitle {
