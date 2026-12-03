@@ -24,6 +24,8 @@ A Note may be a short observation, researched idea, professional exploration, ex
 - Avoid padded introductions, keyword stuffing, mandatory word counts, formulaic conclusions, and forced calls to action.
 - Let the reader's job and subject determine the form.
 - Editorial quality includes voice fidelity and reader value. Either may require revision.
+- Present the strongest draft the available information supports. Before delivery, review it separately for voice, narrative flow, purpose, reader value, factual accuracy, originality, rhythm, repetition, and filler. Resolve identifiable weaknesses before Jason sees the draft.
+- Reserve collaborative revisions for Jason’s preferences, new insights, unresolved evidence, and meaningful creative decisions. Flag any unresolved claim that affects publication readiness.
 
 ## Notes formats
 
