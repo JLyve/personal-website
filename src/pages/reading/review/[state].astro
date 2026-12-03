@@ -7,19 +7,20 @@ import { readingReviewEnabled } from '../../../utils/readingReview';
 export async function getStaticPaths() {
   if (!readingReviewEnabled) return [];
 
-  const entries = await getReadingEntries();
+  const examples = (await getReadingEntries()).filter((entry) => entry.data.status === 'published');
   return [
+    { params: { state: 'populated' }, props: { review: 'populated' as const, entries: examples } },
     { params: { state: 'empty' }, props: { review: 'empty' as const, entries: [] } },
     { params: { state: 'sparse' }, props: {
       review: 'sparse' as const,
-      entries: entries.filter((entry) => !hasReadingPage(entry)).slice(0, 1),
+      entries: examples.filter((entry) => !hasReadingPage(entry)).slice(0, 1),
     } },
     { params: { state: 'sources' }, props: { review: 'sources' as const, entries: [] } },
   ];
 }
 
 interface Props {
-  review: 'empty' | 'sparse' | 'sources';
+  review: 'populated' | 'empty' | 'sparse' | 'sources';
   entries: ReadingEntry[];
 }
 
@@ -29,7 +30,7 @@ const { review, entries } = Astro.props;
 {review === 'sources' ? (
   <ReadingLayout title="Fictional sources | Reading preview" description="Sample passages written for the Reading review.">
     <div class="reading-prose">
-      <a class="reading-link" href={`${import.meta.env.BASE_URL}reading/`}>Back to Reading</a>
+      <a class="reading-link" href={`${import.meta.env.BASE_URL}reading/review/populated/`}>Back to Reading examples</a>
       <h1>Fictional sources</h1>
       <p>These sample passages were written for the Reading preview.</p>
       <section id="the-shape-of-a-detour">

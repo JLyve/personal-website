@@ -59,7 +59,7 @@ const readingSource = z.url({ protocol: /^https?$/ });
 const reading = defineCollection({
   loader: editorialLoader('reading', readingReviewEnabled ? './src/fixtures/reading' : './src/content/reading'),
   schema: ({ image }) => z.object({
-    status: z.enum(['draft', 'published']),
+    status: z.enum(['draft', 'published', 'preview']),
     sourceType: z.enum(['Book', 'Article', 'Essay', 'Research paper', 'Other']),
     title: nonEmptyString,
     sourceCredit: nonEmptyString.optional(),
@@ -70,6 +70,11 @@ const reading = defineCollection({
     dateAdded: z.coerce.date(),
     introduction: nonEmptyString,
     reflection: nonEmptyString,
+    commentary: z.object({
+      title: nonEmptyString,
+      subtitle: nonEmptyString.optional(),
+      author: nonEmptyString,
+    }).optional(),
     image: z.object({
       file: image(),
       alt: z.string(),

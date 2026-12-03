@@ -17,6 +17,6 @@ The book starts with a distinction between getting somewhere and going for a wal
 
 ## What a route asks of us
 
-The idea sits neatly beside [What the Bench Faces](/reading/#entry-what-the-bench-faces), where the direction of a seat changes the kind of waiting that happens there. A route and a bench can each make one thing easy to do and something else easy to miss.
+The idea sits neatly beside [What the Bench Faces](/reading/review/populated/#entry-what-the-bench-faces), where the direction of a seat changes the kind of waiting that happens there. A route and a bench can each make one thing easy to do and something else easy to miss.
 
 There are days when the shortest route is the generous choice. The question is whether the map can tell when it’s one of those days. It knows where we said we wanted to go. Everything else is still up for discussion.

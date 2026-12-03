@@ -4,6 +4,9 @@ import { getReadingEntries } from '../../utils/reading';
 import { readingReviewEnabled } from '../../utils/readingReview';
 
 const entries = await getReadingEntries();
+const collection = readingReviewEnabled
+  ? entries.filter((entry) => entry.data.status === 'preview')
+  : entries;
 ---
 
-<ReadingCollection entries={entries} review={readingReviewEnabled ? 'populated' : undefined} />
+<ReadingCollection entries={collection} review={readingReviewEnabled ? 'entry' : undefined} />

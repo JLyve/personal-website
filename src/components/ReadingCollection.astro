@@ -7,17 +7,18 @@ import { hasReadingPage, type ReadingEntry } from '../utils/reading';
 
 interface Props {
   entries: ReadingEntry[];
-  review?: 'populated' | 'sparse' | 'empty' | undefined;
+  review?: 'entry' | 'populated' | 'sparse' | 'empty' | undefined;
 }
 
 const { entries, review } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const description = 'Ideas and questions encountered in books, articles, and other reading.';
-const reviewLabel = review === 'empty'
-  ? 'Review preview · Empty collection'
-  : review === 'sparse'
-    ? 'Review preview · One fictional entry'
-    : 'Review preview · Fictional entries and annotations';
+const reviewLabels = {
+  entry: 'Reading preview · First entry for review',
+  populated: 'Review preview · Fictional entries and annotations',
+  sparse: 'Review preview · One fictional entry',
+  empty: 'Review preview · Empty collection',
+};
 ---
 
 <ReadingLayout title="Reading | Not Entirely Unrelated" description={description}>
@@ -25,7 +26,7 @@ const reviewLabel = review === 'empty'
     {review && <p class="reading-kicker">Reading</p>}
     <h1>{review ? 'Worth exploring.' : 'Reading'}</h1>
     <p class="opening-description">{description}</p>
-    {review && <p class="reading-review-label">{reviewLabel}</p>}
+    {review && <p class="reading-review-label">{reviewLabels[review]}</p>}
   </header>
 
   {entries.length ? (
@@ -52,7 +53,7 @@ const reviewLabel = review === 'empty'
                 <ReadingAnnotation source={data} />
                 {hasPage ? (
                   <a class="reading-link" href={`${base}reading/${entry.id}/`}
-                    aria-label={`Continue reading about ${data.title}`}>
+                    aria-label={`Continue reading: ${data.commentary?.title ?? data.title}`}>
                     Continue reading
                   </a>
                 ) : (
