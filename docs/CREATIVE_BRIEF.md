@@ -116,6 +116,10 @@ Content priority: reader clarity first, editorial curation second, magical rewar
 - Do not imitate copyrighted fictional franchises or introduce literal fantasy-world branding. Avoid excessive particles, giant orbs, floating books, elaborate collages, and decorative imagery.
 - Preserve motion preferences: reduced motion, keyboard activation, touch behavior and reasonable load/performance budget. Darkness particle system may be adapted selectively, not blindly retained at full intensity.
 
+## December 11 readiness homepage
+
+Keep the existing welcome and collection style. Feature **You Can Always Come Home** as **Reading** and place **Making Difficult Information Easier to Use** as **Deep Note** immediately below it on desktop and mobile. Give Reading the larger feature treatment. This curation is approved for the combined Cloudflare preview.
+
 ## Homepage design direction for the first Codex preview (agreed 2026-10-30)
 
 The dated subsections below preserve the review instructions and approval boundaries that applied while PR #13 was being developed. Statements that the current PR #13 result was not approved for merge or production were superseded by the production starting-baseline approval on 2026-11-17. The restrictions on example content, search indexing, private material, and separate future decisions remain active.
