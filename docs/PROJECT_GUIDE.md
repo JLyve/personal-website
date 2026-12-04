@@ -9,7 +9,7 @@ The theme's MIT license and original attribution are preserved in [`LICENSE`](..
 - **Astro 7** builds the pages into a fast, static website.
 - **TypeScript** helps catch technical mistakes before publishing.
 - **Three.js** remains available for the preserved Darkness particle background, while the new editorial pages use lighter CSS-only atmosphere.
-- **Markdown and MDX** make it possible to write Notes as simple text files. The current code also supports legacy project entries until the approved Notes migration is implemented.
+- **Markdown and MDX** make it possible to write Notes as simple text files.
 - **Node.js 22.12 or newer** and **npm** install and run the development tools inside Codex Cloud. Nothing needs to be installed on the owner's Mac.
 
 The exact dependency versions are recorded in `package-lock.json`. Codex uses that file so the cloud environment installs the same tested versions each time.
@@ -162,23 +162,64 @@ The owner approved the following public-safe direction on November 17, 2026. Thi
 - Preserve the collection-first homepage direction.
 - Keep `SITE_INDEXING_ENABLED = false` until a separate launch approval.
 
-The current implementation from PR #13 still contains a Projects navigation item, `/projects/` route, `projects` content collection and homepage loading, and an About link to Projects. Removing those four surfaces is **awaiting a future reviewed implementation pull request**. That future work must preserve approved history and content boundaries, decide any migration or redirect behavior deliberately, and update affected documentation alongside the code.
+### Notes collection implementation preview (approved November 30, 2026)
 
-Magnolia Cremations is the likely first professional Deep Note or Experiment. Its title, exact format, copy, design, and publication are still open owner decisions. Do not invent or publish any of them while implementing the architecture.
+Jason authorized a separate review pull request for the Notes collection design and Projects retirement documented in [PR #14](https://github.com/JLyve/personal-website/pull/14). The approval covers a website implementation preview. Merge and production publication require separate approval. The collection-first homepage, the separate Reading and About experiences, and the `/blog/` URL structure remain the architectural baseline.
+
+The preview removes Projects from navigation, content, and homepage loading. The legacy collection is empty on `main`; the two original theme demos were removed previously. The Cloudflare Pages redirects send `/projects/` and `/projects` to `/blog/` with HTTP 301. The approved Selected work paragraph and **Explore Notes** link to `/blog/` render in every build.
+
+Neutral Notes fixtures are shown only for the Cloudflare Pages review branch `preview/notes-collection`. Normal builds and the combined readiness preview exclude them. To reproduce the branch preview locally, run `CF_PAGES=1 CF_PAGES_BRANCH=preview/notes-collection npm run build`. The review handoff covers desktop and mobile layouts, empty, sparse and populated states, accessibility and interactions, font loading, redirects, and production fixture exclusion.
+
+The Magnolia reading design was visually accepted in separate draft [PR #15](https://github.com/JLyve/personal-website/pull/15). The December 4 copyedit is approved for preview. Metadata, claims review, and production publication remain pending.
 
 ## Where the website files are stored
 
 | Location | What it contains |
 | --- | --- |
-| `src/pages/` | The main Home, About, Notes (technical `/blog/` route), and current legacy Projects pages. The Projects route awaits future removal or migration. |
+| `src/pages/` | Home, About, and Notes (technical `/blog/` routes). |
 | `src/content/blog/` | Approved future Notes written in Markdown; currently empty. |
-| `src/content/projects/` | Current empty legacy Projects collection; its removal or migration awaits the future implementation PR. Do not add new project entries. |
+| `src/fixtures/notesReview.ts` | Neutral sample entries for the Notes collection review branch. |
 | `src/components/` | Reusable pieces such as navigation, cards, the hero area, and the animated background. |
 | `src/layouts/` | Shared page structures for normal pages and blog articles. |
 | `src/styles/global.css` | The site's colors, typography, spacing, and shared visual rules. |
-| `public/` | Files copied directly to the published site, such as the favicon. |
+| `public/` | Static files, including the favicon, Cloudflare redirect rules, and the vendored annotation font and license. |
 | `astro.config.mjs` | The main Astro settings, including the public website address. |
 | `dist/` | Generated production files. Codex creates this folder during a test build. It should not be edited by hand or saved to GitHub. |
+
+## Reading preview and content files
+
+The annotated Reading journal is approved for implementation preview. Cloudflare Pages serves the actual entry at `/reading/` and its complete commentary at `/reading/you-can-always-come-home/`. The labeled fictional collection lives at `/reading/review/populated/`, alongside the empty and sparse comparisons. The shared navigation adds Reading on the review branch. The final heading, curation, ordering, and public navigation release require owner review.
+
+For approved content, keep one Markdown file per source in `src/content/reading/`. Use these frontmatter fields:
+
+- `status` is `draft`, `published`, or `preview`. Put preview-authorized entries in `src/fixtures/reading/` with `status: preview`. Production generates pages for published entries in `src/content/reading/`. Keep private drafts outside GitHub.
+- `sourceType` is `Book`, `Article`, `Essay`, `Research paper`, or `Other`. Add the source `title`, optional `sourceCredit` for the author or publication, and an HTTPS or HTTP `sourceUrl`.
+- `readingStatus` is `exploring` or `completed`. The collection labels work in progress. `dateAdded` temporarily sorts entries newest first, then by slug for ties. It records entry to the collection or preview. A publication date requires separate editorial approval.
+- `introduction` and `reflection` are concise plain text. An empty Markdown body makes a standalone entry. Add a body to create a full page. Optional `commentary.title`, `commentary.subtitle`, and `commentary.author` identify a separately titled essay. The full essay uses its supplied opening.
+- Optional `image.file` points to an approved repository-local image beside the Markdown. Set `image.alt` to a useful description, or an empty string if the title and credit already convey its purpose. Astro generates responsive WebP widths for the static Cloudflare deployment. Keep Reading fixtures and their original placeholder cover out of `public/`.
+
+The loader uses the full `src/fixtures/reading/` directory only when Pages sets `CF_PAGES=1` and `CF_PAGES_BRANCH=preview/reading-journal`. The review-only routes use the same guard. On normal builds the collection loads published Reading files and displays its empty state when there are none. The review build keeps the real entry in the primary collection, with fictional entries and their sample source sheet in dedicated review views. Keep `SITE_INDEXING_ENABLED = false`.
+
+To reproduce the branch preview in Codex Cloud, run:
+
+```sh
+CF_PAGES=1 CF_PAGES_BRANCH=preview/reading-journal npm run build
+npm run check:search
+npm run preview
+```
+
+## December 11 readiness preview
+
+The `preview/december-11-readiness` branch combines [Notes and Projects retirement](https://github.com/JLyve/personal-website/pull/16), the [Magnolia copyedit](https://github.com/JLyve/personal-website/pull/15), and the [Reading entry and December 4 opening correction](https://github.com/JLyve/personal-website/pull/17). Cloudflare Pages on this exact branch shows the two real pieces and a Reading navigation link. The homepage keeps its existing curation. The combined build excludes all sample content and comparison routes.
+
+Both pieces have preview status. The Magnolia date is held for review and omitted from the page, collection, and structured data. The Reading entry's date added is for ordering. Final Reading presentation and navigation, homepage curation, article metadata, the publishing review, and launch approval remain open.
+
+To reproduce the combined preview, run:
+
+```sh
+CF_PAGES=1 CF_PAGES_BRANCH=preview/december-11-readiness npm run build
+npm run check:search
+```
 
 ## How Codex makes and saves changes
 
@@ -322,5 +363,5 @@ An intuitive reaction is valid creative feedback. Codex should translate it into
 - Astro and TypeScript report zero errors, warnings, or hints.
 - The production build generates the Home, About, Notes index, and Projects pages successfully.
 - Notes, Projects, and About use clearly provisional empty states. The original Darkness sample articles, projects, and biography are not generated, and the pre-launch build does not publish a sitemap.
-- The two bullets above record the implementation merged through PR #13. The later approved Notes architecture retires Projects, but its navigation, route, collection, homepage loading, and About-link changes are not implemented yet.
+- The two bullets above record the implementation merged through PR #13. The November 30 implementation preview is documented in the Notes architecture section above.
 - Deferred launch-readiness work is tracked in `docs/TECHNICAL_AUDIT_ROADMAP.md` and must resume when the website is roughly 80 to 90% complete.

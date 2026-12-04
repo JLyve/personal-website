@@ -1,0 +1,115 @@
+---
+import { render } from 'astro:content';
+import ReadingAnnotation from '../../components/ReadingAnnotation.astro';
+import ReadingSource from '../../components/ReadingSource.astro';
+import ReadingLayout from '../../layouts/ReadingLayout.astro';
+import { getReadingEntries, hasReadingPage } from '../../utils/reading';
+import { readingReviewEnabled } from '../../utils/readingReview';
+
+export async function getStaticPaths() {
+  return (await getReadingEntries()).filter(hasReadingPage).map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const { commentary } = data;
+const { Content } = await render(entry);
+const base = import.meta.env.BASE_URL;
+const title = commentary?.title ?? data.title;
+const fictional = readingReviewEnabled && data.status !== 'preview';
+const collectionPath = fictional ? 'reading/review/populated/' : 'reading/';
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const structuredData = commentary && {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: commentary.title,
+  alternativeHeadline: commentary.subtitle,
+  description: data.introduction,
+  author: { '@type': 'Person', name: commentary.author },
+  mainEntityOfPage: canonical,
+  about: {
+    '@type': data.sourceType === 'Book' ? 'Book' : 'CreativeWork',
+    name: data.title,
+    url: data.sourceUrl,
+  },
+};
+---
+
+<ReadingLayout title={`${title} | Reading`} description={data.introduction}>
+  {structuredData && (
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
+  )}
+  <article class="full-entry">
+    <a class="reading-link back-link" href={`${base}${collectionPath}`}>
+      {fictional ? 'Back to Reading examples' : 'Back to Reading'}
+    </a>
+    {readingReviewEnabled && (
+      <p class="reading-review-label">
+        {fictional ? 'Review preview · Fictional source and annotation' : 'Reading preview · Essay for review'}
+      </p>
+    )}
+    {commentary ? (
+      <header>
+        <h1 class="reading-commentary-title">{commentary.title}</h1>
+        {commentary.subtitle && <p class="commentary-subtitle"><i>{commentary.subtitle}</i></p>}
+        <p class="reading-credit">By {commentary.author}</p>
+      </header>
+    ) : <ReadingSource source={data} heading="h1" />}
+    <div class="entry-opening">
+      {!commentary && <ReadingAnnotation source={data} />}
+      <a class="reading-link" href={data.sourceUrl} aria-label={`Original source: ${data.title}`}>
+        Original source
+      </a>
+    </div>
+    <div class="reading-prose">
+      <Content />
+    </div>
+  </article>
+</ReadingLayout>
+
+<style>
+  .full-entry {
+    max-width: 43rem;
+    margin-inline: auto;
+  }
+
+  .back-link {
+    margin-bottom: 1.75rem;
+  }
+
+  .reading-review-label {
+    margin: 0 0 1rem;
+  }
+
+  .full-entry :global(h1) {
+    font-size: clamp(2.8rem, 7vw, 5.25rem);
+    letter-spacing: -0.045em;
+  }
+
+  .full-entry :global(.reading-commentary-title) {
+    font-weight: 300;
+  }
+
+  .commentary-subtitle {
+    margin: 0.85rem 0 0;
+    color: var(--color-text-dim);
+    line-height: 1.5;
+  }
+
+  .entry-opening {
+    margin-top: 1.55rem;
+  }
+
+  .reading-prose {
+    margin-top: 1.75rem;
+    padding-top: 1.85rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .reading-prose > :global(:first-child) {
+    margin-top: 0;
+  }
+</style>

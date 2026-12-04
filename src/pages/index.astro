@@ -3,10 +3,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Navigation from '../components/Navigation.astro';
 import Hero from '../components/Hero.astro';
 import CollectionCard from '../components/CollectionCard.astro';
-import { getPublishedNotes, getPublishedProjects } from '../utils/content';
+import { getVisibleNotes } from '../utils/content';
+import { readinessPreviewEnabled } from '../utils/readinessPreview';
 
 type HomepageEntry = {
-  kind: 'Note' | 'Project' | 'Reading';
+  kind: 'Note' | 'Reading';
   title: string;
   excerpt: string;
   href?: string | undefined;
@@ -16,12 +17,13 @@ type HomepageEntry = {
 
 const base = import.meta.env.BASE_URL;
 const examplesReviewBranch = 'preview-examples/not-entirely-unrelated-homepage';
-const reviewExamplesEnabled =
+const reviewExamplesEnabled = !readinessPreviewEnabled && (
   import.meta.env.HOMEPAGE_REVIEW_STATE === 'examples' ||
-  import.meta.env.CF_PAGES_BRANCH === examplesReviewBranch;
+  import.meta.env.CF_PAGES_BRANCH === examplesReviewBranch
+);
 
-const notes = (await getPublishedNotes())
-  .filter((note) => note.data.homepage)
+const notes = (await getVisibleNotes())
+  .filter(({ data }) => data.status === 'published' && data.homepage)
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .map((note): HomepageEntry => ({
     kind: 'Note',
@@ -31,17 +33,7 @@ const notes = (await getPublishedNotes())
     featured: note.data.homepage === 'featured',
   }));
 
-const projects = (await getPublishedProjects())
-  .filter((project) => project.data.homepage)
-  .map((project): HomepageEntry => ({
-    kind: 'Project',
-    title: project.data.title,
-    excerpt: project.data.description,
-    href: project.data.link ?? project.data.github,
-    featured: project.data.homepage === 'featured',
-  }));
-
-let collectionEntries: HomepageEntry[] = [...notes, ...projects];
+let collectionEntries = notes;
 
 if (reviewExamplesEnabled) {
   const { homepagePreviewEntries } = await import('../fixtures/homepagePreview');
