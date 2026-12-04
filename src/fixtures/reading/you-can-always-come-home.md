@@ -14,7 +14,11 @@ commentary:
   author: Jason Lyvers
 ---
 
-I&#39;ve read <i>The Alchemist</i> twice. After reading it the second time several months ago, I gave my copy to my son and told him to think of it as something of a guidebook for his life.
+I&#39;ve read <i>The Alchemist</i> twice. After reading it the second time several months ago, I gave my copy to my daughter.
+
+She&#39;s 17 and has some pretty big dreams, including living overseas someday. She&#39;s also quite introverted and shy, and I know how anxious she can get about putting herself in unfamiliar situations. I don&#39;t want those fears to keep her from experiencing the things she dreams about.
+
+I&#39;m not sure she&#39;s gotten around to reading it yet, but when I gave it to her, I told her to think of it as something of a guidebook for her life.
 
 Go and explore. Take chances. Live your life. You can always come home.
 
