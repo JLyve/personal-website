@@ -118,7 +118,9 @@ Content priority: reader clarity first, editorial curation second, magical rewar
 
 ## December 11 readiness homepage
 
-Keep the existing welcome and collection style. Feature **You Can Always Come Home** as **Reading** and place **Making Difficult Information Easier to Use** as **Deep Note** immediately below it on desktop and mobile. Give Reading the larger feature treatment. This curation is approved for the combined Cloudflare preview.
+Keep the existing welcome heading exactly as written. **I'm Jason Lyvers, a digital marketing strategist with a curiosity that rarely stays in its lane.** Remove the welcome label, the paragraph beginning “I'm fascinated by life's mysteries,” and the footer line calling the name provisional. Keep the site name, theme credit, and collection style.
+
+Feature **You Can Always Come Home** as **Reading** and place **Making Difficult Information Easier to Use** as **Deep Note** immediately below it on desktop and mobile. Give Reading the larger feature treatment. This curation is approved for the combined Cloudflare preview.
 
 ## Homepage design direction for the first Codex preview (agreed 2026-10-30)
 
