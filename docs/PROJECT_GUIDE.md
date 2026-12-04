@@ -180,6 +180,28 @@ Magnolia Cremations is the likely first professional Deep Note or Experiment. It
 | `astro.config.mjs` | The main Astro settings, including the public website address. |
 | `dist/` | Generated production files. Codex creates this folder during a test build. It should not be edited by hand or saved to GitHub. |
 
+## Reading preview and content files
+
+The annotated Reading journal is approved for implementation preview. Cloudflare Pages serves the actual entry at `/reading/` and its complete commentary at `/reading/you-can-always-come-home/`. The labeled fictional collection lives at `/reading/review/populated/`, alongside the empty and sparse comparisons. The shared navigation adds Reading on the review branch. The final heading, curation, ordering, and public navigation release require owner review.
+
+For approved content, keep one Markdown file per source in `src/content/reading/`. Use these frontmatter fields:
+
+- `status` is `draft`, `published`, or `preview`. Put preview-authorized entries in `src/fixtures/reading/` with `status: preview`. Production generates pages for published entries in `src/content/reading/`. Keep private drafts outside GitHub.
+- `sourceType` is `Book`, `Article`, `Essay`, `Research paper`, or `Other`. Add the source `title`, optional `sourceCredit` for the author or publication, and an HTTPS or HTTP `sourceUrl`.
+- `readingStatus` is `exploring` or `completed`. The collection labels work in progress. `dateAdded` temporarily sorts entries newest first, then by slug for ties. It records entry to the collection or preview. A publication date requires separate editorial approval.
+- `introduction` and `reflection` are concise plain text. An empty Markdown body makes a standalone entry. Add a body to create a full page. Optional `commentary.title`, `commentary.subtitle`, and `commentary.author` identify a separately titled essay. The full essay uses its supplied opening.
+- Optional `image.file` points to an approved repository-local image beside the Markdown. Set `image.alt` to a useful description, or an empty string if the title and credit already convey its purpose. Astro generates responsive WebP widths for the static Cloudflare deployment. Keep Reading fixtures and their original placeholder cover out of `public/`.
+
+The loader uses `src/fixtures/reading/` only when Pages sets `CF_PAGES=1` and `CF_PAGES_BRANCH=preview/reading-journal`. The review-only routes use the same guard. On normal builds the collection loads published Reading files and displays its empty state when there are none. The review build keeps the real entry in the primary collection, with fictional entries and their sample source sheet in dedicated review views. Keep `SITE_INDEXING_ENABLED = false`.
+
+To reproduce the branch preview in Codex Cloud, run:
+
+```sh
+CF_PAGES=1 CF_PAGES_BRANCH=preview/reading-journal npm run build
+npm run check:search
+npm run preview
+```
+
 ## How Codex makes and saves changes
 
 The owner can describe a change in ordinary language. For example:

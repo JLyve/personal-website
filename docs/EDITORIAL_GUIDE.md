@@ -49,6 +49,14 @@ Do not relabel professional Notes as portfolio entries or “case studies” by 
 
 Magnolia Cremations is the likely first professional Deep Note or Experiment. Its title, exact format, copy, design, and publication are not approved. This guide does not supply or imply those decisions.
 
+## Reading annotations
+
+Reading shares ideas encountered in other people's writing. Begin with the source and give enough context for the observation or question to make sense. Keep the source's ideas distinguishable from the author's response. Unfinished reading and material the author questions can both belong here.
+
+Keep concise annotations in the collection. A longer entry can develop its annotation or use its own opening when the complete essay already introduces the idea. The source title and credit lead in the collection. A separately titled commentary uses its own headline, optional subtitle as supplied, and author credit on the full page. Link to the original source on the complete page or on the collection entry when it stands alone. Add links to relevant Notes or other Reading entries within the prose when the connection helps the reader. Introductory phrases for reflections are optional and can vary naturally.
+
+The current approval covers a review preview of the author-edited V2 of “You Can Always Come Home.” Carry over the approved wording, paragraphs, headings, and emphasis. Keep fictional material in visibly labeled comparison views and keep private editorial records outside the repository. Production publication requires separate approval. Verify attribution and source destinations before adding approved entries. Use only approved images with appropriate rights and alternative text. A text-only entry is complete in its own right.
+
 ## Voice-first process
 
 1. **Speak and capture:** The author dictates in ChatGPT or Wispr Flow. Raw recordings and transcripts may contain private material. Preserve an accessible original text or source link separately.

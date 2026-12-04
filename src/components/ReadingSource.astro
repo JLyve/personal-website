@@ -1,0 +1,109 @@
+---
+import type { ReadingEntry } from '../utils/reading';
+
+interface Props {
+  source: ReadingEntry['data'];
+  heading?: 'h1' | 'h2';
+}
+
+const { source, heading: Heading = 'h2' } = Astro.props;
+const words = source.title.split(/\s+/u);
+const stars = [{ wordIndex: 0, position: 'start' }];
+if (words.length > 1) {
+  if (source.title.length >= 12) {
+    stars.push({ wordIndex: Math.floor(words.length / 2), position: 'middle' });
+  }
+  stars.push({ wordIndex: words.length - 1, position: 'end' });
+}
+const phase = Array.from(source.title).reduce(
+  (seed, character) => (seed * 31 + (character.codePointAt(0) ?? 0)) % 97,
+  0,
+);
+---
+
+<header>
+  <p class="reading-source-type">{source.sourceType}</p>
+  <Heading class="reading-source-title" style={`--reading-star-phase: -${phase / 10}s`}>
+    {words.map((word, index) => {
+      const ornaments = stars.filter(({ wordIndex }) => wordIndex === index);
+      return <>{index > 0 && ' '}{ornaments.length > 0 ? (
+        <span class="source-word">{word}{ornaments.map(({ position }) => (
+          <svg
+            class:list={['source-star', `source-star-${position}`]}
+            viewBox="0 0 16 16"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M8 0 10 6 16 8 10 10 8 16 6 10 0 8 6 6Z" />
+          </svg>
+        ))}</span>
+      ) : word}</>;
+    })}
+  </Heading>
+  {source.sourceCredit && <p class="reading-credit">{source.sourceCredit}</p>}
+  {source.readingStatus === 'exploring' && <p class="reading-status">Currently exploring</p>}
+</header>
+
+<style>
+  .source-word {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+  }
+
+  .source-star {
+    position: absolute;
+    z-index: -1;
+    display: block;
+    width: clamp(5px, 0.15em, 8px);
+    height: auto;
+    top: 0;
+    left: 44%;
+    fill: var(--reading-gold);
+    opacity: 0.62;
+    filter: drop-shadow(0 0 3px rgb(214 180 119 / 0.34));
+    pointer-events: none;
+    user-select: none;
+    offset-position: auto;
+    offset-anchor: left top;
+    offset-rotate: 0deg;
+    offset-path: path('M0 0 C4 -3 8 -3 8 0 C8 3 4 3 0 0 C-4 -3 -8 -3 -8 0 C-8 3 -4 3 0 0 Z');
+    animation: reading-star-wander 16s linear infinite,
+      reading-star-shimmer 17s ease-in-out infinite;
+    animation-delay: calc(-3s + var(--reading-star-phase)), calc(-5s + var(--reading-star-phase));
+  }
+
+  .source-star-middle {
+    left: 30%;
+    width: clamp(5px, 0.125em, 7px);
+    offset-path: path('M0 0 C-1 -2 2 -4 5 -3 C8 -2 10 1 7 2 C4 3 1 2 0 0 Z');
+    animation-duration: 19s, 16s;
+    animation-delay: calc(-7s + var(--reading-star-phase)), calc(-3s + var(--reading-star-phase));
+  }
+
+  .source-star-end {
+    left: 81%;
+    width: clamp(5px, 0.125em, 7px);
+    offset-path: path('M0 0 C0 2 -3 3 -6 2 C-9 1 -10 -2 -7 -3 C-4 -4 0 -2 0 0 Z');
+    animation-duration: 13s, 19s;
+    animation-delay: calc(-10s + var(--reading-star-phase)), calc(-7s + var(--reading-star-phase));
+  }
+
+  @keyframes reading-star-wander {
+    from { offset-distance: 0%; }
+    to { offset-distance: 100%; }
+  }
+
+  @keyframes reading-star-shimmer {
+    0%, 30%, 74%, 100% { opacity: 0.62; }
+    52% { opacity: 0.92; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .source-star {
+      animation: none;
+      offset-path: none;
+      opacity: 0.58;
+    }
+  }
+</style>
