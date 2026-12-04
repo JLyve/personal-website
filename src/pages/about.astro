@@ -4,7 +4,7 @@ import Navigation from '../components/Navigation.astro';
 
 const base = import.meta.env.BASE_URL;
 const portraitSrc = `${base}images/jason-portrait-window-896.webp`;
-const projectsHref = `${base}projects/`;
+const notesHref = `${base}blog/`;
 ---
 
 <BaseLayout
@@ -95,8 +95,8 @@ const projectsHref = `${base}projects/`;
                 </svg>
               </span>
             </div>
-            <p>The projects here will be specific about what I contributed, who else was involved, and what the evidence supports. Good work is usually shared work, and every public result needs a source I can stand behind.</p>
-            <p class="section-action"><a href={projectsHref}>Explore selected projects</a></p>
+            <p>When I write about work in Notes, I’ll be specific about what I contributed, who else was involved, and what the evidence supports. Good work is usually shared work, and every public result needs a source I can stand behind.</p>
+            <p class="section-action"><a href={notesHref}>Explore Notes</a></p>
           </div>
         </section>
 
@@ -245,7 +245,7 @@ const projectsHref = `${base}projects/`;
 
   .sequence-number {
     margin: 0;
-    color: #8f785c;
+    color: #a4896b;
     font-size: 0.65rem;
     font-weight: 600;
     letter-spacing: 0.14em;

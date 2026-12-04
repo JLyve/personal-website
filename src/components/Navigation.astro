@@ -1,18 +1,28 @@
 ---
+import { readingReviewEnabled } from '../utils/readingReview';
+import { readinessPreviewEnabled } from '../utils/readinessPreview';
+
 const base = import.meta.env.BASE_URL;
 const currentPath = Astro.url.pathname;
 const relativePath = currentPath.replace(base.slice(0, -1), '') || '/';
 
 const links = [
   { label: 'Notes', href: `${base}blog/`, active: relativePath.startsWith('/blog') },
-  { label: 'Projects', href: `${base}projects/`, active: relativePath.startsWith('/projects') },
   { label: 'About', href: `${base}about/`, active: relativePath.startsWith('/about') },
 ];
+
+if (readingReviewEnabled || readinessPreviewEnabled) {
+  links.splice(1, 0, {
+    label: 'Reading',
+    href: `${base}reading/`,
+    active: relativePath.startsWith('/reading/'),
+  });
+}
 ---
 
 <header class="site-header">
   <nav class="nav" aria-label="Primary navigation">
-    <a href={base} class:list={['identity', { active: relativePath === '/' }]} aria-label="Not Entirely Unrelated by Jason Lyvers — Home">
+    <a href={base} class:list={['identity', { active: relativePath === '/' }]}>
       <span class="identity-mark" aria-hidden="true">✦</span>
       <span class="identity-copy">
         <span class="collection-name">Not Entirely Unrelated</span>

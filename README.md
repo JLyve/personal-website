@@ -35,7 +35,7 @@ Most dark themes are just a flipped color palette. **Darkness ships a real WebGL
 - **Astro 7** — ships zero JS by default, sitemap + SEO ready
 - **TypeScript** — type-safe content and components
 
-## Screenshots
+## Original Darkness theme screenshots
 
 | Blog | Projects |
 |------|----------|
@@ -64,7 +64,7 @@ npm run build
 
 ## Adding Content
 
-### Blog Posts
+### Notes
 
 Create markdown files in `src/content/blog/`:
 
@@ -80,22 +80,7 @@ tags: ['astro', 'three.js']
 Your content here...
 ```
 
-### Projects
-
-Create markdown files in `src/content/projects/`:
-
-```markdown
----
-status: 'draft'
-title: 'Your Project'
-description: 'Project description'
-github: 'https://github.com/...'
-tags: ['react', 'typescript']
-featured: true
----
-```
-
-New content must explicitly declare a status and should remain `draft` until it has been approved for publication. Only content marked `published` is included in generated public pages. Published Notes also require an author, one of the approved Note formats, and at least one tag.
+New content must explicitly declare a status and should remain `draft` until it has been approved for publication. Only content marked `published` is included in generated public pages. Published Notes also require an author, one of the approved Note formats, and at least one tag. Add optional plain-text `marginalia` only when the author approves an annotation. See the [Editorial Guide](docs/EDITORIAL_GUIDE.md).
 
 ## Customization
 
@@ -116,7 +101,7 @@ Edit CSS variables in `src/styles/global.css`:
 ```
 src/
 ├── components/    # Reusable components
-├── content/       # Blog posts & projects (Markdown)
+├── content/       # Notes (Markdown and MDX)
 ├── layouts/       # Page layouts
 ├── pages/         # Routes
 └── styles/        # Global styles

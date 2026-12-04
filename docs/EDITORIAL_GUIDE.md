@@ -2,7 +2,7 @@
 
 Status: agreed voice-first workflow and approved Notes editorial umbrella. The private Notion project workspace, Idea Inbox, Living Creative Direction, and Session Synopses are created and accessible to ChatGPT. The Idea Inbox fields were verified on 2026-11-03. There is no automatic synchronization or publication.
 
-Updated 2026-11-17.
+Updated 2026-11-30.
 
 ## Editorial promise
 
@@ -47,7 +47,19 @@ Professional work follows the same formats and standards:
 
 Do not relabel professional Notes as portfolio entries or “case studies” by default. Be precise about contribution, collaborators, evidence, uncertainty, and supported results. The format follows the material rather than its professional or personal subject.
 
-Magnolia Cremations is the likely first professional Deep Note or Experiment. Its title, exact format, copy, design, and publication are not approved. This guide does not supply or imply those decisions.
+### Magnolia Deep Note reading preview (November 23, 2026)
+
+[PR #15](https://github.com/JLyve/personal-website/pull/15) uses the Deep Note format. The December 4 copyedit is approved for preview. One H1 introduces the Note, nine short H2s mark changes in subject, and Markdown paragraph breaks preserve its conversational pacing.
+
+The section count is specific to this Note. Metadata, claims review, and production publication remain open. See the matching [reading preview in the Creative Brief](CREATIVE_BRIEF.md#magnolia-deep-note-reading-preview-november-23-2026).
+
+## Reading annotations
+
+Reading shares ideas encountered in other people's writing. Begin with the source and give enough context for the observation or question to make sense. Keep the source's ideas distinguishable from the author's response. Unfinished reading and material the author questions can both belong here.
+
+Keep concise annotations in the collection. A longer entry can develop its annotation or use its own opening when the complete essay already introduces the idea. The source title and credit lead in the collection. A separately titled commentary uses its own headline, optional subtitle as supplied, and author credit on the full page. Link to the original source on the complete page or on the collection entry when it stands alone. Add links to relevant Notes or other Reading entries within the prose when the connection helps the reader. Introductory phrases for reflections are optional and can vary naturally.
+
+The current approval covers a review preview of the author-edited V2 of “You Can Always Come Home.” Carry over the approved wording, paragraphs, headings, and emphasis. Keep fictional material in visibly labeled comparison views and keep private editorial records outside the repository. Production publication requires separate approval. Verify attribution and source destinations before adding approved entries. Use only approved images with appropriate rights and alternative text. A text-only entry is complete in its own right.
 
 ## Voice-first process
 
@@ -157,7 +169,7 @@ For every publicly approved Note, confirm:
 - author attribution;
 - initial publication date;
 - updated date only for meaningful changes;
-- approved text;
+- approved text, including any optional Marginalia;
 - appropriate topics and format;
 - unique SEO title and meta description;
 - correct canonical URL;
@@ -172,11 +184,15 @@ Cite external sources when they provide necessary support. Link related content 
 
 ## Website implementation boundary
 
-The current Astro theme uses `src/content/blog/` and `/blog/` for public Notes. The public label “Notes” does not by itself approve a URL migration; decide any URL scheme and redirects separately.
+The November 30, 2026 implementation preview uses `src/content/blog/` and the existing `/blog/` routes. It retires Projects as a separate content type and destination under PR #14. Use Notes for professional work and keep Reading and About separate. The proposed About wording and link are labeled for review in the preview.
 
-The approved target architecture retires Projects as a separate public content type and destination. The current implementation still contains the Projects navigation item, `/projects/` route, `projects` collection and homepage loading, and the About link. Their removal is awaiting a future reviewed implementation pull request. Until then, do not add new project entries or describe the migration as complete.
+### Optional Marginalia
 
-Reading and About remain separate experiences. Professional work belongs in Notes, but this decision does not invent replacement About copy, a replacement About link, a Magnolia title, a page design, or publication approval.
+Add `marginalia` as an optional plain-text field in a Note's YAML frontmatter when the author supplies and approves an annotation. Omit the field when there is no approved annotation. A short aside or follow-up question fits the inline reveal. Keep essential reading context in the Note itself. The site has no automatic annotation generation.
+
+The collection displays the annotation in a native disclosure that starts closed and uses the same behavior across all three formats. Only the revealed text uses Reenie Beanie by James Grieshaber. The self-hosted Latin WOFF2 comes from Fontsource 5.3.0 and is accompanied by its [SIL Open Font License 1.1](../public/fonts/reenie-beanie/OFL.txt).
+
+The separate Notes implementation preview uses explicitly labeled neutral fixtures outside the Markdown collection. They never generate article routes. Normal builds and the combined December 11 readiness preview omit the fixtures. The combined preview uses the Magnolia copy from PR #15 and the Reading essay from PR #17 while production publication remains pending.
 
 Draft material must not appear in generated production pages, the sitemap, site search, or feeds.
 

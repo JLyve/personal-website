@@ -1,0 +1,12 @@
+---
+import type { ReadingEntry } from '../utils/reading';
+
+interface Props {
+  source: ReadingEntry['data'];
+}
+
+const { source } = Astro.props;
+---
+
+<p class="reading-introduction">{source.introduction}</p>
+<p class="reading-reflection">{source.reflection}</p>

@@ -1,51 +1,62 @@
 ---
+import type { ComponentProps } from 'astro/types';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navigation from '../components/Navigation.astro';
 import Hero from '../components/Hero.astro';
 import CollectionCard from '../components/CollectionCard.astro';
-import { getPublishedNotes, getPublishedProjects } from '../utils/content';
+import { getVisibleNotes } from '../utils/content';
+import { readinessPreviewEnabled } from '../utils/readinessPreview';
+import { getReadingEntries, hasReadingPage } from '../utils/reading';
 
-type HomepageEntry = {
-  kind: 'Note' | 'Project' | 'Reading';
-  title: string;
-  excerpt: string;
-  href?: string | undefined;
-  featured?: boolean | undefined;
-  placeholder?: boolean | undefined;
-};
+type HomepageEntry = ComponentProps<typeof CollectionCard>;
 
 const base = import.meta.env.BASE_URL;
 const examplesReviewBranch = 'preview-examples/not-entirely-unrelated-homepage';
-const reviewExamplesEnabled =
+const reviewExamplesEnabled = !readinessPreviewEnabled && (
   import.meta.env.HOMEPAGE_REVIEW_STATE === 'examples' ||
-  import.meta.env.CF_PAGES_BRANCH === examplesReviewBranch;
+  import.meta.env.CF_PAGES_BRANCH === examplesReviewBranch
+);
 
-const notes = (await getPublishedNotes())
-  .filter((note) => note.data.homepage)
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-  .map((note): HomepageEntry => ({
-    kind: 'Note',
-    title: note.data.title,
-    excerpt: note.data.description,
-    href: `${base}blog/${note.id}/`,
-    featured: note.data.homepage === 'featured',
-  }));
+let collectionEntries: HomepageEntry[];
 
-const projects = (await getPublishedProjects())
-  .filter((project) => project.data.homepage)
-  .map((project): HomepageEntry => ({
-    kind: 'Project',
-    title: project.data.title,
-    excerpt: project.data.description,
-    href: project.data.link ?? project.data.github,
-    featured: project.data.homepage === 'featured',
-  }));
+if (readinessPreviewEnabled) {
+  const [reading, notes] = await Promise.all([getReadingEntries(), getVisibleNotes()]);
+  const essay = reading.find(({ id }) => id === 'you-can-always-come-home');
+  const magnolia = notes.find(({ id }) => id === 'making-difficult-information-easier-to-use');
 
-let collectionEntries: HomepageEntry[] = [...notes, ...projects];
+  if (!essay?.data.commentary || !hasReadingPage(essay) || !magnolia || magnolia.data.format !== 'Deep Note') {
+    throw new Error('The readiness homepage requires the Alchemist essay and the Magnolia Deep Note.');
+  }
 
-if (reviewExamplesEnabled) {
+  collectionEntries = [
+    {
+      kind: 'Reading',
+      title: essay.data.commentary.title,
+      excerpt: essay.data.introduction,
+      href: `${base}reading/${essay.id}/`,
+      featured: true,
+    },
+    {
+      kind: magnolia.data.format,
+      title: magnolia.data.title,
+      excerpt: magnolia.data.description,
+      href: `${base}blog/${magnolia.id}/`,
+    },
+  ];
+} else if (reviewExamplesEnabled) {
   const { homepagePreviewEntries } = await import('../fixtures/homepagePreview');
   collectionEntries = homepagePreviewEntries;
+} else {
+  collectionEntries = (await getVisibleNotes())
+    .filter(({ data }) => data.status === 'published' && data.homepage)
+    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+    .map(({ id, data }) => ({
+      kind: 'Note',
+      title: data.title,
+      excerpt: data.description,
+      href: `${base}blog/${id}/`,
+      featured: data.homepage === 'featured',
+    }));
 }
 
 const firstEntry = collectionEntries[0];
@@ -78,6 +89,11 @@ const supportingEntries = collectionEntries.filter((entry) => entry !== featured
             )}
           </header>
           <CollectionCard {...featuredEntry} featured />
+          {readinessPreviewEnabled && (
+            <div class="featured-supporting">
+              {supportingEntries.map((entry) => <CollectionCard {...entry} />)}
+            </div>
+          )}
         </section>
       ) : (
         <section class="quiet-empty" aria-labelledby="empty-title">
@@ -94,7 +110,7 @@ const supportingEntries = collectionEntries.filter((entry) => entry !== featured
       )}
     </div>
 
-    {supportingEntries.length > 0 && (
+    {!readinessPreviewEnabled && supportingEntries.length > 0 && (
       <section class="supporting section-shell" aria-labelledby="supporting-title">
         <div class="collection-thread" aria-hidden="true"><span></span><span></span><span></span></div>
         <h2 class="visually-hidden" id="supporting-title">More from the collection</h2>
@@ -106,7 +122,6 @@ const supportingEntries = collectionEntries.filter((entry) => entry !== featured
   </main>
 
   <footer class="site-footer">
-    <p><span aria-hidden="true">✦</span> Not Entirely Unrelated is a provisional name for this review.</p>
     <p>Built from the open-source <a href="https://github.com/kpab/astro-darkness">Darkness Astro theme</a> by kpab.</p>
   </footer>
 </BaseLayout>
@@ -173,6 +188,11 @@ const supportingEntries = collectionEntries.filter((entry) => entry !== featured
   }
 
   .review-note strong { color: #d1b382; font-weight: 600; }
+
+  .featured-supporting { margin-top: 1rem; }
+  .featured-supporting :global(.card-meta) { margin-bottom: 1.15rem; }
+  .featured-supporting :global(h3) { max-width: 24ch; text-wrap: balance; }
+  .featured-supporting :global(.card-action) { margin-top: 1rem; }
 
   .supporting {
     padding: clamp(3.5rem, 6vw, 5rem) 0 clamp(5rem, 9vw, 8rem);

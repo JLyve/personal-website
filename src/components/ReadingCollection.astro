@@ -1,0 +1,153 @@
+---
+import { Image } from 'astro:assets';
+import ReadingLayout from '../layouts/ReadingLayout.astro';
+import ReadingSource from './ReadingSource.astro';
+import ReadingAnnotation from './ReadingAnnotation.astro';
+import { hasReadingPage, type ReadingEntry } from '../utils/reading';
+
+interface Props {
+  entries: ReadingEntry[];
+  review?: 'entry' | 'populated' | 'sparse' | 'empty' | undefined;
+}
+
+const { entries, review } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const description = 'Ideas and questions encountered in books, articles, and other reading.';
+const reviewLabels = {
+  entry: 'Reading preview · First entry for review',
+  populated: 'Review preview · Fictional entries and annotations',
+  sparse: 'Review preview · One fictional entry',
+  empty: 'Review preview · Empty collection',
+};
+---
+
+<ReadingLayout title="Reading | Not Entirely Unrelated" description={description}>
+  <header class="opening">
+    {review && <p class="reading-kicker">Reading</p>}
+    <h1>{review ? 'Worth exploring.' : 'Reading'}</h1>
+    <p class="opening-description">{description}</p>
+    {review && <p class="reading-review-label">{reviewLabels[review]}</p>}
+  </header>
+
+  {entries.length ? (
+    <ul class="entries" role="list">
+      {entries.map((entry) => {
+        const { data } = entry;
+        const hasPage = hasReadingPage(entry);
+        return (
+          <li>
+            <article id={`entry-${entry.id}`} class:list={['entry', { illustrated: data.image }]}>
+              <ReadingSource source={data} />
+              {data.image && (
+                <Image
+                  class="source-image"
+                  src={data.image.file}
+                  alt={data.image.alt}
+                  widths={[96, 136, 192, 272]}
+                  sizes="(max-width: 620px) 96px, 136px"
+                  width={272}
+                  format="webp"
+                />
+              )}
+              <div class="annotation">
+                <ReadingAnnotation source={data} />
+                {hasPage ? (
+                  <a class="reading-link" href={`${base}reading/${entry.id}/`}
+                    aria-label={`Continue reading: ${data.commentary?.title ?? data.title}`}>
+                    Continue reading
+                  </a>
+                ) : (
+                  <a class="reading-link" href={data.sourceUrl}
+                    aria-label={`Original source: ${data.title}`}>
+                    Original source
+                  </a>
+                )}
+              </div>
+            </article>
+          </li>
+        );
+      })}
+    </ul>
+  ) : <p class="empty">No Reading entries have been published yet.</p>}
+</ReadingLayout>
+
+<style>
+  .opening h1 {
+    margin: 0;
+    font: 300 clamp(3.25rem, 8vw, 6.5rem)/0.98 var(--font-heading);
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+
+  .opening-description {
+    max-width: 40ch;
+    margin-top: 1rem;
+    color: var(--color-text-dim);
+    line-height: 1.7;
+  }
+
+  .entries, .empty {
+    margin-top: clamp(2.25rem, 6vw, 4rem);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .entries {
+    list-style: none;
+    padding: 0;
+  }
+
+  .entries > li + li {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem 2rem;
+    padding-block: clamp(2.1rem, 5vw, 3.65rem);
+    scroll-margin-top: 6rem;
+  }
+
+  .illustrated {
+    grid-template-columns: minmax(0, 1fr) 136px;
+  }
+
+  .source-image {
+    grid-area: 1 / 2 / span 2;
+    align-self: start;
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .empty {
+    padding-block: 2rem;
+    color: var(--color-text-dim);
+  }
+
+  @media (max-width: 620px) {
+    .illustrated {
+      grid-template-columns: minmax(0, 1fr) 96px;
+      column-gap: 1rem;
+    }
+
+    .source-image {
+      grid-row: 1;
+    }
+
+    .annotation {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .entry {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .source-image {
+      grid-area: auto;
+      max-width: 96px;
+    }
+  }
+</style>

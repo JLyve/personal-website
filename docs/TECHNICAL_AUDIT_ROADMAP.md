@@ -56,7 +56,7 @@ Completed in [PR #10](https://github.com/JLyve/personal-website/pull/10):
 - `npm ci` succeeds from the lockfile.
 - Astro and TypeScript checks report no errors, warnings, or hints.
 - The static production build succeeds.
-- The current generated routes are Home, About, Notes, Projects, and `robots.txt`.
+- The baseline through PR #13 generates Home, About, Notes, Projects, and `robots.txt`. The November 30 Notes review proposes redirecting the legacy Projects route to Notes.
 - Canonical URLs use the configured Cloudflare production address.
 - Cloudflare production deployment is working.
 - Theme license and attribution remain intact.
@@ -121,7 +121,7 @@ The following work is required before launch, but should resume only when the si
 Resume the comprehensive launch-readiness phase when all of the following are substantially true:
 
 - the site name and identity are approved;
-- Home, About, Notes, Projects, and primary navigation are structurally stable;
+- Home, About, Notes, and primary navigation are structurally stable, and legacy routes have deliberate handling;
 - final or near-final public copy is present;
 - at least one representative approved Note is available if Notes will be part of launch;
 - representative images or other media are present if they will be part of launch; and
