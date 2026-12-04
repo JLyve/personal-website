@@ -191,6 +191,9 @@ const supportingEntries = collectionEntries.filter((entry) => entry !== featured
   .review-note strong { color: #d1b382; font-weight: 600; }
 
   .featured-supporting { margin-top: 1rem; }
+  .featured-supporting :global(.card-meta) { margin-bottom: 1.15rem; }
+  .featured-supporting :global(h3) { max-width: 24ch; text-wrap: balance; }
+  .featured-supporting :global(.card-action) { margin-top: 1rem; }
 
   .supporting {
     padding: clamp(3.5rem, 6vw, 5rem) 0 clamp(5rem, 9vw, 8rem);
