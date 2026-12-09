@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
 import ThreeBackground from '../components/ThreeBackground.astro';
+import { pageMetadata } from '../utils/pageMetadata';
 import { SITE_INDEXING_ENABLED } from '../../site.config.mjs';
 import frauncesHomepage from '../assets/homepage-fonts/fraunces.woff2?inline';
 import newsreaderHomepage from '../assets/homepage-fonts/newsreader-300.woff2?inline';
@@ -19,6 +20,13 @@ const {
   editorial = false,
 } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const metadata = editorial ? pageMetadata[Astro.url.pathname.slice(base.length - 1)] : undefined;
+const previewURL = process.env.CF_PAGES === '1' && process.env.CF_PAGES_BRANCH !== 'main'
+  ? process.env.CF_PAGES_URL
+  : undefined;
+const shareImageURL = metadata
+  ? new URL(`${base}social/${metadata.image}`, previewURL || canonicalURL).href
+  : undefined;
 const homepage = editorial && Astro.url.pathname === base;
 const homepageFontRange = 'U+0020-007E,U+00A0,U+00B7,U+2013-2019,U+2022,U+2026,U+2190-2192';
 ---
@@ -27,7 +35,7 @@ const homepageFontRange = 'U+0020-007E,U+00A0,U+00B7,U+2013-2019,U+2022,U+2026,U
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="description" content={description} />
+    <meta name="description" content={metadata?.description ?? description} />
     <meta
       name="robots"
       content={SITE_INDEXING_ENABLED
@@ -36,6 +44,25 @@ const homepageFontRange = 'U+0020-007E,U+00A0,U+00B7,U+2013-2019,U+2022,U+2026,U
     />
     <meta name="viewport" content="width=device-width" />
     <link rel="canonical" href={canonicalURL} />
+    {metadata && shareImageURL && (
+      <>
+        <meta property="og:site_name" content="Not Entirely Unrelated" />
+        <meta property="og:type" content={metadata.type ?? 'website'} />
+        <meta property="og:url" content={canonicalURL.href} />
+        <meta property="og:title" content={metadata.shareTitle} />
+        <meta property="og:description" content={metadata.description} />
+        <meta property="og:image" content={shareImageURL} />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={metadata.shareTitle} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={metadata.shareTitle} />
+        <meta name="twitter:description" content={metadata.description} />
+        <meta name="twitter:image" content={shareImageURL} />
+        <meta name="twitter:image:alt" content={metadata.shareTitle} />
+      </>
+    )}
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <meta name="generator" content={Astro.generator} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -64,7 +91,7 @@ const homepageFontRange = 'U+0020-007E,U+00A0,U+00B7,U+2013-2019,U+2022,U+2026,U
         }
       `} />
     )}
-    <title>{title}</title>
+    <title>{metadata?.title ?? title}</title>
     <ClientRouter />
   </head>
   <body class:list={{ 'editorial-page': editorial }}>

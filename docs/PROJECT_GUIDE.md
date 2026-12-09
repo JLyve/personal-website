@@ -212,7 +212,7 @@ npm run preview
 
 The `preview/december-11-readiness` branch combines [Notes and Projects retirement](https://github.com/JLyve/personal-website/pull/16), the [Magnolia copyedit](https://github.com/JLyve/personal-website/pull/15), and the [Reading entry and December 4 opening correction](https://github.com/JLyve/personal-website/pull/17). Cloudflare Pages on this exact branch shows the two real pieces and a Reading navigation link. The homepage leads with **You Can Always Come Home** labeled Reading and places **Making Difficult Information Easier to Use** labeled Deep Note directly below it. This ordering is approved for the combined preview. The combined build excludes all sample content and comparison routes. The build generates a root `404.html` so Cloudflare Pages serves a not-found page on missing URLs. The legacy Projects redirects still go directly to `/blog/`. The homepage ships compact copies of the existing Fraunces Italic and Newsreader Light heading fonts with its HTML so their loading does not move the welcome and featured section after first paint. The Latin subsets retain optical sizing. The [Fraunces license](../src/assets/homepage-fonts/fraunces-OFL.txt) and [Newsreader license](../src/assets/homepage-fonts/newsreader-OFL.txt) are included.
 
-Both pieces have preview status. The Magnolia date is held for review and omitted from the page, collection, and structured data. The Reading entry's date added is for ordering. Final Reading presentation and navigation, homepage curation, article metadata, the publishing review, and launch approval remain open.
+Both pieces have preview status. The Magnolia date is held for review and omitted from the page, collection, and structured data. The Reading entry's date added is for ordering. Final Reading presentation and navigation, homepage curation, article publication dates, the publishing review, and launch approval remain open.
 
 To reproduce the combined preview, run:
 
@@ -288,7 +288,9 @@ Use these Cloudflare Pages build settings:
 
 The site is a static Astro build, so it does not need a Cloudflare server adapter or server-side runtime.
 
-The website is deployed at `https://personal-website-alg.pages.dev`. The Astro configuration uses that production address for canonical links and, once indexing is enabled, the sitemap. It serves the website at the root with no `/astro-darkness` path.
+The website is deployed at `https://personal-website-alg.pages.dev`. The Astro configuration uses that production address for canonical links and, once indexing is enabled, the sitemap. It serves the website at the root with no `/astro-darkness` path. The intended public address is `jasonlyvers.com`. DNS and the canonical address will be updated during separate domain setup.
+
+The six launch pages use the page titles, descriptions, and share cards approved from the December 9 release review packet (`68cce77`). The metadata is defined in `src/utils/pageMetadata.ts`. The 1200 × 630 PNG cards in `public/social/` use the reviewed espresso-and-gold artwork and each page’s approved share title. Cloudflare previews use their own deployment URL for share images so those files can be reviewed before release. Canonical URLs continue to use the configured site address.
 
 ### Pre-launch search lock
 
