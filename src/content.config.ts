@@ -27,7 +27,6 @@ const noteFormat = z.enum(['Field Note', 'Deep Note', 'Experiment']);
 const noteBase = z.object({
   title: nonEmptyString,
   description: nonEmptyString,
-  pubDate: z.coerce.date(),
   updatedDate: z.coerce.date().optional(),
   heroImage: z.string().optional(),
   tags: z.array(nonEmptyString).optional(),
@@ -35,20 +34,29 @@ const noteBase = z.object({
   marginalia: nonEmptyString.optional(),
 });
 
+const datedNote = noteBase.extend({ pubDate: z.coerce.date() });
+const attributedNote = noteBase.extend({
+  author: nonEmptyString,
+  format: noteFormat,
+  tags: z.array(nonEmptyString).min(1),
+});
+
 const noteSchema = z.discriminatedUnion('status', [
-  noteBase.extend({
+  datedNote.extend({
     status: z.literal('draft'),
     author: nonEmptyString.optional(),
     format: noteFormat.optional(),
   }),
-  noteBase.extend({
-    status: z.enum(['published', 'preview']),
-    author: nonEmptyString,
-    format: noteFormat,
-    tags: z.array(nonEmptyString).min(1),
+  attributedNote.extend({
+    status: z.literal('published'),
+    pubDate: z.coerce.date(),
+  }),
+  attributedNote.extend({
+    status: z.literal('preview'),
+    pubDate: z.coerce.date().optional(),
   }),
 ]).superRefine((note, context) => {
-  if (note.updatedDate && note.updatedDate < note.pubDate) {
+  if (note.updatedDate && note.pubDate && note.updatedDate < note.pubDate) {
     context.addIssue({
       code: 'custom',
       path: ['updatedDate'],

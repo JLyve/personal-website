@@ -221,6 +221,12 @@ CF_PAGES=1 CF_PAGES_BRANCH=preview/december-11-readiness npm run build
 npm run check:search
 ```
 
+### Launch candidate review in draft PR #19
+
+Normal builds use the Reading collection for the navigation link and use the approved preview order when both entries are eligible: **You Can Always Come Home** first and **Making Difficult Information Easier to Use** second. The existing combined branch remains the only Cloudflare review branch for this candidate. The two article bodies and the Reading card rule carry forward as reviewed.
+
+Both articles retain preview status in the repository. Magnolia’s provisional publication date is removed. A published Note still requires a confirmed publication date, and Reading’s date added is for sorting. A disposable local rehearsal can exercise the normal build without the Cloudflare preview flags. Keep any rehearsal-only content admission out of the PR and keep search indexing disabled.
+
 ## How Codex makes and saves changes
 
 The owner can describe a change in ordinary language. For example:

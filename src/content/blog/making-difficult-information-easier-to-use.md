@@ -2,7 +2,6 @@
 status: preview
 title: Making Difficult Information Easier to Use
 description: How I built Magnolia Cremations’ content process by combining AI-assisted research, professional review, and attention to what grieving readers need.
-pubDate: 2026-11-20
 author: Jason Lyvers
 format: Deep Note
 tags:
