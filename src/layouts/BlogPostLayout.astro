@@ -1,6 +1,7 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import Navigation from '../components/Navigation.astro';
+import { articleAuthor } from '../utils/structuredData';
 import '../styles/magnolia-deep-note-preview.css';
 
 interface Props {
@@ -16,7 +17,7 @@ interface Props {
 
 const base = import.meta.env.BASE_URL;
 const { title, description, pubDate, updatedDate, author, format, tags, magnoliaPreview } = Astro.props;
-const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
 const formattedPubDate = pubDate?.toLocaleDateString('en-US', {
   year: 'numeric',
@@ -38,20 +39,16 @@ const structuredData = {
   headline: title,
   description,
   articleSection: format,
-  author: {
-    '@type': 'Person',
-    name: author,
-  },
+  author: articleAuthor(author, canonicalURL, base),
   ...(pubDate ? { datePublished: pubDate.toISOString() } : {}),
   ...(updatedDate ? { dateModified: updatedDate.toISOString() } : {}),
-  mainEntityOfPage: canonicalURL,
+  mainEntityOfPage: canonicalURL.href,
   ...(tags?.length ? { keywords: tags } : {}),
 };
 ---
 
-<BaseLayout editorial title={`${title} | Notes`} description={description}>
+<BaseLayout editorial title={`${title} | Notes`} description={description} structuredData={structuredData}>
   <Navigation />
-  <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
   <article class:list={['blog-post', { 'magnolia-deep-note-preview': magnoliaPreview }]}>
     <div class="container">

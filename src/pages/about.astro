@@ -1,9 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navigation from '../components/Navigation.astro';
+import { JASON_LINKEDIN_URL, JASON_PORTRAIT_PATH } from '../utils/structuredData';
 
 const base = import.meta.env.BASE_URL;
-const portraitSrc = `${base}images/jason-portrait-window-896.webp`;
+const portraitSrc = `${base}${JASON_PORTRAIT_PATH}`;
 const notesHref = `${base}blog/`;
 ---
 
@@ -75,7 +76,7 @@ const notesHref = `${base}blog/`;
             <p>Those questions shape how I work on websites and search. They also shape how I think about content that may appear in AI-generated answers.</p>
             <p>AI is part of my process. I use it to research, compare sources, test ideas, and pressure-check writing. Two models can agree and still be wrong. I still read the work, check the links, and verify the claims. The final judgment stays with the person whose name is on the work.</p>
             <p>LinkedIn has the dates and job titles, because someone ought to keep them in order.</p>
-            <p class="preview-link-label"><a href="https://www.linkedin.com/in/jasonlyvers/">View my experience on LinkedIn</a></p>
+            <p class="preview-link-label"><a href={JASON_LINKEDIN_URL}>View my experience on LinkedIn</a></p>
           </div>
         </section>
 
@@ -119,7 +120,7 @@ const notesHref = `${base}blog/`;
             <p>No pitch required.</p>
             <div class="preview-actions" role="group" aria-label="Contact links">
               <a class="preview-link-label" href="mailto:jasonalyvers@gmail.com">Email Jason</a>
-              <a class="preview-link-label" href="https://www.linkedin.com/in/jasonlyvers/">Find me on LinkedIn</a>
+              <a class="preview-link-label" href={JASON_LINKEDIN_URL}>Find me on LinkedIn</a>
             </div>
           </div>
         </section>

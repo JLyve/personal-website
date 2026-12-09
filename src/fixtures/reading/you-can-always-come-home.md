@@ -2,7 +2,7 @@
 status: preview
 sourceType: Book
 title: The Alchemist
-sourceCredit: Paulo Coelho
+sourceAuthor: Paulo Coelho
 sourceUrl: https://www.harperreach.com/products/collins-readers-the-alchemist-paulo-coelho-9780007155668/
 readingStatus: completed
 dateAdded: 2026-12-03

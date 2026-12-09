@@ -76,6 +76,7 @@ const reading = defineCollection({
     status: z.enum(['draft', 'published', 'preview']),
     sourceType: z.enum(['Book', 'Article', 'Essay', 'Research paper', 'Other']),
     title: nonEmptyString,
+    sourceAuthor: nonEmptyString.optional(),
     sourceCredit: nonEmptyString.optional(),
     sourceUrl: readingReviewEnabled
       ? z.union([readingSource, z.string().regex(/^\/reading\/review\/sources\/#[-a-z]+$/)])

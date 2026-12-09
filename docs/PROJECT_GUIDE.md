@@ -193,7 +193,7 @@ The annotated Reading journal is approved for implementation preview. Cloudflare
 For approved content, keep one Markdown file per source in `src/content/reading/`. Use these frontmatter fields:
 
 - `status` is `draft`, `published`, or `preview`. Put preview-authorized entries in `src/fixtures/reading/` with `status: preview`. Production generates pages for published entries in `src/content/reading/`. Keep private drafts outside GitHub.
-- `sourceType` is `Book`, `Article`, `Essay`, `Research paper`, or `Other`. Add the source `title`, optional `sourceCredit` for the author or publication, and an HTTPS or HTTP `sourceUrl`.
+- `sourceType` is `Book`, `Article`, `Essay`, `Research paper`, or `Other`. Add the source `title`, optional `sourceAuthor` for a confirmed individual author or `sourceCredit` for another attribution, and an HTTPS or HTTP `sourceUrl`.
 - `readingStatus` is `exploring` or `completed`. The collection labels work in progress. `dateAdded` temporarily sorts entries newest first, then by slug for ties. It records entry to the collection or preview. A publication date requires separate editorial approval.
 - `introduction` and `reflection` are concise plain text. An empty Markdown body makes a standalone entry. Add a body to create a full page. Optional `commentary.title`, `commentary.subtitle`, and `commentary.author` identify a separately titled essay. The full essay uses its supplied opening.
 - Optional `image.file` points to an approved repository-local image beside the Markdown. Set `image.alt` to a useful description, or an empty string if the title and credit already convey its purpose. Astro generates responsive WebP widths for the static Cloudflare deployment. Keep Reading fixtures and their original placeholder cover out of `public/`.
@@ -291,6 +291,8 @@ The site is a static Astro build, so it does not need a Cloudflare server adapte
 The website is deployed at `https://personal-website-alg.pages.dev`. The Astro configuration uses that production address for canonical links and, once indexing is enabled, the sitemap. It serves the website at the root with no `/astro-darkness` path. The intended public address is `jasonlyvers.com`. DNS and the canonical address will be updated during separate domain setup.
 
 The six launch pages use the page titles, descriptions, and share cards approved from the December 9 release review packet (`68cce77`). The metadata is defined in `src/utils/pageMetadata.ts`. The 1200 × 630 PNG cards in `public/social/` use the reviewed espresso-and-gold artwork and each page’s approved share title. Cloudflare previews use their own deployment URL for share images so those files can be reviewed before release. Canonical URLs continue to use the configured site address.
+
+The launch pages use `WebSite` on Home, `ProfilePage` on About, `CollectionPage` on Notes and Reading, and `BlogPosting` or `Article` on the two article pages. Jason Lyvers uses one person ID based on the configured canonical About URL. His `sameAs` matches both visible LinkedIn links on About. The Reading essay credits the source book’s author separately. Include only accurate properties supported by the visible page or approved metadata. Publication dates stay omitted until confirmed. Validate the rendered JSON-LD from the build while the search lock is on.
 
 ### Pre-launch search lock
 

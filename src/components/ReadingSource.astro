@@ -7,6 +7,7 @@ interface Props {
 }
 
 const { source, heading: Heading = 'h2' } = Astro.props;
+const credit = source.sourceAuthor ?? source.sourceCredit;
 const words = source.title.split(/\s+/u);
 const stars = [{ wordIndex: 0, position: 'start' }];
 if (words.length > 1) {
@@ -40,7 +41,7 @@ const phase = Array.from(source.title).reduce(
       ) : word}</>;
     })}
   </Heading>
-  {source.sourceCredit && <p class="reading-credit">{source.sourceCredit}</p>}
+  {credit && <p class="reading-credit">{credit}</p>}
   {source.readingStatus === 'exploring' && <p class="reading-status">Currently exploring</p>}
 </header>
 
