@@ -1,4 +1,4 @@
-export const JASON_LINKEDIN_URL = 'https://www.linkedin.com/in/jason-lyvers/';
+export const JASON_LINKEDIN_URL = 'https://www.linkedin.com/in/jasonlyvers/';
 export const JASON_PORTRAIT_PATH = 'images/jason-portrait-window-896.webp';
 
 const jasonName = 'Jason Lyvers';
