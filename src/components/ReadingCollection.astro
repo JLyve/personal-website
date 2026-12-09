@@ -34,7 +34,6 @@ const reviewLabels = {
       {entries.map((entry) => {
         const { data } = entry;
         const hasPage = hasReadingPage(entry);
-        const essayTitle = entry.id === 'you-can-always-come-home' ? data.commentary?.title : undefined;
         return (
           <li>
             <article id={`entry-${entry.id}`} class:list={['entry', { illustrated: data.image }]}>
@@ -53,9 +52,8 @@ const reviewLabels = {
               <div class="annotation">
                 <ReadingAnnotation source={data} />
                 {hasPage ? (
-                  <a class="reading-link" href={`${base}reading/${entry.id}/`}
-                    aria-label={essayTitle ? undefined : `Continue reading: ${data.commentary?.title ?? data.title}`}>
-                    {essayTitle ? `Read the essay: ${essayTitle}` : 'Continue reading'}
+                  <a class="reading-link" href={`${base}reading/${entry.id}/`}>
+                    Read the essay: {data.commentary?.title ?? data.title}
                   </a>
                 ) : (
                   <a class="reading-link" href={data.sourceUrl}
