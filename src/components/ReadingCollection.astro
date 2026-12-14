@@ -51,7 +51,7 @@ const reviewLabels = {
               )}
               <div class="annotation">
                 <ReadingAnnotation source={data}>
-                  <p slot="reflection-label" class="reflection-label">A personal reflection</p>
+                  <p slot="reflection-label" class="reflection-label">A personal reflection:</p>
                 </ReadingAnnotation>
                 {hasPage ? (
                   <a class="reading-link essay-link" href={`${base}reading/${entry.id}/`}>
@@ -129,8 +129,7 @@ const reviewLabels = {
 
   .reflection-label {
     margin: 1.2rem 0 0.4rem;
-    padding-inline-start: calc(1px + clamp(0.85rem, 2.5vw, 1.4rem));
-    color: var(--color-text-dim);
+    color: var(--reading-gold);
     font-size: 0.68rem;
     font-weight: 600;
     letter-spacing: 0.12em;

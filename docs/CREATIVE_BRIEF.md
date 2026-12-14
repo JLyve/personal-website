@@ -114,7 +114,7 @@ A short entry can live in the collection and link directly to its source. Substa
 
 #### Reading collection hierarchy and links (approved for preview 2026-12-14)
 
-In the shared Reading collection entry, slightly reduce the introduction and reflection sizes so the source title leads. Widen the reflection's reading column and put the small uppercase **A PERSONAL REFLECTION** label immediately above it. Keep the reflection in upright Newsreader with warm cream text and its thin antique-gold rule. Preserve the title's existing magical treatment.
+In the shared Reading collection entry, slightly reduce the introduction and reflection sizes so the source title leads. Widen the reflection's reading column and put the small uppercase **A PERSONAL REFLECTION:** label immediately above it. Use the essay link's antique gold (#d6b477) and align the label with the introduction and the left edge of the reflection's rule. Keep the reflection text indented in upright Newsreader with warm cream text and its thin antique-gold rule. Preserve the title's existing magical treatment.
 
 Append a thin right-pointing arrow to essay links. Keep it close to the final word so it wraps with the text, share the link's antique-gold color, and retain the text underline. The arrow is static and decorative, and assistive technology reads the existing link text. This treatment applies to collection entries with essay links. Standalone links to original sources and full essay pages keep their existing treatment. The approval covers the preview in [draft PR #19](https://github.com/JLyve/personal-website/pull/19).
 
