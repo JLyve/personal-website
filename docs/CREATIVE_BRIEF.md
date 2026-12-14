@@ -6,6 +6,20 @@ Status: approved permanent website name, approved starting baseline for the sear
 
 Jason approved **Not Entirely Unrelated** as the permanent website name. Use it in the site header, page and sharing metadata, and structured data. This supersedes the earlier working name **The Curiosity Engine** and the preview-era references to **Not Entirely Unrelated** as a provisional name. The approval is recorded in [draft PR #19](https://github.com/JLyve/personal-website/pull/19) and does not authorize publication or indexing.
 
+## About: How I work (approved for preview 2026-12-14)
+
+Jason approved the following five paragraphs for the **How I work** section in [draft PR #19](https://github.com/JLyve/personal-website/pull/19). They supersede the previous body copy for this section. The heading, section number, typography, charm, and existing LinkedIn link carry forward. This approval covers the draft preview. Publication requires separate approval.
+
+> I've never been a big fan of meetings, but I love the kind of conversations where something one person says may trigger an idea in someone else. I enjoy being in environments where people feel comfortable tossing around ideas and asking questions without worrying about how they'll be perceived.
+>
+> Like most of us, I enjoy being right. But I also recognize that surrounding myself with people who think like me is probably not the best way to grow. It takes trust to create an environment where people feel just as comfortable disagreeing with each other as they do agreeing.
+>
+> I like to think things through, but once a conversation starts going in circles, I'm usually ready to do something. Taking action tends to uncover questions and opportunities we wouldn't have discovered sitting around talking about them.
+>
+> I also really enjoy seeing people win. There's something particularly rewarding about watching someone take another step in their growth, seeing them recognize it in themselves, and knowing I played some small part in it.
+>
+> LinkedIn has the dates and job titles, because someone ought to keep them in order.
+
 ## Production starting baseline (approved 2026-11-17)
 
 Jason approved the current PR #13 result for publication to the existing search-hidden production site as a starting baseline. This approval supersedes the merge and production-publication deferrals recorded in the dated preview notes below; those notes remain as historical context for how the result developed.
@@ -212,7 +226,7 @@ I’m interested in what other people think and why they see things the way they
 
 Either one counts.
 
-#### How I work
+#### How I work (historical copy, superseded 2026-12-14)
 
 Most marketing advice starts with a tactic. I usually want to back up a step.
 
