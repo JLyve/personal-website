@@ -112,6 +112,12 @@ A short entry can live in the collection and link directly to its source. Substa
 
 “Worth exploring.” is the provisional preview heading. The primary review shows the owner-approved preview of “You Can Always Come Home,” a text-only commentary on Paulo Coelho’s The Alchemist. The collection foregrounds the book and the full page foregrounds the essay. Clearly labeled fictional examples and the original mock cover are available in the comparison states. The final heading, ordering, curation, production content approval, and public navigation release remain open. Approval covers review of the website preview.
 
+#### Reading collection hierarchy and links (approved for preview 2026-12-14)
+
+In the shared Reading collection entry, slightly reduce the introduction and reflection sizes so the source title leads. Widen the reflection's reading column and put the small uppercase **A PERSONAL REFLECTION** label immediately above it. Keep the reflection in upright Newsreader with warm cream text and its thin antique-gold rule. Preserve the title's existing magical treatment.
+
+Append a thin right-pointing arrow to essay links. Keep it close to the final word so it wraps with the text, share the link's antique-gold color, and retain the text underline. The arrow is static and decorative, and assistive technology reads the existing link text. This treatment applies to collection entries with essay links. Standalone links to original sources and full essay pages keep their existing treatment. The approval covers the preview in [draft PR #19](https://github.com/JLyve/personal-website/pull/19).
+
 ### Homepage hierarchy (proposed)
 
 1. Restrained hero: intriguing idea, short explanation, clear route into content; identity present but understated.

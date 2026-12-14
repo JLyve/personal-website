@@ -9,4 +9,5 @@ const { source } = Astro.props;
 ---
 
 <p class="reading-introduction">{source.introduction}</p>
+<slot name="reflection-label" />
 <p class="reading-reflection">{source.reflection}</p>

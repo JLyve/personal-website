@@ -50,10 +50,14 @@ const reviewLabels = {
                 />
               )}
               <div class="annotation">
-                <ReadingAnnotation source={data} />
+                <ReadingAnnotation source={data}>
+                  <p slot="reflection-label" class="reflection-label">A personal reflection</p>
+                </ReadingAnnotation>
                 {hasPage ? (
-                  <a class="reading-link" href={`${base}reading/${entry.id}/`}>
-                    Read the essay: {data.commentary?.title ?? data.title}
+                  <a class="reading-link essay-link" href={`${base}reading/${entry.id}/`}>
+                    <span>
+                      <span class="essay-link-text">Read the essay: {data.commentary?.title ?? data.title}</span><span class="essay-link-arrow" aria-hidden="true">&#8288;&#8239;→</span>
+                    </span>
                   </a>
                 ) : (
                   <a class="reading-link" href={data.sourceUrl}
@@ -117,6 +121,39 @@ const reviewLabels = {
     display: block;
     width: 100%;
     height: auto;
+  }
+
+  .annotation :global(.reading-introduction) {
+    font-size: 0.95rem;
+  }
+
+  .reflection-label {
+    margin: 1.2rem 0 0.4rem;
+    padding-inline-start: calc(1px + clamp(0.85rem, 2.5vw, 1.4rem));
+    color: var(--color-text-dim);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .annotation :global(.reading-reflection) {
+    max-width: 49ch;
+    margin-block-start: 0;
+    font-size: clamp(1.2rem, 2.15vw, 1.45rem);
+  }
+
+  .essay-link {
+    text-decoration-line: none;
+  }
+
+  .essay-link-text {
+    text-decoration: underline 1px;
+    text-underline-offset: 0.25em;
+  }
+
+  .essay-link-arrow {
+    font-weight: 400;
   }
 
   .empty {
