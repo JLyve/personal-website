@@ -1,6 +1,10 @@
 # Personal Website -- Creative & Strategy Brief
 
-Status: approved production starting baseline for the search-hidden site and an approved Notes collection implementation preview. Updated 2026-11-30.
+Status: approved permanent website name, approved starting baseline for the search-hidden site, and approved implementation previews. Updated 2026-12-14.
+
+## Permanent website name (approved 2026-12-14)
+
+Jason approved **Not Entirely Unrelated** as the permanent website name. Use it in the site header, page and sharing metadata, and structured data. This supersedes the earlier working name **The Curiosity Engine** and the preview-era references to **Not Entirely Unrelated** as a provisional name. The approval is recorded in [draft PR #19](https://github.com/JLyve/personal-website/pull/19) and does not authorize publication or indexing.
 
 ## Production starting baseline (approved 2026-11-17)
 
@@ -18,7 +22,7 @@ The approved production baseline includes:
 - the title star and four larger, faster section charms; and
 - the current responsive, accessibility, keyboard, and reduced-motion behavior.
 
-Approval establishes a production starting point, not a permanent creative lock. The site name, homepage wording, About copy, portrait treatment, and motion may be refined in later reviewed pull requests.
+The starting baseline records the November 17 approval. The December 14 decision above settles the permanent website name. Later copy, portrait, and motion refinements have their own approval scope.
 
 The following publication safeguards remain in force:
 
@@ -60,7 +64,7 @@ Use the approved paragraph from [PR #16](https://github.com/JLyve/personal-websi
 
 ## Purpose and positioning
 
-A personal collection of ideas, experiments, and things worth thinking about. A curious person's home for marketing/strategy, books/reading, philosophy, creativity, personal reflection, and future interests. Not a conventional résumé site, corporate marketing funnel, or narrowly limited subject blog. Working concept: “The Curiosity Engine”; working hero thought: “Curiosity is a way of life.” Neither is approved final branding or final published copy.
+A personal collection of ideas, experiments, and things worth thinking about. A curious person's home for marketing/strategy, books/reading, philosophy, creativity, personal reflection, and future interests. Not a conventional résumé site, corporate marketing funnel, or narrowly limited subject blog. Early planning used “The Curiosity Engine” as a working concept and “Curiosity is a way of life” as a working welcome thought. The December 14 name approval supersedes the working concept. The earlier welcome thought remains a historical draft.
 
 ### Three balanced goals
 
@@ -122,9 +126,19 @@ Keep the existing welcome heading exactly as written. **I'm Jason Lyvers, a digi
 
 Feature **You Can Always Come Home** as **Reading** and place **Making Difficult Information Easier to Use** as **Deep Note** immediately below it on desktop and mobile. Give Reading the larger feature treatment. This curation is approved for the combined Cloudflare preview.
 
+### December 14 homepage refinements (approved for preview)
+
+Keep the welcome headline and put this paragraph immediately below it using the existing supporting text treatment. This paragraph supersedes the earlier preview decision to leave the welcome without supporting copy.
+
+> This is where I share things I'm working on, books that have made me think, and ideas I'm still trying to make sense of.
+
+Keep the feature order and use this excerpt only on the homepage card for **You Can Always Come Home**. Italicize the book title.
+
+> Two ideas from Paulo Coelho's *The Alchemist* really stuck with me: the language of the universe and the treasures we carry within ourselves.
+
 ## Homepage design direction for the first Codex preview (agreed 2026-10-30)
 
-The dated subsections below preserve the review instructions and approval boundaries that applied while PR #13 was being developed. Statements that the current PR #13 result was not approved for merge or production were superseded by the production starting-baseline approval on 2026-11-17. The restrictions on example content, search indexing, private material, and separate future decisions remain active.
+The dated subsections below preserve the review instructions and approval boundaries that applied while PR #13 was being developed. Statements that the current PR #13 result was not approved for merge or production were superseded by the production starting-baseline approval on 2026-11-17. The restrictions on example content, search indexing, private material, and separate future decisions remain active. References below to a provisional name or selected name direction describe earlier previews. The December 14 permanent-name decision supersedes them.
 
 References below to Projects, the Projects route, and “Explore selected projects” are preserved as PR #13 history. See the November 30 Notes preview above for the current review scope.
 
@@ -333,7 +347,7 @@ Astro's static pages should be crawlable and fast. Verify unique titles/descript
 
 ## Open decisions (do not guess)
 
-Possible future refinements to the site name and logo treatment, homepage wording, About copy, portrait treatment, and motion; exact palette and font-loading/performance decisions; content inventory; final layouts beyond the current Home and About baseline; taxonomy; custom domain; new pages; professional evidence; future content; and search-indexing launch approval. Magnolia's metadata, claims review, and production publication also remain open. The current production baseline may be revised through later reviewed pull requests; do not treat approval of PR #13 or the Notes-architecture decision as approval of these deferred decisions.
+Possible future refinements to the logo treatment, About copy, portrait treatment, and motion; exact palette and font-loading/performance decisions; content inventory; final layouts beyond the current Home and About baseline; taxonomy; custom domain; new pages; professional evidence; future content; and search-indexing launch approval. Magnolia's metadata, claims review, and production publication also remain open. The current production baseline may be revised through later reviewed pull requests; do not treat approval of PR #13 or the Notes-architecture decision as approval of these deferred decisions.
 
 ## Links
 

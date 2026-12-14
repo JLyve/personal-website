@@ -2,7 +2,7 @@
 interface Props {
   kind: 'Note' | 'Deep Note' | 'Reading';
   title: string;
-  excerpt: string;
+  excerpt: string | { before: string; bookTitle: string; after: string };
   href?: string | undefined;
   featured?: boolean | undefined;
   placeholder?: boolean | undefined;
@@ -19,7 +19,7 @@ const CardContent = href ? 'a' : 'div';
       {placeholder && <span>Layout example</span>}
     </div>
     <h3>{title}</h3>
-    <p>{excerpt}</p>
+    <p>{typeof excerpt === 'string' ? excerpt : <>{excerpt.before}<cite>{excerpt.bookTitle}</cite>{excerpt.after}</>}</p>
     {href && (
       <span class="card-action">
         Open {kind.toLowerCase()}

@@ -67,7 +67,7 @@ The following work is required before launch, but should resume only when the si
 
 ### Technical SEO and discovery
 
-- Approve the final site name, public identity, page titles, and meta descriptions.
+- The permanent name **Not Entirely Unrelated** was approved on December 14, 2026. Verify the approved page titles and meta descriptions in the release build.
 - Add accurate Open Graph and social-sharing metadata and an approved social image.
 - Add only truthful, visible structured data: `WebSite` and eligible person/profile data, plus `BlogPosting` for approved Notes.
 - Validate internal links, canonical URLs, trailing-slash behavior, status codes, redirects, and duplicate-content risks.
@@ -133,7 +133,8 @@ Resume the article-specific review earlier if the first Note is ready to publish
 
 Do not enable search indexing until every mandatory gate below is complete:
 
-- [ ] Final public name, identity, copy, and content are approved.
+- [x] The permanent website name **Not Entirely Unrelated** is approved.
+- [ ] Final public presentation, copy, and content are approved for release.
 - [ ] Final routes, canonical domain, and redirect requirements are approved.
 - [ ] Browser-based mobile testing is complete at 360px, 390px, and 430px.
 - [ ] Keyboard and WCAG 2.2 AA review is complete, with material issues resolved.

@@ -37,7 +37,11 @@ if (curatedCollection) {
     {
       kind: 'Reading',
       title: commentary.title,
-      excerpt: essay.data.introduction,
+      excerpt: {
+        before: "Two ideas from Paulo Coelho's ",
+        bookTitle: 'The Alchemist',
+        after: ' really stuck with me: the language of the universe and the treasures we carry within ourselves.',
+      },
       href: `${base}reading/${essay.id}/`,
       featured: true,
     },
@@ -73,7 +77,7 @@ const featuredEntry = collectionEntries.find((entry) => entry.featured);
 const supportingEntries = collectionEntries.filter((entry) => entry !== featuredEntry);
 ---
 
-<BaseLayout editorial title="Not Entirely Unrelated by Jason Lyvers — Homepage preview" description="A review-only homepage preview for Jason Lyvers’s personal collection. The name and welcome wording remain provisional.">
+<BaseLayout editorial>
   <Navigation />
 
   <main class="collection-home">

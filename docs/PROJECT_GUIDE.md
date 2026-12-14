@@ -223,6 +223,8 @@ npm run check:search
 
 ### Launch candidate review in draft PR #19
 
+Jason approved **Not Entirely Unrelated** as the permanent website name on December 14, 2026. The [Creative Brief](CREATIVE_BRIEF.md#permanent-website-name-approved-2026-12-14) records the approval and earlier naming history. The approved Home metadata, header name, and structured data already use it. Draft PR #19 adds the approved welcome paragraph below the existing headline and the approved Alchemist excerpt only to the homepage feature. This approval covers preview implementation.
+
 Normal builds use the Reading collection for the navigation link and use the approved preview order when both entries are eligible: **You Can Always Come Home** first and **Making Difficult Information Easier to Use** second. The existing combined branch remains the only Cloudflare review branch for this candidate. The two article bodies and the Reading card rule carry forward as reviewed.
 
 Both articles retain preview status in the repository. Magnolia’s provisional publication date is removed. A published Note still requires a confirmed publication date, and Reading’s date added is for sorting. A disposable local rehearsal can exercise the normal build without the Cloudflare preview flags. Keep any rehearsal-only content admission out of the PR and keep search indexing disabled.
@@ -296,7 +298,7 @@ The launch pages use `WebSite` on Home, `ProfilePage` on About, `CollectionPage`
 
 ### Pre-launch search lock
 
-The public Cloudflare address remains intentionally hidden from search results while the site name, copy, metadata, and content are unfinished. `SITE_INDEXING_ENABLED` in `site.config.mjs` is the single launch switch and must remain `false` until the owner explicitly approves search indexing.
+The public Cloudflare address remains intentionally hidden from search results pending separate launch and indexing approval. `SITE_INDEXING_ENABLED` in `site.config.mjs` is the single launch switch and must remain `false` until the owner explicitly approves search indexing.
 
 While the switch is off:
 
