@@ -7,7 +7,7 @@ const home = import.meta.env.BASE_URL;
 
 <BaseLayout editorial title="Page not found | Not Entirely Unrelated" description="The requested page could not be found.">
   <Navigation />
-  <main class="not-found">
+  <main id="main-content" class="not-found" tabindex="-1">
     <h1>Page not found</h1>
     <p>This page may have moved, or the address may be incorrect.</p>
     <a href={home}>Back to Home</a>

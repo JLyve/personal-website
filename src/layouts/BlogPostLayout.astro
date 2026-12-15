@@ -50,38 +50,40 @@ const structuredData = {
 <BaseLayout editorial title={`${title} | Notes`} description={description} structuredData={structuredData}>
   <Navigation />
 
-  <article class:list={['blog-post', { 'magnolia-deep-note-preview': magnoliaPreview }]}>
-    <div class="container">
-      <header class="post-header">
-        <a href={`${base}blog/`} class="back-link">← Back to Notes</a>
-        <p class="post-format">{format}</p>
-        <h1 class="post-title">{title}</h1>
-        <p class="post-description">{description}</p>
-        <div class="post-meta">
-          <span>By {author}</span>
-          {pubDate && (
-            <>
-              <span aria-hidden="true">·</span>
-              <time datetime={pubDate.toISOString()}>{formattedPubDate}</time>
-            </>
+  <main id="main-content" tabindex="-1">
+    <article class:list={['blog-post', { 'magnolia-deep-note-preview': magnoliaPreview }]}>
+      <div class="container">
+        <header class="post-header">
+          <a href={`${base}blog/`} class="back-link">← Back to Notes</a>
+          <p class="post-format">{format}</p>
+          <h1 class="post-title">{title}</h1>
+          <p class="post-description">{description}</p>
+          <div class="post-meta">
+            <span>By {author}</span>
+            {pubDate && (
+              <>
+                <span aria-hidden="true">·</span>
+                <time datetime={pubDate.toISOString()}>{formattedPubDate}</time>
+              </>
+            )}
+            {formattedUpdatedDate && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span>Updated {formattedUpdatedDate}</span>
+              </>
+            )}
+          </div>
+          {tags && tags.length > 0 && (
+            <p class="post-topics">Topics: {tags.join(', ')}</p>
           )}
-          {formattedUpdatedDate && (
-            <>
-              <span aria-hidden="true">·</span>
-              <span>Updated {formattedUpdatedDate}</span>
-            </>
-          )}
-        </div>
-        {tags && tags.length > 0 && (
-          <p class="post-topics">Topics: {tags.join(', ')}</p>
-        )}
-      </header>
+        </header>
 
-      <div class="post-content">
-        <slot />
+        <div class="post-content">
+          <slot />
+        </div>
       </div>
-    </div>
-  </article>
+    </article>
+  </main>
 </BaseLayout>
 
 <style>

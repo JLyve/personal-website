@@ -15,7 +15,7 @@ const { title, description, structuredData } = Astro.props;
 
 <BaseLayout editorial title={title} description={description} structuredData={structuredData}>
   <Navigation />
-  <main class="reading-shell">
+  <main id="main-content" class="reading-shell" tabindex="-1">
     <slot />
   </main>
 </BaseLayout>
