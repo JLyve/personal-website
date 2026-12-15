@@ -1,0 +1,58 @@
+---
+import MotionControl from './MotionControl.astro';
+
+interface Props {
+  attribution?: 'home' | 'about' | undefined;
+}
+
+const { attribution } = Astro.props;
+---
+
+<footer class:list={['site-footer', attribution]}>
+  {attribution && (
+    <p>Built from the open-source <a href="https://github.com/kpab/astro-darkness">Darkness Astro theme</a> by kpab.</p>
+  )}
+  <MotionControl />
+</footer>
+
+<style>
+  .site-footer {
+    width: min(100% - 2rem, 1120px);
+    margin-inline: auto;
+    padding: 1rem 0 2rem;
+    display: grid;
+    justify-items: start;
+    gap: 0.5rem;
+    border-top: 1px solid rgba(205, 170, 112, 0.15);
+    color: #a99f91;
+    font-size: 0.72rem;
+    line-height: 1.65;
+  }
+
+  .site-footer.home {
+    padding: 2rem 0 2.6rem;
+  }
+
+  .site-footer.about {
+    padding: 2rem 0 2.5rem;
+    justify-items: end;
+    color: #a9a093;
+  }
+
+  p {
+    max-width: 54ch;
+    margin: 0;
+  }
+
+  .about p { max-width: 52ch; }
+
+  a {
+    color: #ccb184;
+    text-underline-offset: 0.2em;
+  }
+
+  @media (max-width: 720px) {
+    .site-footer { width: min(100% - 1.5rem, 1120px); }
+    .site-footer.about { justify-items: start; }
+  }
+</style>

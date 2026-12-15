@@ -1,52 +1,49 @@
----
-interface Props {
-  inMenu?: boolean;
-}
-
-const { inMenu = false } = Astro.props;
----
-
-<button type="button" class:list={['motion-control', { 'in-menu': inMenu }]} data-motion-control disabled>
-  Pause motion
+<button type="button" id="motion-control" class="motion-control" disabled>
+  <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="14" height="14" fill="currentColor">
+    <path class="pause-icon" d="M4 3h2v10H4zM10 3h2v10h-2z" />
+    <path class="play-icon" d="M5 3l8 5-8 5z" />
+  </svg>
+  <span data-motion-label>Pause motion</span>
 </button>
 
 <style>
   .motion-control {
-    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42em;
     min-block-size: 44px;
-    min-inline-size: 8.5em;
-    padding: 0.5em 0.7em;
-    border: 1px solid #93764f;
-    background: #241b14;
+    min-inline-size: 44px;
+    padding: 0.35em 0.5em;
+    border: 0;
+    background: transparent;
     color: #d6b477;
-    font: 600 0.78rem/1.35 var(--font-body);
+    font: 600 0.8rem/1.35 var(--font-body);
+    text-align: start;
+    text-underline-offset: 0.18em;
+    scroll-margin-block-start: 8rem;
     cursor: pointer;
   }
 
-  .motion-control:disabled {
-    visibility: hidden;
-  }
+  svg { flex: none; }
+
+  .play-icon,
+  [data-motion-state='paused'] .pause-icon,
+  .motion-control:disabled { display: none; }
+
+  [data-motion-state='paused'] .play-icon { display: initial; }
 
   .motion-control[aria-disabled='true'] {
     cursor: default;
   }
 
   .motion-control:not([aria-disabled='true']):hover,
-  .motion-control:focus-visible {
-    background: #34281d;
+  .motion-control:focus {
     color: #f4ebdc;
+    text-decoration: underline;
   }
 
-  .motion-control:focus-visible {
+  .motion-control:focus {
     outline: 2px solid #d6b477;
     outline-offset: 2px;
-  }
-
-  .motion-control.in-menu {
-    display: block;
-    inline-size: 100%;
-    margin-block-start: 0.3rem;
-    padding-inline: 1rem;
-    text-align: start;
   }
 </style>

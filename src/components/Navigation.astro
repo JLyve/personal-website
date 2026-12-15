@@ -2,7 +2,6 @@
 import { readingReviewEnabled } from '../utils/readingReview';
 import { readinessPreviewEnabled } from '../utils/readinessPreview';
 import { getReadingEntries } from '../utils/reading';
-import MotionControl from './MotionControl.astro';
 
 const base = import.meta.env.BASE_URL;
 const currentPath = Astro.url.pathname;
@@ -23,6 +22,9 @@ if (readingReviewEnabled || readinessPreviewEnabled || (await getReadingEntries(
 ---
 
 <header class="site-header">
+  <a class="motion-shortcut" href="#motion-control" data-motion-shortcut hidden>
+    Motion controls
+  </a>
   <nav class="nav" aria-label="Primary navigation">
     <a href={base} class:list={['identity', { active: relativePath === '/' }]}>
       <span class="identity-mark" aria-hidden="true">✦</span>
@@ -38,7 +40,6 @@ if (readingReviewEnabled || readinessPreviewEnabled || (await getReadingEntries(
           {link.label}
         </a>
       ))}
-      <MotionControl />
     </div>
 
     <button class="mobile-menu-btn" aria-controls="mobile-menu" aria-expanded="false" type="button" id="mobile-menu-btn">
@@ -56,12 +57,34 @@ if (readingReviewEnabled || readinessPreviewEnabled || (await getReadingEntries(
         {link.label}
       </a>
     ))}
-    <MotionControl inMenu />
   </div>
 </header>
 
 <style>
-  .site-header { position: fixed; inset: 0 0 auto; z-index: 1000; padding: 0.75rem clamp(1rem, 4vw, 3rem) 0; pointer-events: none; }
+  .site-header { --header-gutter: clamp(1rem, 4vw, 3rem); position: fixed; inset: 0 0 auto; z-index: 1000; padding: 0.75rem var(--header-gutter) 0; pointer-events: none; }
+
+  .motion-shortcut {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-end: max(var(--header-gutter), calc((100% - 1180px) / 2));
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    padding-inline: 0.65em;
+    background: #18130f;
+    color: #d6b477;
+    font: 600 0.75rem/1.35 var(--font-body);
+    text-underline-offset: 0.18em;
+    pointer-events: auto;
+  }
+
+  .motion-shortcut[hidden],
+  .site-header:has(.mobile-menu:not([hidden])) .motion-shortcut { display: none; }
+
+  .motion-shortcut:focus-visible {
+    outline: 2px solid #d6b477;
+    outline-offset: -2px;
+  }
   .nav, .mobile-menu { max-width: 1180px; margin: 0 auto; pointer-events: auto; }
   .nav { min-height: 68px; padding: 0.55rem 0.65rem 0.55rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; position: relative; z-index: 1; border: 1px solid rgba(205, 170, 112, 0.22); background: rgba(23, 18, 14, 0.88); box-shadow: 0 16px 55px rgba(6, 4, 3, 0.24); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
   .identity { min-height: 48px; display: inline-flex; align-items: center; gap: 0.7rem; color: var(--color-text); text-decoration: none; }
@@ -81,7 +104,7 @@ if (readingReviewEnabled || readinessPreviewEnabled || (await getReadingEntries(
   .mobile-nav-link { min-height: 48px; padding: 0.75rem 1rem; display: flex; align-items: center; color: #c2b4a1; font-size: 0.92rem; font-weight: 500; text-decoration: none; }
   .mobile-nav-link:hover, .mobile-nav-link:focus-visible, .mobile-nav-link.active { background: rgba(205, 170, 112, 0.06); color: #f0e4d2; }
   @media (max-width: 720px) {
-    .site-header { padding: 0.6rem 0.75rem 0; }
+    .site-header { --header-gutter: 0.75rem; padding-block-start: 0.6rem; }
     .nav { min-height: 64px; padding-left: 0.75rem; }
     .nav-links { display: none; }
     .mobile-menu-btn { display: flex; }

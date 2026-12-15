@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
 import ThreeBackground from '../components/ThreeBackground.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import { pageMetadata } from '../utils/pageMetadata';
 import { pageStructuredData, type StructuredData } from '../utils/structuredData';
 import { SITE_INDEXING_ENABLED } from '../../site.config.mjs';
@@ -12,6 +13,7 @@ interface Props {
   title?: string;
   description?: string;
   editorial?: boolean;
+  footerAttribution?: 'home' | 'about';
   structuredData?: StructuredData | undefined;
 }
 
@@ -20,6 +22,7 @@ const {
   title = 'Darkness - Dark Theme',
   description = 'An intense motion-filled dark theme Astro site',
   editorial = false,
+  footerAttribution,
   structuredData,
 } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -65,17 +68,22 @@ const homepageFontRange = 'U+0020-007E,U+00A0,U+00B7,U+2013-2019,U+2022,U+2026,U
             const systemReduced = reducedMotion.matches;
             page.documentElement.toggleAttribute('data-motion-paused', paused || systemReduced);
 
-            for (const button of page.querySelectorAll('[data-motion-control]')) {
-              button.textContent = systemReduced ? 'Motion off' : paused ? 'Resume motion' : 'Pause motion';
-              if (systemReduced) {
-                button.setAttribute('aria-disabled', 'true');
-                button.setAttribute('aria-label', 'Motion off because of your device setting');
-              } else {
-                button.removeAttribute('aria-disabled');
-                button.removeAttribute('aria-label');
-              }
-              button.disabled = false;
+            const button = page.getElementById('motion-control');
+            if (!button) return;
+
+            button.querySelector('[data-motion-label]').textContent = systemReduced
+              ? 'Motion off'
+              : paused ? 'Resume motion' : 'Pause motion';
+            button.dataset.motionState = paused && !systemReduced ? 'paused' : 'default';
+            if (systemReduced) {
+              button.setAttribute('aria-disabled', 'true');
+              button.setAttribute('aria-label', 'Motion off because of your device setting');
+            } else {
+              button.removeAttribute('aria-disabled');
+              button.removeAttribute('aria-label');
             }
+            button.disabled = false;
+            page.querySelector('[data-motion-shortcut]')?.removeAttribute('hidden');
           };
 
           sync(document);
@@ -84,7 +92,7 @@ const homepageFontRange = 'U+0020-007E,U+00A0,U+00B7,U+2013-2019,U+2022,U+2026,U
           reducedMotion.addEventListener('change', () => sync(document));
 
           document.addEventListener('click', (event) => {
-            if (!(event.target instanceof Element) || !event.target.closest('[data-motion-control]')) return;
+            if (!(event.target instanceof Element) || !event.target.closest('#motion-control')) return;
             if (reducedMotion.matches) return;
 
             paused = !paused;
@@ -158,6 +166,7 @@ const homepageFontRange = 'U+0020-007E,U+00A0,U+00B7,U+2013-2019,U+2022,U+2026,U
     {!editorial && <ThreeBackground />}
     <div id="page-content">
       <slot />
+      {editorial && <SiteFooter attribution={footerAttribution} />}
     </div>
 
     <style>

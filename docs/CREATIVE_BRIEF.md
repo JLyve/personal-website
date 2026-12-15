@@ -148,9 +148,9 @@ Content priority: reader clarity first, editorial curation second, magical rewar
 
 ### Site-wide motion control (draft preview for visual approval)
 
-Draft PR #19 places **Pause motion** beside the desktop navigation and at the bottom of the mobile Menu. The small espresso-and-gold button uses the existing type and leaves the closed mobile header and page content in their existing positions. Activating it freezes the continuous decorative effects where they are. **Resume motion** continues them. The choice follows the visitor between pages and survives a reload when browser storage is available.
+Draft PR #19 puts **Pause motion** in the shared footer as antique-gold text with a small pause icon. It changes to **Resume motion** and a play icon when paused. A separate **Motion controls** link just below the header jumps to and focuses the footer button. It stays within reach while reading and follows **Skip to content** in the keyboard order.
 
-The default decorative paths, timing, palette, and placement carry forward. The device’s Reduce Motion preference takes priority and the button displays **Motion off** while it is active. The earlier About direction for continuous charms describes default motion. Visitors can now pause those charms with the rest of the site. The button’s placement and appearance await Jason’s visual approval.
+The default decorative paths, timing, palette, and placement carry forward. The browser remembers the visitor’s choice across pages and reloads when storage is available. The device’s Reduce Motion preference takes priority and the footer shows **Motion off** while it is active. The footer placement replaces the earlier desktop navigation and mobile Menu button. The new placement and appearance await Jason’s visual review.
 
 ## December 11 readiness homepage
 
