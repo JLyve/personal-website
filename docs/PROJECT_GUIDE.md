@@ -1,6 +1,6 @@
 # Personal Website Project Guide
 
-This repository is the starting point for a personal website built from the free **Darkness** Astro theme by [kpab](https://github.com/kpab/astro-darkness). The Astro foundations remain in place while the public-facing design is adapted to The Curiosity Engine direction. The original demo articles, projects, and biography have been removed from generated pages rather than presented as owner content.
+This repository is the starting point for a personal website built from the free **Darkness** Astro theme by [kpab](https://github.com/kpab/astro-darkness). The Astro foundations remain in place while the public-facing design is adapted to **Not Entirely Unrelated**. The Curiosity Engine was the earlier working direction. The original demo articles, projects, and biography have been removed from generated pages rather than presented as owner content.
 
 The theme's MIT license and original attribution are preserved in [`LICENSE`](../LICENSE) and the main [`README.md`](../README.md).
 
@@ -170,14 +170,15 @@ The preview removes Projects from navigation, content, and homepage loading. The
 
 Neutral Notes fixtures are shown only for the Cloudflare Pages review branch `preview/notes-collection`. Normal builds and the combined readiness preview exclude them. To reproduce the branch preview locally, run `CF_PAGES=1 CF_PAGES_BRANCH=preview/notes-collection npm run build`. The review handoff covers desktop and mobile layouts, empty, sparse and populated states, accessibility and interactions, font loading, redirects, and production fixture exclusion.
 
-The Magnolia reading design was visually accepted in separate draft [PR #15](https://github.com/JLyve/personal-website/pull/15). The December 4 copyedit is approved for preview. Metadata, claims review, and production publication remain pending.
+The Magnolia reading design was visually accepted in separate draft [PR #15](https://github.com/JLyve/personal-website/pull/15). Draft PR #19 carries the editorially approved copy and approved metadata. Claims evidence and production authorization are tracked in the [launch roadmap](TECHNICAL_AUDIT_ROADMAP.md).
 
 ## Where the website files are stored
 
 | Location | What it contains |
 | --- | --- |
-| `src/pages/` | Home, About, and Notes (technical `/blog/` routes). |
-| `src/content/blog/` | Approved future Notes written in Markdown; currently empty. |
+| `src/pages/` | Home, About, Notes (technical `/blog/` routes), Reading, and the custom 404 page. |
+| `src/content/blog/` | Markdown for Notes, including the preview-status Magnolia Note. |
+| `src/content/reading/` | The normal Reading collection. The approved launch essay is still in the separate review fixture directory. |
 | `src/fixtures/notesReview.ts` | Neutral sample entries for the Notes collection review branch. |
 | `src/components/` | Reusable pieces such as navigation, cards, the hero area, and the animated background. |
 | `src/layouts/` | Shared page structures for normal pages and blog articles. |
@@ -188,7 +189,7 @@ The Magnolia reading design was visually accepted in separate draft [PR #15](htt
 
 ## Reading preview and content files
 
-The annotated Reading journal is approved for implementation preview. Cloudflare Pages serves the actual entry at `/reading/` and its complete commentary at `/reading/you-can-always-come-home/`. The labeled fictional collection lives at `/reading/review/populated/`, alongside the empty and sparse comparisons. The shared navigation adds Reading on the review branch. The final heading, curation, ordering, and public navigation release require owner review.
+The annotated Reading journal passed creative review on December 15. The combined preview serves the actual entry at `/reading/` and its complete commentary at `/reading/you-can-always-come-home/`. The fictional collection at `/reading/review/populated/` and its empty and sparse comparisons belong to the separate Reading comparison configuration. Reading navigation appears when normal-build Reading entries are eligible, and it also appears in the review builds that show the collection.
 
 For approved content, keep one Markdown file per source in `src/content/reading/`. Use these frontmatter fields:
 
@@ -212,7 +213,7 @@ npm run preview
 
 The `preview/december-11-readiness` branch combines [Notes and Projects retirement](https://github.com/JLyve/personal-website/pull/16), the [Magnolia copyedit](https://github.com/JLyve/personal-website/pull/15), and the [Reading entry and December 4 opening correction](https://github.com/JLyve/personal-website/pull/17). Cloudflare Pages on this exact branch shows the two real pieces and a Reading navigation link. The homepage leads with **You Can Always Come Home** labeled Reading and places **Making Difficult Information Easier to Use** labeled Deep Note directly below it. This ordering is approved for the combined preview. The combined build excludes all sample content and comparison routes. The build generates a root `404.html` so Cloudflare Pages serves a not-found page on missing URLs. The legacy Projects redirects still go directly to `/blog/`. The homepage ships compact copies of the existing Fraunces Italic and Newsreader Light heading fonts with its HTML so their loading does not move the welcome and featured section after first paint. The Latin subsets retain optical sizing. The [Fraunces license](../src/assets/homepage-fonts/fraunces-OFL.txt) and [Newsreader license](../src/assets/homepage-fonts/newsreader-OFL.txt) are included.
 
-Both pieces have preview status. The Magnolia date is held for review and omitted from the page, collection, and structured data. The Reading entry's date added is for ordering. Final Reading presentation and navigation, homepage curation, article publication dates, the publishing review, and launch approval remain open.
+Both pieces still have preview status. Magnolia has no publication date in frontmatter, the page, the collection, or structured data. The Reading entry’s date added is for ordering. The presentation, navigation, and homepage curation passed creative review on December 15. Publication timing, release authorization, and the [technical launch gates](TECHNICAL_AUDIT_ROADMAP.md#mandatory-launch-gates) remain open.
 
 To reproduce the combined preview, run:
 
@@ -223,11 +224,11 @@ npm run check:search
 
 ### Launch candidate review in draft PR #19
 
-Jason approved **Not Entirely Unrelated** as the permanent website name on December 14, 2026. The [Creative Brief](CREATIVE_BRIEF.md#permanent-website-name-approved-2026-12-14) records the approval and earlier naming history. The approved Home metadata, header name, and structured data already use it. Draft PR #19 adds the approved welcome paragraph below the existing headline and the approved Alchemist excerpt only to the homepage feature. This approval covers preview implementation.
+Jason approved **Not Entirely Unrelated** as the permanent website name on December 14, 2026. The [Creative Brief](CREATIVE_BRIEF.md#permanent-website-name-approved-2026-12-14) records the approval and earlier naming history. The approved Home metadata, header name, and structured data already use it. Draft PR #19 adds the approved welcome paragraph below the existing headline and the approved Alchemist excerpt only to the homepage feature. Jason completed creative review of the four top-level pages and editorially approved both articles on December 15. The [roadmap](TECHNICAL_AUDIT_ROADMAP.md#december-15-launch-audit) records the technical audit. Owner approval is still required to publish and merge.
 
 Normal builds use the Reading collection for the navigation link and use the approved preview order when both entries are eligible: **You Can Always Come Home** first and **Making Difficult Information Easier to Use** second. The existing combined branch remains the only Cloudflare review branch for this candidate. The two article bodies and the Reading card rule carry forward as reviewed.
 
-Both articles retain preview status in the repository. Magnolia’s provisional publication date is removed. A published Note still requires a confirmed publication date, and Reading’s date added is for sorting. A disposable local rehearsal can exercise the normal build without the Cloudflare preview flags. Keep any rehearsal-only content admission out of the PR and keep search indexing disabled.
+Both articles retain preview status in the repository. A published Note requires a confirmed publication date. Put only the approved Reading entry into the normal collection when authorized for release. The rehearsal used disposable local admission of the articles. The unchanged normal build still omits both article routes and Reading navigation until there is eligible content. Keep the rehearsal switches out of the PR and keep search indexing disabled.
 
 ## How Codex makes and saves changes
 
@@ -298,7 +299,7 @@ The launch pages use `WebSite` on Home, `ProfilePage` on About, `CollectionPage`
 
 ### Pre-launch search lock
 
-The public Cloudflare address remains intentionally hidden from search results pending separate launch and indexing approval. `SITE_INDEXING_ENABLED` in `site.config.mjs` is the single launch switch and must remain `false` until the owner explicitly approves search indexing.
+The Cloudflare pages remain intentionally search-blocked pending separate launch and indexing approval. The URLs are directly reachable. Search controls don’t make a preview private. `SITE_INDEXING_ENABLED` in `site.config.mjs` is the single launch switch and must remain `false` until the owner explicitly approves search indexing.
 
 While the switch is off:
 
@@ -309,7 +310,7 @@ While the switch is off:
 
 Turning the switch on is a launch action, not ordinary development. It requires an explicit owner-approved pull request, a successful `npm run check:search`, and a production verification after merging.
 
-The [Technical Audit and Launch-Readiness Roadmap](TECHNICAL_AUDIT_ROADMAP.md) records the audit's origin, completed work, deferred findings, resume trigger, and mandatory launch gates. The comprehensive review should resume when the site is roughly 80 to 90% complete. Article-specific review must happen earlier if the first real Note is ready to publish. Search indexing cannot be enabled until the roadmap's mandatory gates are complete.
+The [Technical Audit and Launch-Readiness Roadmap](TECHNICAL_AUDIT_ROADMAP.md) records completed checks, current findings, and mandatory launch gates. The comprehensive review resumed on December 15 after creative and editorial approval. Finish and verify the mandatory gates before enabling search indexing.
 
 Cloudflare Pages is connected to the GitHub repository, and the first production deployment is live.
 

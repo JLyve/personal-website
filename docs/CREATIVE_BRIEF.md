@@ -1,6 +1,12 @@
 # Personal Website -- Creative & Strategy Brief
 
-Status: approved permanent website name, approved starting baseline for the search-hidden site, and approved implementation previews. Updated 2026-12-14.
+Status: permanent website name and launch creative review approved. Both article texts have editorial approval. Draft PR #19 remains in technical review. Updated 2026-12-15.
+
+## Launch creative review (approved 2026-12-15)
+
+Jason completed the creative review of Home, About, Notes, and Reading in [draft PR #19](https://github.com/JLyve/personal-website/pull/19). The reviewed layouts, copy, navigation, and homepage order are the launch creative baseline. The Home feature leads with **You Can Always Come Home**, followed by **Making Difficult Information Easier to Use**. The Reading collection retains its source-title hierarchy, **A PERSONAL REFLECTION:** treatment, and shared essay-link rule. The titles, descriptions, and share cards approved from the December 9 packet (`68cce77`) carry forward.
+
+Jason also approved both article texts editorially. Preserve the reviewed copy through the technical audit. Separate approvals still govern publication, merge, and indexing. Earlier preview-only decisions below document how the current baseline was reached.
 
 ## Permanent website name (approved 2026-12-14)
 
@@ -110,7 +116,7 @@ Source headings use the homepage’s Fraunces Italic and antique gold (#d6b477),
 
 A short entry can live in the collection and link directly to its source. Substantial commentary uses a complete Reading page with source attribution, a source link, and contextual links in the prose where they fit.
 
-“Worth exploring.” is the provisional preview heading. The primary review shows the owner-approved preview of “You Can Always Come Home,” a text-only commentary on Paulo Coelho’s The Alchemist. The collection foregrounds the book and the full page foregrounds the essay. Clearly labeled fictional examples and the original mock cover are available in the comparison states. The final heading, ordering, curation, production content approval, and public navigation release remain open. Approval covers review of the website preview.
+The reviewed combined collection uses **Reading** as its heading. **Worth exploring.** was provisional in the earlier comparison. The collection foregrounds the book, and the full page foregrounds the essay **You Can Always Come Home**, a text-only commentary on Paulo Coelho’s *The Alchemist*. Clearly labeled fictional examples and the original mock cover remain confined to the separate comparison build.
 
 #### Reading collection hierarchy and links (approved for preview 2026-12-14)
 
@@ -144,7 +150,7 @@ Content priority: reader clarity first, editorial curation second, magical rewar
 
 Keep the existing welcome heading exactly as written. **I'm Jason Lyvers, a digital marketing strategist with a curiosity that rarely stays in its lane.** Remove the welcome label, the paragraph beginning “I'm fascinated by life's mysteries,” and the footer line calling the name provisional. Keep the site name, theme credit, and collection style.
 
-Feature **You Can Always Come Home** as **Reading** and place **Making Difficult Information Easier to Use** as **Deep Note** immediately below it on desktop and mobile. Give Reading the larger feature treatment. This curation is approved for the combined Cloudflare preview.
+Feature **You Can Always Come Home** as **Reading** and place **Making Difficult Information Easier to Use** as **Deep Note** immediately below it on desktop and mobile. Give Reading the larger feature treatment. This curation was first approved for the combined Cloudflare preview and is part of the December 15 launch creative baseline.
 
 ### December 14 homepage refinements (approved for preview)
 
@@ -367,7 +373,7 @@ Astro's static pages should be crawlable and fast. Verify unique titles/descript
 
 ## Open decisions (do not guess)
 
-Possible future refinements to the logo treatment, About copy, portrait treatment, and motion; exact palette and font-loading/performance decisions; content inventory; final layouts beyond the current Home and About baseline; taxonomy; custom domain; new pages; professional evidence; future content; and search-indexing launch approval. Magnolia's metadata, claims review, and production publication also remain open. The current production baseline may be revised through later reviewed pull requests; do not treat approval of PR #13 or the Notes-architecture decision as approval of these deferred decisions.
+Future logo, portrait, motion, taxonomy, and content ideas remain optional. The current launch creative decisions are complete. The [launch roadmap](TECHNICAL_AUDIT_ROADMAP.md#decisions-requiring-owner-approval) tracks the separate publication, domain setup, merge, and indexing decisions and any launch evidence still needed.
 
 ## Links
 

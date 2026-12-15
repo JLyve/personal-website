@@ -1,6 +1,6 @@
 # Technical Audit and Launch-Readiness Roadmap
 
-Status: active launch gate. Created November 5, 2026.
+Status: launch audit active in draft PR #19. Created November 5, 2026. Updated December 15, 2026.
 
 This document is the durable record of the website's technical audit: why it began, what has been completed, what remains, and when the deferred work must resume. It prevents the launch-readiness work from being lost while naming, design, and content continue.
 
@@ -20,9 +20,9 @@ The goal is a technically sound, maintainable personal website, not a perfect au
 
 ## Current status
 
-The urgent foundation work is complete. The comprehensive launch-readiness review is intentionally deferred until the design, navigation, and representative content are roughly 80–90% complete. Running detailed browser, accessibility, and performance work earlier would create avoidable rework while layouts and content are still changing.
+Jason completed creative review of Home, About, Notes, and Reading and editorially approved both launch articles on December 15, 2026. The audit is active. The four top-level pages, two articles, approved metadata, and homepage order are implemented in the combined draft preview. Publication, merge, domain setup, and indexing still require their respective approvals.
 
-The public Cloudflare address remains available for direct review, but search crawling and indexing are locked until the launch gates in this document are complete and the owner explicitly approves launch.
+The audit inspected [draft PR #19 at `f7122de`](https://github.com/JLyve/personal-website/commit/f7122dea10f8318111e05cb86e5330bade56c719) and its [matching Cloudflare deployment](https://5f70c03e.personal-website-alg.pages.dev/). Earlier Reading, About, article, and routing work was used as a baseline. The December 15 update records the technical audit and reconciles the approved scope in the [Creative Brief](CREATIVE_BRIEF.md), [Editorial Guide](EDITORIAL_GUIDE.md), and [Project Guide](PROJECT_GUIDE.md).
 
 ## Completed work
 
@@ -61,99 +61,88 @@ Completed in [PR #10](https://github.com/JLyve/personal-website/pull/10):
 - Cloudflare production deployment is working.
 - Theme license and attribution remain intact.
 
-## Work intentionally deferred
+## December 15 launch audit
 
-The following work is required before launch, but should resume only when the site is approximately 80–90% complete unless a new feature makes an earlier review necessary.
+### Mandatory launch blockers
 
-### Technical SEO and discovery
+| Area | Finding and evidence | Recommended solution and acceptance check |
+| --- | --- | --- |
+| **Release build and publication** | The current ordinary build serves four top-level pages and the custom 404. It hides the Reading nav and excludes both preview-status articles. The Reading essay still lives in the review fixtures. Magnolia's published Note requires a real date. Its data note describes the Google Search Console reporting, but the private exports and any applicable clearance for public use weren't verified. | After authorization, promote exactly the two approved entries using the normal Reading collection and Magnolia's actual publication date. Verify Magnolia's figures and scope against existing records privately. Check all six normal-build routes, both full bodies, the approved homepage order, Reading nav, metadata, exclusions, and search blocking. Repeat on the exact deployed release revision. |
+| **Accessibility and usability** | Magnolia's article has no `main` landmark and the shared navigation has no keyboard-visible shortcut to the main content. Home, About, Reading, and Magnolia showed continuous decorative motion in default mode. Reduced-motion mode stopped all observed loops. Automated checks alone can't close the project's WCAG 2.2 AA gate. | Give Magnolia a main landmark and add a keyboard-visible **Skip to content** link. Evaluate the decorative motion against WCAG 2.2.2 and keep the existing design with a brief run or an accessible motion control where required. Complete the remaining manual contrast, VoiceOver, device, and keyboard checks. [Bypass Blocks](https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html) · [Pause, Stop, Hide](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html) |
+| **Mobile layout stability** | Four cold Lighthouse runs at its 412 CSS px mobile profile reported Home layout shift near **0.242**, over the good threshold of **0.10**. One saved trace shows shifts in the welcome and featured sections, with the event flagged as recent input. Direct throttled Chrome runs measured **0.000** at 390 and 412 px, including when remote fonts were blocked. Confirm whether Lighthouse counted a test artifact or exposed a real layout shift. | Compare the trace and filmstrip with independent cold loads at 390, 412, and 430 px and on a physical mobile device. Verify whether the shift is a test artifact before changing the site. If it occurs without input, stabilize the affected layout while preserving the approved design. [Core Web Vitals](https://web.dev/articles/vitals) |
+| **Custom domain and search cutover** | Queries for the intended apex and `www` returned DNS name-not-found. The draft uses the configured Pages production host for canonicals and structured data. An isolated alternate-`SITE_URL` build proved that canonicals and person IDs follow configuration. | Confirm domain control and authorize setup. Configure the custom domain and `SITE_URL=https://jasonlyvers.com`, then verify HTTPS, apex and `www` handling, the path-preserving production Pages hostname redirect, both Projects aliases, and all six canonicals with the lock on. Verify the sitemap on the separately approved indexing change. [Cloudflare custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/) · [Redirect the Pages hostname](https://developers.cloudflare.com/pages/how-to/redirect-to-custom-domain/) |
+| **Final operational sign-off** | Cloudflare account settings and deployed Node version, GitHub alerts, full-history credential scanning, final domain response headers, and the production sitemap remain open. | Verify the account settings with authorized access, scan Git history, repeat the dependency and header checks on the release build, and complete domain and indexing checks in the authorized sequence. |
 
-- The permanent name **Not Entirely Unrelated** was approved on December 14, 2026. Verify the approved page titles and meta descriptions in the release build.
-- Add accurate Open Graph and social-sharing metadata and an approved social image.
-- Add only truthful, visible structured data: `WebSite` and eligible person/profile data, plus `BlogPosting` for approved Notes.
-- Validate internal links, canonical URLs, trailing-slash behavior, status codes, redirects, and duplicate-content risks.
-- Decide the custom-domain and canonical-domain plan.
-- Confirm the launch version of `robots.txt` and the XML sitemap.
-- Keep the search lock active until the final launch approval described below.
+### Recommended pre-launch improvements
 
-### Notes and article presentation
+- **Patch the dependency chain in a focused PR.** Fresh `npm audit` flagged four moderate package entries with five underlying advisories, including Astro and the SVGO selector chain. The Node image endpoint is absent from the static site, dynamic tags use fixed element choices, and SVG inputs are repository-controlled. The audit identified no exposed runtime path. npm proposed Astro **7.5.1**, which requires Node **22.23.4+**. Confirm Cloudflare’s runtime, regenerate the lockfile, and rerun build, route, search, and advisory checks. [Astro image endpoint](https://github.com/advisories/GHSA-r3h5-4585-7x3w) · [Astro dynamic tags](https://github.com/advisories/GHSA-mh32-jxcr-mh9f) · [Selector injection](https://github.com/advisories/GHSA-4x64-245j-54h4) · [Parser](https://github.com/advisories/GHSA-2xp8-p559-r942) · [Serializer](https://github.com/advisories/GHSA-9j36-46c5-8qff)
+- **Review security headers and external resources.** The sampled HTML sent `X-Content-Type-Options: nosniff` and `Referrer-Policy: strict-origin-when-cross-origin`. It had no Content Security Policy, frame protection, Permissions Policy, or HSTS. Scope a report-only content policy around the existing styles, scripts and fonts, then decide whether to enforce it. Assess frame protection and check HSTS on the custom domain after HTTPS is stable. Browser requests included Google Fonts and no third-party scripts. Consider self-hosting if it improves layout stability or privacy. [Cloudflare Pages headers](https://developers.cloudflare.com/pages/configuration/headers/)
+- **Add a small release smoke check.** The repository has `npm run check:search` and Cloudflare build reporting. There is no tracked GitHub Actions workflow, Dependabot configuration, or sitewide regression test. Add route, canonical, metadata, link, homepage order, draft-leakage, and sitemap assertions. Run a short edge check for redirects, 404s, and headers. Confirm or add dependency monitoring.
+- **Provide a mobile navigation fallback.** With JavaScript disabled, the menu stayed hidden and the homepage identity was the only visible navigation link. Consider progressive enhancement so a failed script leaves the top-level routes reachable.
 
-- Replace the remaining theme-era article presentation and “Darkness” labels with the approved editorial design.
-- Validate Field Note, Deep Note, and Experiment layouts using approved representative content.
-- Render author, publication date, meaningful update date, format, topics, canonical URL, social metadata, and applicable `BlogPosting` data accurately.
-- Verify headings, citations, links, optional media, direct search arrivals, and related-content navigation.
-- Complete this work before publishing the first real Note, even if the rest of the site is still evolving.
+### Optional post-launch improvements
 
-### Accessibility and mobile experience
+- Monitor crawl errors, broken links, and real-user Core Web Vitals once the domain has sufficient traffic. [Google Core Web Vitals report](https://support.google.com/webmasters/answer/9205520)
+- Remove or isolate legacy theme assets and preview-only paths in a separate cleanup. Astro emits a roughly **495 KiB** minified Three.js chunk. No launch page requested it in the audited loads, and the separate legacy cursor script still registers handlers on the editorial pages. Keep the MIT license and attribution.
+- Consider additional article-image crops only when relevant and approved. The social images already serve their approved purpose. [Google Article guidance](https://developers.google.com/search/docs/appearance/structured-data/article)
 
-- Test actual rendered pages at 360px, 390px, and 430px, plus tablet and desktop widths.
-- Complete keyboard-only navigation and visible-focus testing.
-- Test the mobile menu, touch targets, hover alternatives, heading order, landmarks, and screen-reader names.
-- Verify color contrast against WCAG 2.2 AA.
-- Confirm reduced-motion behavior stops or avoids nonessential animation rather than only shortening CSS animation.
-- Check representative Notes and any approved images for accessible semantics and alternative text.
+### Decisions requiring owner approval
 
-### Performance
+1. Review the audit and authorize scoped fixes. If motion needs a presentation change, approve the smallest treatment that preserves the reviewed design.
+2. Authorize setup for the intended `jasonlyvers.com` address and confirm access where needed.
+3. Confirm when the articles may go live, including the actual Magnolia publication date, and provide or confirm the private evidence for its reporting and any needed clearance. Approve the merge on the final locked release candidate.
+4. Approve indexing separately after the deployment on the public domain is verified.
 
-- Run browser-based Lighthouse or equivalent testing against representative production builds.
-- Measure LCP, CLS, and INP rather than assuming them from source code.
-- Review shipped JavaScript, Astro transitions, cursor behavior, and the remaining Three.js bundle warning.
-- Ensure Three.js has a reduced-motion and lower-powered-device fallback wherever it remains in use.
-- Decide and validate the final font-loading strategy.
-- Validate image dimensions, formats, lazy loading, caching, and layout stability once real media exists.
+The name, creative baseline, homepage order, metadata, share cards, and both article texts are settled.
 
-### Security and operational safeguards
+### Checks already satisfied
 
-- Review appropriate Cloudflare security headers beyond the existing search-control header.
-- Add or confirm Dependabot configuration and an appropriate dependency-update review process.
-- Recheck the repository for exposed credentials and unnecessary external scripts before launch.
-- Review security and privacy separately before adding any form, analytics, email, search, comments, or other integration.
-- Run a fresh dependency audit immediately before launch.
+| Area | Verified at the audited revision |
+| --- | --- |
+| **Build and content** | A fresh `npm ci`, Astro diagnostics (**0 errors, warnings or hints**), normal, combined, and alternate-canonical builds, and all three pre-launch search checks passed. Both rendered article bodies match the preceding reviewed preview byte for byte. The combined output excludes the unrelated fixtures and comparison routes. Home features the Reading essay first and Magnolia second. |
+| **Routes and search blocking** | All six preview routes returned **200**. Both Projects URLs returned a single **301** to `/blog/`. Missing root, Notes and Reading pages, and probed fixture URLs returned **404**. Unslashed top-level index paths returned **308** to their slash form. Probed internal links resolved. The six pages had `noindex` in both HTML and HTTP headers. `robots.txt` disallowed crawling and both sitemap probes returned **404**. The lock applies to search discovery and the URLs are directly reachable. [Google’s noindex guidance](https://developers.google.com/search/docs/crawling-indexing/block-indexing) |
+| **Metadata, cards and schema** | The six rendered titles, descriptions, share metadata and canonicals match the approved implementation. All six share images returned **200**, PNG, at **1200 × 630**. Both articles use Jason's name and the same canonical About person ID. About's `sameAs` exactly matches both visible LinkedIn links. The Reading essay's book node credits Paulo Coelho. Both articles omit publication and modification dates. The Schema.org Markup Validator reported **0 errors and 0 warnings on all six** rendered snippets. |
+| **Accessibility and responsive layout** | Chrome and WebKit layout checks at **320, 360, 390, 430, 768, and 1440 CSS px** and the 320 px text-spacing stress check found no tested horizontal overflow. Axe found **0 detected A/AA violations in 14 scans** across the six pages and 404 at 390 and 1440 px. One H1 per page. Forward and reverse keyboard focus checks found no fully obscured content links at 320, 390, or 1440 px. Mobile Menu opens by keyboard and touch, Escape returns focus to Menu, and the Reading link reaches the essay. At 390 px the Menu and visible navigation targets were at least 44 CSS px tall. Reduced motion stopped the observed loops. |
+| **Performance** | Cold Lighthouse mobile LCP, the main content load metric, was **1.66–2.03 s** across the six initial route runs. Non-Home mobile layout shift was **0.000–0.003**, including the Reading repeat. Desktop Home and essay layout shift measured **0.030** and **0.003**. Home total blocking time was **0 ms** in two Lighthouse runs, with one **1,171 ms** outlier. In four throttled direct Chrome runs, Home's Menu interaction measured **64–88 ms** at 390–412 px. This is targeted lab interaction evidence rather than real-user INP. |
+| **Operational safeguards** | The audited checkout had no matches for common credential patterns and no tracked environment or key files were identified. The build is static and no external scripts were observed on launch routes. The security review also identified the account and full-history checks that remain open. |
 
-### Maintainability and permanent standards
+#### Rendered schema evidence
 
-- Add proportionate automated regression checks for routes, canonicals, draft leakage, sitemap behavior, metadata, and broken internal links.
-- Decide whether a lightweight CI workflow is warranted in addition to Cloudflare builds.
-- Complete the permanent development checklist originally designated as Phase 3.
-- Update `AGENTS.md` and `docs/PROJECT_GUIDE.md` with the final mandatory and optional checks.
+| Page | Schema.org type | Result on the locked preview |
+| --- | --- | --- |
+| Home | [WebSite](https://schema.org/WebSite) | Pass. Site name and canonical URL match. Site-name signal; no standalone Rich Results Test feature. |
+| About | [ProfilePage](https://schema.org/ProfilePage) | Pass. Main entity is Jason's [Person](https://schema.org/Person) with the canonical About ID, portrait and exact LinkedIn URL. Google profile-page feature applies for further validation. |
+| Notes | [CollectionPage](https://schema.org/CollectionPage) | Pass. Canonical URL and name match. No standalone Google rich-result feature. |
+| Reading | [CollectionPage](https://schema.org/CollectionPage) | Pass. Canonical URL and name match. No standalone Google rich-result feature. |
+| Magnolia | [BlogPosting](https://schema.org/BlogPosting) | Pass. Headline, author, page and editorial fields match. Publication date withheld until confirmed. |
+| Alchemist essay | [Article](https://schema.org/Article) | Pass. Jason is the essay author. The subject is the [Book](https://schema.org/Book) by Paulo Coelho. Publication date withheld. [Publisher reference](https://www.harperreach.com/products/collins-readers-the-alchemist-paulo-coelho-9780007155668/) |
 
-## When to resume the audit
+Pass includes the local and hosted markup comparison and [Schema.org Markup Validator](https://validator.schema.org/) code-mode results with zero errors and warnings across all six pages. [Google Rich Results Test](https://search.google.com/test/rich-results) accepted the code for About and both articles, then returned “Something went wrong” and “Log in and try again” without results. Retry in an authorized signed-in session on the final candidate. The article date and representative image are Google recommendations. Include only approved facts and assets. [Google ProfilePage guidance](https://developers.google.com/search/docs/appearance/structured-data/profile-page) · [Google Article guidance](https://developers.google.com/search/docs/appearance/structured-data/article)
 
-Resume the comprehensive launch-readiness phase when all of the following are substantially true:
+### Verification limits
 
-- the site name and identity are approved;
-- Home, About, Notes, and primary navigation are structurally stable, and legacy routes have deliberate handling;
-- final or near-final public copy is present;
-- at least one representative approved Note is available if Notes will be part of launch;
-- representative images or other media are present if they will be part of launch; and
-- the owner believes the website is roughly 80–90% complete.
+- No real-user Core Web Vitals for the intended domain, physical-device assistive-technology session, private Search Console exports, account-level registrar or Cloudflare access, or production indexing test was available. The Magnolia figures as printed reconcile after rounding. The underlying reports and permissions still need a private check.
+- LinkedIn blocked the automated request. The visible and structured URLs match the owner-provided address. The publisher's product page confirmed title and author through retrieved search evidence. A live request from the audit shell timed out. The three Magnolia destinations and theme attribution returned HTTP 200.
+- Automated contrast tests were inconclusive on some gradient-backed Home text. Targeted color checks and the prior Reading and About checks are evidence toward the manual visual review.
 
-Resume the article-specific review earlier if the first Note is ready to publish before the rest of the website.
+### Prioritized implementation plan
+
+1. Review findings and authorize fixes. Resolve the accessibility gaps and confirm the cause of the Home layout shift first, with the search lock on.
+2. Patch dependencies, add focused regression checks, verify hosting settings, and prepare the approved domain and redirects. Finish the private Magnolia evidence review.
+3. After publication authorization and timing, build the ordinary six-page release candidate. Recheck the articles, dates, URLs, metadata, search lock, exclusions, and deployment behavior. Present that locked candidate for merge approval.
+4. Verify the authorized release on the public domain with indexing off. Use a separate approved indexing change, verify production headers, robots rules, canonicals and sitemap, then submit the sitemap and monitor.
 
 ## Mandatory launch gates
 
-Do not enable search indexing until every mandatory gate below is complete:
+- [x] Permanent site name, launch creative review, and editorial approval of both article texts.
+- [x] Six combined preview routes, redirects, 404s, and search lock.
+- [x] Approved metadata, share cards, and rendered structured data in locked-preview comparisons.
+- [ ] Finish accessibility, mobile and assistive-technology checks and resolve material findings.
+- [ ] Reconcile the conflicting Home layout-shift results and complete performance and interaction testing.
+- [ ] Close the dependency, hosting, external-resource, and credential reviews.
+- [ ] Confirm domain control and verify final canonicals, HTTPS and redirects with search blocking on.
+- [ ] Finish publishing checklists, confirm release timing and authorization, and verify the final ordinary build and deployment candidate.
+- [ ] Obtain explicit merge approval and verify the deployed production revision.
+- [ ] Obtain separate indexing approval, review the dedicated search change, and verify production search policy and sitemap before submission.
 
-- [x] The permanent website name **Not Entirely Unrelated** is approved.
-- [ ] Final public presentation, copy, and content are approved for release.
-- [ ] Final routes, canonical domain, and redirect requirements are approved.
-- [ ] Browser-based mobile testing is complete at 360px, 390px, and 430px.
-- [ ] Keyboard and WCAG 2.2 AA review is complete, with material issues resolved.
-- [ ] Performance and Core Web Vitals testing is complete on representative pages.
-- [ ] Final titles, descriptions, social metadata, and truthful structured data are verified.
-- [ ] Published Notes, if any, pass the editorial and technical publishing checklist.
-- [ ] Dependency, secrets, external-resource, and security-header reviews are complete.
-- [ ] Production build, link, route, canonical, draft-leakage, and sitemap checks pass.
-- [ ] The owner reviews the final Cloudflare preview and explicitly approves launch.
-- [ ] A dedicated launch pull request changes `SITE_INDEXING_ENABLED` to `true` and passes `npm run check:search`.
-- [ ] The post-merge production deployment is verified before submitting the sitemap or requesting indexing.
-
-## Launch and post-launch sequence
-
-1. Complete the deferred launch-readiness review and its fixes in scoped pull requests.
-2. Run a final production-like audit with the search lock still enabled.
-3. Review and merge the dedicated search-indexing launch pull request only after explicit owner approval.
-4. Verify the production `robots.txt`, response headers, canonical URLs, and sitemap.
-5. Submit the sitemap through the chosen search-engine webmaster tools.
-6. Monitor indexing, crawl errors, Core Web Vitals, and broken links after launch.
-
-This roadmap remains active until the launch gates are complete. After launch, retain it as the historical record and convert recurring checks into the permanent maintenance checklist.
+After launch, retain this roadmap as the historical record and transfer recurring checks to the existing project maintenance guidance.
