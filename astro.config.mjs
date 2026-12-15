@@ -4,15 +4,21 @@ import sitemap from '@astrojs/sitemap';
 import { writeFile } from 'node:fs/promises';
 import { SITE_INDEXING_ENABLED } from './site.config.mjs';
 
-const searchVisibilityHeaders = {
-  name: 'search-visibility-headers',
+const staticResponseHeaders = {
+  name: 'static-response-headers',
   hooks: {
     'astro:build:done': async ({ dir }) => {
-      const headers = SITE_INDEXING_ENABLED
-        ? ''
-        : '/*\n  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet\n';
-
-      await writeFile(new URL('_headers', dir), headers, 'utf8');
+      const headers = [
+        '/*',
+        '  X-Content-Type-Options: nosniff',
+        '  Referrer-Policy: strict-origin-when-cross-origin',
+        '  Permissions-Policy: camera=(), geolocation=(), microphone=()',
+        "  Content-Security-Policy: base-uri 'self'; form-action 'none'; object-src 'none'",
+      ];
+      if (!SITE_INDEXING_ENABLED) {
+        headers.push('  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet');
+      }
+      await writeFile(new URL('_headers', dir), headers.join('\n') + '\n', 'utf8');
     },
   },
 };
@@ -23,7 +29,7 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     mdx(),
-    searchVisibilityHeaders,
+    staticResponseHeaders,
     ...(SITE_INDEXING_ENABLED ? [sitemap()] : []),
   ],
 });

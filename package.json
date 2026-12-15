@@ -24,6 +24,7 @@
     "start": "astro dev",
     "build": "astro build",
     "check:search": "node scripts/check-search-visibility.mjs",
+    "check:release": "node scripts/check-release-output.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

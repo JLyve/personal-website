@@ -146,11 +146,11 @@ Content priority: reader clarity first, editorial curation second, magical rewar
 - Do not imitate copyrighted fictional franchises or introduce literal fantasy-world branding. Avoid excessive particles, giant orbs, floating books, elaborate collages, and decorative imagery.
 - Preserve motion preferences: reduced motion, keyboard activation, touch behavior and reasonable load/performance budget. Darkness particle system may be adapted selectively, not blindly retained at full intensity.
 
-### Site-wide motion control (draft preview for visual approval)
+### Site-wide footer motion control (owner approved)
 
 Draft PR #19 puts **Pause motion** in the shared footer as antique-gold text with a small pause icon. It changes to **Resume motion** and a play icon when paused. A separate **Motion controls** link just below the header jumps to and focuses the footer button. It stays within reach while reading and follows **Skip to content** in the keyboard order.
 
-The default decorative paths, timing, palette, and placement carry forward. The browser remembers the visitor’s choice across pages and reloads when storage is available. The device’s Reduce Motion preference takes priority and the footer shows **Motion off** while it is active. The footer placement replaces the earlier desktop navigation and mobile Menu button. The new placement and appearance await Jason’s visual review.
+The default decorative paths, timing, palette, and placement carry forward. The browser remembers the visitor’s choice across pages and reloads when storage is available. The device’s Reduce Motion preference takes priority and the footer shows **Motion off** while it is active. The footer placement replaces the earlier desktop navigation and mobile Menu button. Jason visually approved the footer control in the Cloudflare preview for draft PR #19 at `4caa29a`. He reported passing all five physical iPhone accessibility checks, including VoiceOver. Those device results are owner-reported. Codex separately verified the shortcut, keyboard and touch behavior, contrast, and motion settings in Chrome and WebKit.
 
 ## December 11 readiness homepage
 
