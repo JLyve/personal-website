@@ -37,7 +37,7 @@ const homepageFontRange = 'U+0020-007E,U+00A0,U+00B7,U+2013-2019,U+2022,U+2026,U
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-motion-paused={editorial || undefined}>
   <head>
     <meta charset="UTF-8" />
     <meta name="description" content={metadata?.description ?? description} />
@@ -48,6 +48,56 @@ const homepageFontRange = 'U+0020-007E,U+00A0,U+00B7,U+2013-2019,U+2022,U+2026,U
         : 'noindex, nofollow, noarchive, nosnippet'}
     />
     <meta name="viewport" content="width=device-width" />
+    {editorial && (
+      <script is:inline>
+        (() => {
+          const storageKey = 'neu-pause-motion';
+          const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+          let paused = false;
+
+          try {
+            paused = localStorage.getItem(storageKey) === 'true';
+          } catch {
+            // The control also works for the current visit when storage is unavailable.
+          }
+
+          const sync = (page) => {
+            const systemReduced = reducedMotion.matches;
+            page.documentElement.toggleAttribute('data-motion-paused', paused || systemReduced);
+
+            for (const button of page.querySelectorAll('[data-motion-control]')) {
+              button.textContent = systemReduced ? 'Motion off' : paused ? 'Resume motion' : 'Pause motion';
+              if (systemReduced) {
+                button.setAttribute('aria-disabled', 'true');
+                button.setAttribute('aria-label', 'Motion off because of your device setting');
+              } else {
+                button.removeAttribute('aria-disabled');
+                button.removeAttribute('aria-label');
+              }
+              button.disabled = false;
+            }
+          };
+
+          sync(document);
+          document.addEventListener('DOMContentLoaded', () => sync(document), { once: true });
+          document.addEventListener('astro:before-swap', (event) => sync(event.newDocument));
+          reducedMotion.addEventListener('change', () => sync(document));
+
+          document.addEventListener('click', (event) => {
+            if (!(event.target instanceof Element) || !event.target.closest('[data-motion-control]')) return;
+            if (reducedMotion.matches) return;
+
+            paused = !paused;
+            sync(document);
+            try {
+              localStorage.setItem(storageKey, String(paused));
+            } catch {
+              // The in-memory setting carries across page navigation.
+            }
+          });
+        })();
+      </script>
+    )}
     <link rel="canonical" href={canonicalURL} />
     {schema && (
       <script type="application/ld+json" is:inline set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />

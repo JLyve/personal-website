@@ -1,0 +1,52 @@
+---
+interface Props {
+  inMenu?: boolean;
+}
+
+const { inMenu = false } = Astro.props;
+---
+
+<button type="button" class:list={['motion-control', { 'in-menu': inMenu }]} data-motion-control disabled>
+  Pause motion
+</button>
+
+<style>
+  .motion-control {
+    flex: none;
+    min-block-size: 44px;
+    min-inline-size: 8.5em;
+    padding: 0.5em 0.7em;
+    border: 1px solid #93764f;
+    background: #241b14;
+    color: #d6b477;
+    font: 600 0.78rem/1.35 var(--font-body);
+    cursor: pointer;
+  }
+
+  .motion-control:disabled {
+    visibility: hidden;
+  }
+
+  .motion-control[aria-disabled='true'] {
+    cursor: default;
+  }
+
+  .motion-control:not([aria-disabled='true']):hover,
+  .motion-control:focus-visible {
+    background: #34281d;
+    color: #f4ebdc;
+  }
+
+  .motion-control:focus-visible {
+    outline: 2px solid #d6b477;
+    outline-offset: 2px;
+  }
+
+  .motion-control.in-menu {
+    display: block;
+    inline-size: 100%;
+    margin-block-start: 0.3rem;
+    padding-inline: 1rem;
+    text-align: start;
+  }
+</style>

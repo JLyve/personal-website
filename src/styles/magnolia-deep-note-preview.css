@@ -45,6 +45,7 @@ article.blog-post.magnolia-deep-note-preview {
 
   .post-title {
     position: relative;
+    overflow-wrap: anywhere;
 
     /* The empty mask adds no announced content or focus target. */
     &::before {
@@ -79,6 +80,7 @@ article.blog-post.magnolia-deep-note-preview {
       offset-path: path('M0 0 C3 -4 7 -3 7 0 C7 3 2 4 0 0 C-2 -4 -5 -3 -5 0 C-5 3 -2 3 0 0 Z');
       offset-rotate: 0deg;
       animation: magnolia-title-star-wander 23s linear -6s infinite;
+      animation-play-state: var(--decorative-animation-play-state, running);
     }
   }
 }

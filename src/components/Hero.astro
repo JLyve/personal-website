@@ -114,6 +114,7 @@
     animation: profession-wander 16s linear infinite,
       profession-shimmer 17s ease-in-out infinite;
     animation-delay: -3s, -5s;
+    animation-play-state: var(--decorative-animation-play-state, running);
     transition: none;
   }
 
@@ -130,6 +131,7 @@
     animation: profession-wander 19s linear infinite,
       profession-shimmer 16s ease-in-out infinite;
     animation-delay: -7s, -3s;
+    animation-play-state: var(--decorative-animation-play-state, running);
   }
 
   .spark-start {
@@ -188,6 +190,7 @@
   .slow-orbit {
     transform-origin: 130px 130px;
     animation: alchemy-turn 36s linear infinite;
+    animation-play-state: var(--decorative-animation-play-state, running);
   }
 
   .fine-line {

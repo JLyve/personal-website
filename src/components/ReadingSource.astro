@@ -71,6 +71,7 @@ const phase = Array.from(source.title).reduce(
     offset-path: path('M0 0 C4 -3 8 -3 8 0 C8 3 4 3 0 0 C-4 -3 -8 -3 -8 0 C-8 3 -4 3 0 0 Z');
     animation: reading-star-wander 16s linear infinite,
       reading-star-shimmer 17s ease-in-out infinite;
+    animation-play-state: var(--decorative-animation-play-state, running);
     animation-delay: calc(-3s + var(--reading-star-phase)), calc(-5s + var(--reading-star-phase));
   }
 

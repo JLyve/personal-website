@@ -47,6 +47,10 @@ body {
   overflow-x: hidden;
 }
 
+html[data-motion-paused] {
+  --decorative-animation-play-state: paused;
+}
+
 body.editorial-page {
   --color-bg-dark: #17130f;
   --color-bg-darker: #100d0a;

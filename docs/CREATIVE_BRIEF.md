@@ -146,6 +146,12 @@ Content priority: reader clarity first, editorial curation second, magical rewar
 - Do not imitate copyrighted fictional franchises or introduce literal fantasy-world branding. Avoid excessive particles, giant orbs, floating books, elaborate collages, and decorative imagery.
 - Preserve motion preferences: reduced motion, keyboard activation, touch behavior and reasonable load/performance budget. Darkness particle system may be adapted selectively, not blindly retained at full intensity.
 
+### Site-wide motion control (draft preview for visual approval)
+
+Draft PR #19 places **Pause motion** beside the desktop navigation and at the bottom of the mobile Menu. The small espresso-and-gold button uses the existing type and leaves the closed mobile header and page content in their existing positions. Activating it freezes the continuous decorative effects where they are. **Resume motion** continues them. The choice follows the visitor between pages and survives a reload when browser storage is available.
+
+The default decorative paths, timing, palette, and placement carry forward. The device’s Reduce Motion preference takes priority and the button displays **Motion off** while it is active. The earlier About direction for continuous charms describes default motion. Visitors can now pause those charms with the rest of the site. The button’s placement and appearance await Jason’s visual approval.
+
 ## December 11 readiness homepage
 
 Keep the existing welcome heading exactly as written. **I'm Jason Lyvers, a digital marketing strategist with a curiosity that rarely stays in its lane.** Remove the welcome label, the paragraph beginning “I'm fascinated by life's mysteries,” and the footer line calling the name provisional. Keep the site name, theme credit, and collection style.
