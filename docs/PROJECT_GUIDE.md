@@ -197,7 +197,7 @@ For approved content, keep one Markdown file per source in `src/content/reading/
 - `sourceType` is `Book`, `Article`, `Essay`, `Research paper`, or `Other`. Add the source `title`, optional `sourceAuthor` for a confirmed individual author or `sourceCredit` for another attribution, and an HTTPS or HTTP `sourceUrl`.
 - `readingStatus` is `exploring` or `completed`. The collection labels work in progress. `dateAdded` temporarily sorts entries newest first, then by slug for ties. It records entry to the collection or preview. A publication date requires separate editorial approval.
 - `introduction` and `reflection` are concise plain text. An empty Markdown body makes a standalone entry. Add a body to create a full page. Optional `commentary.title`, `commentary.subtitle`, and `commentary.author` identify a separately titled essay. The full essay uses its supplied opening.
-- Optional `image.file` points to an approved repository-local image beside the Markdown. Set `image.alt` to a useful description, or an empty string if the title and credit already convey its purpose. Astro generates responsive WebP widths for the static Cloudflare deployment. Keep Reading fixtures and their original placeholder cover out of `public/`.
+- Reading is text-only by default. For an approved, rights-cleared image that gives readers meaningful value, optional `image.file` points to a repository-local image beside the Markdown. Use descriptive `image.alt` for informative images and empty alt text for decorative images. Astro generates responsive WebP widths for the static Cloudflare deployment. Keep Reading fixtures and their original placeholder cover out of `public/`.
 
 The loader uses the full `src/fixtures/reading/` directory only when Pages sets `CF_PAGES=1` and `CF_PAGES_BRANCH=preview/reading-journal`. The review-only routes use the same guard. On normal builds the collection loads published Reading files and displays its empty state when there are none. The review build keeps the real entry in the primary collection, with fictional entries and their sample source sheet in dedicated review views. Keep `SITE_INDEXING_ENABLED = false`.
 
@@ -208,6 +208,14 @@ CF_PAGES=1 CF_PAGES_BRANCH=preview/reading-journal npm run build
 npm run check:search
 npm run preview
 ```
+
+### Image handling for future content
+
+The December 16, 2026 Reading decision followed a private cover experiment. The Notion attachment transferred successfully into private storage. During the experiment, Astro copied an imported source image into ordinary build output even though the page hid it.
+
+1. Keep originals and derivatives with unresolved usage rights in private storage outside the public repository and outside Astro's build inputs. Use an isolated local preview for experiments. The same rule applies to an image kept in a fixture, conditionally imported, or hidden in the page.
+2. Confirm permission for the intended public use and repository storage before adding the image. Record the source, permission terms, and required credit. Once approved, use the existing image handling, preserve natural proportions, and optimize for the intended display. Use a text-only layout or a neutral placeholder in an authorized public preview while clearance is unresolved.
+3. Check the files emitted by both the ordinary and relevant preview builds, including generated assets, as well as the HTML. Confirm that private originals and derivatives are absent. Check the approved social graphics against their source files.
 
 ## December 11 readiness preview
 

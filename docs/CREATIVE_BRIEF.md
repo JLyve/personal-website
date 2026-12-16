@@ -110,13 +110,17 @@ Reading shares discoveries from written sources. Notes is where the author devel
 
 Use a continuous, text-first journal with the existing espresso, cream, and antique-gold palette. Use Newsreader for the collection heading. Give the source title more prominence than the annotation. Use generous spacing and quiet dividers. Present all source types and reading statuses in the same flow, without tabs, filters, grids, ratings, or decorative treatments.
 
-Each entry identifies the source and, when available, the author or publication. It pairs a concise introduction with a distinct, slightly indented reflection or question. For this preview, set reflections in upright Newsreader with a thin antique-gold line wherever the reflection appears. A cover or relevant image and the “Currently exploring” label are optional.
+Each entry identifies the source and, when available, the author or publication. It pairs a concise introduction with a distinct, slightly indented reflection or question. For this preview, set reflections in upright Newsreader with a thin antique-gold line wherever the reflection appears. The “Currently exploring” label is optional.
 
 Source headings use the homepage’s Fraunces Italic and antique gold (#d6b477), with a sentence-case source type on its own line and the muted Manrope credit directly beneath the title. An optional “Currently exploring” label sits below the source identification. Use the homepage’s small four-point Wandering Magic stars, with independently timed shimmer and short, closed paths lasting 13 to 19 seconds. Fit the placement to the words and their wrapping, with three stars for *The Alchemist* and fewer where the title needs less. Keep the stars quiet and still for visitors who prefer reduced motion. The separate commentary title and essay section headings use Newsreader.
 
 A short entry can live in the collection and link directly to its source. Substantial commentary uses a complete Reading page with source attribution, a source link, and contextual links in the prose where they fit.
 
 The reviewed combined collection uses **Reading** as its heading. **Worth exploring.** was provisional in the earlier comparison. The collection foregrounds the book, and the full page foregrounds the essay **You Can Always Come Home**, a text-only commentary on Paulo Coelho’s *The Alchemist*. Clearly labeled fictional examples and the original mock cover remain confined to the separate comparison build.
+
+#### Text-only Reading layouts (approved December 16, 2026)
+
+Jason approved dropping routine book covers after reviewing the private *Alchemist* cover experiment. Keep the approved text-only Reading collection and essay layouts and the approved article copy. Future content may use an image when it provides meaningful reader value and its rights and use have been approved. The approved social share graphics remain part of the launch design.
 
 #### Reading collection hierarchy and links (approved for preview 2026-12-14)
 
@@ -337,7 +341,7 @@ This is a preview-only refinement in PR #13. Final design approval, merge, and p
 ### Imagery, color and enchantment
 
 - Rich espresso/charcoal surfaces, warm cream text, restrained antique gold/copper accents. Exact color values are still subject to implementation review.
-- Typography-first content **Option A** was chosen. Avoid filling the site with decorative AI-generated coffee-table photos. Real photography, book covers, project screenshots, original charts, or other relevant images are optional when they convey actual meaning and are approved.
+- Typography-first content **Option A** was chosen. Avoid filling the site with decorative AI-generated coffee-table photos. Photography, project screenshots, original charts, and other relevant imagery are optional when they provide meaningful reader value and are approved and rights-cleared. Reading uses the text-only default approved on December 16.
 - Quiet ambient stars, dots, imperfect hand-drawn marks, and near-transparent geometric/celestial linework may drift **very slowly in whitespace**, never across readable text. Keep alchemical iconography sparse, not forced or dominant.
 - Tiny sparkle/glint reactions can reward hover, focus, and tap; optional hidden discoveries can appear occasionally. Do not gate links or important information behind surprises. Avoid visual noise, janky animations, or excessive particle effects.
 - Respect reduced-motion preferences, touch and keyboard input, contrast, page speed, and accessible semantics. Keep a static/fallback state that is attractive without animation.
