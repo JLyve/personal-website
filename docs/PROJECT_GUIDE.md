@@ -6,11 +6,11 @@ The theme's MIT license and original attribution are preserved in [`LICENSE`](..
 
 ## What technology the site uses
 
-- **Astro 7** builds the pages into a fast, static website.
+- **Astro 7.5.1** builds the pages into a fast, static website. Jason approved the upgrade in [PR #20](https://github.com/JLyve/personal-website/pull/20) for the readiness branch.
 - **TypeScript** helps catch technical mistakes before publishing.
 - **Three.js** remains available for the preserved Darkness particle background, while the new editorial pages use lighter CSS-only atmosphere.
 - **Markdown and MDX** make it possible to write Notes as simple text files.
-- **Node.js 22.12 or newer** and **npm** install and run the development tools inside Codex Cloud. Nothing needs to be installed on the owner's Mac.
+- **Node.js 22.23.4 or newer** and **npm** run the build tools in Codex Cloud. The repository's `.node-version` pins Node **24.24.0 LTS**.
 
 The exact dependency versions are recorded in `package-lock.json`. Codex uses that file so the cloud environment installs the same tested versions each time.
 
@@ -295,7 +295,9 @@ Use these Cloudflare Pages build settings:
 | Production branch | `main` |
 | Build command | `npm run build` |
 | Build output directory | `dist` |
-| Node.js version | `22.12` or newer |
+| Node.js version | Minimum `22.23.4`. Repository pin `24.24.0` LTS. |
+
+Cloudflare Pages preview builds use `NODE_VERSION=22` and have passed on **22.23.4**. Check the actual Node version in the build log before approving a production release. [Cloudflare Pages build image](https://developers.cloudflare.com/pages/configuration/build-image/)
 
 The site is a static Astro build, so it does not need a Cloudflare server adapter or server-side runtime.
 
