@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { SITE_URL } from '../site.config.mjs';
 
 const mode = process.argv[2];
 assert.ok(['held', 'combined', 'release'].includes(mode), 'Choose held, combined, or release.');
 
 const dist = resolve('dist');
-const site = new URL(process.env.SITE_URL ?? 'https://personal-website-alg.pages.dev');
+const site = new URL(SITE_URL);
 const shareOrigin = mode === 'combined' && process.env.CF_PAGES_URL
   ? new URL(process.env.CF_PAGES_URL).origin
   : site.origin;
@@ -85,6 +86,11 @@ for (const [route, html] of routePages) {
   assert.equal(structuredData.url ?? structuredData.mainEntityOfPage, canonical);
   if (route === essay || route === magnolia) {
     assert.equal(structuredData.author['@id'], new URL('/about/#jason-lyvers', site).href);
+  }
+  if (route === magnolia && mode === 'release') {
+    assert.ok(structuredData.datePublished, 'Magnolia needs a publication date.');
+    assert.ok(tags(html, 'time').some(({ datetime }) => datetime === structuredData.datePublished),
+      'Magnolia’s visible and structured publication dates must match.');
   }
 }
 

@@ -20,7 +20,7 @@ The goal is a technically sound, maintainable personal website, not a perfect au
 
 ## Current status
 
-Jason completed creative review of Home, About, Notes, and Reading and editorially approved both launch articles on December 15, 2026. The audit is active. The four top-level pages, two articles, approved metadata, and homepage order are implemented in the combined draft preview. Publication, merge, domain setup, and indexing still require their respective approvals.
+Jason completed creative review of Home, About, Notes, and Reading and editorially approved both launch articles on December 15, 2026. The final draft candidate builds all six launch pages and the approved homepage order through the ordinary build. Jason connected the custom domain and confirmed December 17, 2026 for Magnolia's publication date. Production publication, merge, and indexing still require their respective approvals.
 
 The audit inspected [draft PR #19 at `f7122de`](https://github.com/JLyve/personal-website/commit/f7122dea10f8318111e05cb86e5330bade56c719) and its [matching Cloudflare deployment](https://5f70c03e.personal-website-alg.pages.dev/). Earlier Reading, About, article, and routing work was used as a baseline. The December 15 update records the technical audit and reconciles the approved scope in the [Creative Brief](CREATIVE_BRIEF.md), [Editorial Guide](EDITORIAL_GUIDE.md), and [Project Guide](PROJECT_GUIDE.md).
 
@@ -67,10 +67,10 @@ Completed in [PR #10](https://github.com/JLyve/personal-website/pull/10):
 
 | Area | Finding and evidence | Recommended solution and acceptance check |
 | --- | --- | --- |
-| **Release build and publication** | The current ordinary build serves four top-level pages and the custom 404. It hides the Reading nav and excludes both preview-status articles. The Reading essay still lives in the review fixtures. Magnolia's published Note requires a real date. The reporting verification and owner-confirmed disclosure scope are recorded below. | After authorization, promote exactly the two approved entries using the normal Reading collection and Magnolia's actual publication date. Check all six normal-build routes, both full bodies, the approved homepage order, Reading nav, metadata, exclusions, and search blocking. Repeat on the exact deployed release revision. |
+| **Release build and publication** | Draft PR #19's ordinary build produces six launch pages, the custom 404, and Reading navigation through the normal collections. Magnolia uses the confirmed December 17 date. The Reading essay retains age 49 and its existing date handling. | Obtain publication and merge approval on the locked candidate. Verify the exact deployed revision, articles, redirects, metadata, fixtures, and search lock on the public domain. |
 | **Accessibility and usability** | Draft PR #19 adds the missing Magnolia main landmark, site-wide **Skip to content**, a wrapping fallback for enlarged Magnolia titles, and a control for continuous decorative motion. | Jason approved the footer appearance and reported passing all five physical iPhone accessibility checks, including VoiceOver. Codex verified the browser checks separately. Carry this approved behavior into the final release build and check for regressions. [Bypass Blocks](https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html) · [Pause, Stop, Hide](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html) |
 | **Final performance review** | The mobile Lighthouse discrepancy was traced to a layout event before the first visible paint, shortly after Chrome resized the emulated viewport. No post-paint layout shifts appeared in the inspected Home traces. | Keep the approved Home layout. Check layout, loading, and touch responsiveness on a physical phone against the final release build. [Core Web Vitals](https://web.dev/articles/vitals) |
-| **Custom domain and search cutover** | Queries for the intended apex and `www` returned DNS name-not-found. The draft uses the configured Pages production host for canonicals and structured data. An isolated alternate-`SITE_URL` build proved that canonicals and person IDs follow configuration. | Confirm domain control and authorize setup. Configure the custom domain and `SITE_URL=https://jasonlyvers.com`, then verify HTTPS, apex and `www` handling, the path-preserving production Pages hostname redirect, both Projects aliases, and all six canonicals with the lock on. Verify the sitemap on the separately approved indexing change. [Cloudflare custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/) · [Redirect the Pages hostname](https://developers.cloudflare.com/pages/how-to/redirect-to-custom-domain/) |
+| **Custom domain and search cutover** | The apex serves HTTPS. Both host redirects preserve paths and queries, and development previews remain reachable. The release build uses `https://jasonlyvers.com` for canonicals, structured data, and production social URLs. The existing production build still emits the earlier Pages canonicals. | After authorization, verify all six pages on the public domain, both Projects aliases, real 404s, metadata, and indexing protection. Verify the sitemap as part of the separately approved indexing change. [Cloudflare custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/) · [Redirect the Pages hostname](https://developers.cloudflare.com/pages/how-to/redirect-to-custom-domain/) |
 | **Final operational sign-off** | The credential scan, static headers, and automated release checks passed. GitHub's dependency graph, Dependabot alerts, secret scanning, and push protection are on. Jason approved Astro **7.5.1** and accepted the three remaining moderate SVG build advisories under the documented safeguards. | Keep monitoring active and recheck the advisories before release. Verify production's actual Node version, final headers, routes, and the separately approved sitemap and indexing changes on the public domain. |
 
 ### Keyboard and Home performance follow-up
@@ -121,11 +121,29 @@ Jason approved the revised Magnolia wording and confirmed authorization to discl
 
 The revision uses the page-level reports to support the observation that people found Magnolia through its articles. It uses the aggregate comparison to describe search visibility and keeps the limit on what that comparison can establish about causation. The underlying reports remain in private storage. The draft records the approved reporting scope, totals and wording. Publication and merge still require owner approval.
 
+### Final release candidate and domain checks
+
+- **Domain and hosting.** Jason confirmed the Cloudflare Pages **Production** and **Preview** environments use `SITE_URL=https://jasonlyvers.com` and `NODE_VERSION=22`. Independent HTTPS requests to the apex passed. HTTPS requests to `www.jasonlyvers.com` and `personal-website-alg.pages.dev` returned a single 301 to the apex with the same path, encoded query value, and repeated query parameters. The HTTP apex redirected to HTTPS. The readiness branch alias and its deployment-specific preview remained reachable with indexing blocked. [Project Guide](PROJECT_GUIDE.md#custom-domain-and-redirects)
+- **Candidate content and metadata.** The ordinary release build serves all six routes with Reading navigation and the approved homepage order. The six canonicals, Open Graph URLs, and structured-data page identifiers use the apex. The ordinary build uses apex URLs for all six approved social images. Cloudflare preview builds use their own image host so reviewers can open the files before production release. Existing schema types and semantic HTML carry forward. Markdown for Agents is optional for future work.
+- **Current production.** The apex serves the existing deployment with `noindex`. Its HTML still lists Pages canonicals and serves the older homepage fallback on missing article URLs. Confirm the new canonicals, true 404s, all six launch routes, production Node version, and the continued search lock after the separately authorized deployment.
+
+### Email spoofing protection
+
+The authoritative Cloudflare DNS returned no MX record, no SPF TXT record at the apex, and no DMARC record at `_dmarc.jasonlyvers.com`. The site uses Jason's Gmail address. If the domain will neither send nor receive mail, use these records after confirming that scope:
+
+| Type | Name | Value |
+| --- | --- | --- |
+| MX | `@` | Priority `0`, target `.` to declare that the domain receives no mail. |
+| TXT | `@` | `v=spf1 -all` to authorize no senders. |
+| TXT | `_dmarc` | `v=DMARC1; p=reject; sp=reject` to request rejection for messages that fail authentication from the domain and its subdomains. |
+
+If Jason plans domain email, use the mail provider's MX, SPF, and DKIM settings, then test legitimate sending before enforcing DMARC. The recommendation is pending a decision on domain mail use. [Cloudflare email authentication records](https://developers.cloudflare.com/dns/manage-dns-records/how-to/email-records/) · [Null MX standard](https://www.rfc-editor.org/rfc/rfc7505) · [DMARC standard](https://www.rfc-editor.org/rfc/rfc9989)
+
 ### Decisions requiring owner approval
 
-1. Authorize setup for the intended `jasonlyvers.com` address and confirm access where needed.
-2. Confirm when the articles may go live, including the actual Magnolia publication date. Approve the merge on the final locked release candidate.
-3. Approve indexing separately after the deployment on the public domain is verified.
+1. Approve the merge and public deployment of the locked six-page candidate.
+2. Confirm whether the domain will send or receive mail before authorizing the appropriate DNS records.
+3. Approve indexing separately after verifying the deployment on the public domain.
 
 The name, creative baseline, homepage order, metadata, share cards, and both article texts are settled.
 
@@ -171,8 +189,8 @@ Pass includes the local and hosted markup comparison and [Schema.org Markup Vali
 ### Prioritized implementation plan
 
 1. Carry the approved footer and verified preview accessibility into the final search-blocked release build. Check final-build performance and interaction on a physical phone.
-2. Patch dependencies, add focused regression checks, verify hosting settings, and prepare the approved domain and redirects. Carry forward the verified Magnolia reporting and owner-confirmed disclosure scope.
-3. After publication authorization and timing, build the ordinary six-page release candidate. Recheck the articles, dates, URLs, metadata, search lock, exclusions, and deployment behavior. Present that locked candidate for merge approval.
+2. Keep the accepted Astro risks under monitoring. Carry forward the verified domain redirects and Magnolia disclosure scope. Confirm the email DNS plan with Jason.
+3. Present the ordinary six-page release candidate with the confirmed Magnolia date for separate merge and publication approval.
 4. Verify the authorized release on the public domain with indexing off. Use a separate approved indexing change, verify production headers, robots rules, canonicals and sitemap, then submit the sitemap and monitor.
 
 ## Mandatory launch gates
@@ -186,8 +204,9 @@ Pass includes the local and hosted markup comparison and [Schema.org Markup Vali
 - [x] Reconcile the conflicting Home layout-shift results in the lab.
 - [ ] Verify performance and interaction on a physical mobile device and the final release build.
 - [ ] Close the dependency, hosting, external-resource, and credential reviews.
-- [ ] Confirm domain control and verify final canonicals, HTTPS and redirects with search blocking on.
-- [ ] Finish publishing checklists, confirm release timing and authorization, and verify the final ordinary build and deployment candidate.
+- [x] Confirm apex HTTPS, the host redirects, preview access, and the apex canonicals in the locked release build.
+- [x] Confirm Magnolia's publication date and verify the ordinary six-page release build and fixture exclusions.
+- [ ] Verify the production canonicals and finish the publishing checklist after production authorization.
 - [ ] Obtain explicit merge approval and verify the deployed production revision.
 - [ ] Obtain separate indexing approval, review the dedicated search change, and verify production search policy and sitemap before submission.
 

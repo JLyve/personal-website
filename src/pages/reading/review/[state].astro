@@ -1,13 +1,13 @@
 ---
 import ReadingCollection from '../../../components/ReadingCollection.astro';
 import ReadingLayout from '../../../layouts/ReadingLayout.astro';
-import { getReadingEntries, hasReadingPage, type ReadingEntry } from '../../../utils/reading';
+import { getReadingExamples, hasReadingPage, type ReadingEntry } from '../../../utils/reading';
 import { readingReviewEnabled } from '../../../utils/readingReview';
 
 export async function getStaticPaths() {
   if (!readingReviewEnabled) return [];
 
-  const examples = (await getReadingEntries()).filter((entry) => entry.data.status === 'published');
+  const examples = await getReadingExamples();
   return [
     { params: { state: 'populated' }, props: { review: 'populated' as const, entries: examples } },
     { params: { state: 'empty' }, props: { review: 'empty' as const, entries: [] } },

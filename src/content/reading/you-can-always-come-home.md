@@ -1,5 +1,5 @@
 ---
-status: preview
+status: published
 sourceType: Book
 title: The Alchemist
 sourceAuthor: Paulo Coelho

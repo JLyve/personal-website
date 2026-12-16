@@ -178,13 +178,13 @@ The Magnolia reading design was visually accepted in separate draft [PR #15](htt
 | --- | --- |
 | `src/pages/` | Home, About, Notes (technical `/blog/` routes), Reading, and the custom 404 page. |
 | `src/content/blog/` | Markdown for Notes, including the preview-status Magnolia Note. |
-| `src/content/reading/` | The normal Reading collection. The approved launch essay is still in the separate review fixture directory. |
+| `src/content/reading/` | The normal Reading collection, including the approved launch essay. |
 | `src/fixtures/notesReview.ts` | Neutral sample entries for the Notes collection review branch. |
 | `src/components/` | Reusable pieces such as navigation, cards, the hero area, and the animated background. |
 | `src/layouts/` | Shared page structures for normal pages and blog articles. |
 | `src/styles/global.css` | The site's colors, typography, spacing, and shared visual rules. |
 | `public/` | Static files, including the favicon, Cloudflare redirect rules, and the vendored annotation font and license. |
-| `astro.config.mjs` | The main Astro settings, including the public website address. |
+| `astro.config.mjs` and `site.config.mjs` | The main Astro settings, public website address, and search lock. |
 | `dist/` | Generated production files. Codex creates this folder during a test build. It should not be edited by hand or saved to GitHub. |
 
 ## Reading preview and content files
@@ -193,13 +193,13 @@ The annotated Reading journal passed creative review on December 15. The combine
 
 For approved content, keep one Markdown file per source in `src/content/reading/`. Use these frontmatter fields:
 
-- `status` is `draft`, `published`, or `preview`. Put preview-authorized entries in `src/fixtures/reading/` with `status: preview`. Production generates pages for published entries in `src/content/reading/`. Keep private drafts outside GitHub.
+- `status` is `draft`, `published`, or `preview`. Put real entries in `src/content/reading/`. The ordinary build generates pages for published entries. Use `preview` for entries approved only for the designated review builds. Keep private drafts outside GitHub and fictional examples in `src/fixtures/reading/`.
 - `sourceType` is `Book`, `Article`, `Essay`, `Research paper`, or `Other`. Add the source `title`, optional `sourceAuthor` for a confirmed individual author or `sourceCredit` for another attribution, and an HTTPS or HTTP `sourceUrl`.
 - `readingStatus` is `exploring` or `completed`. The collection labels work in progress. `dateAdded` temporarily sorts entries newest first, then by slug for ties. It records entry to the collection or preview. A publication date requires separate editorial approval.
 - `introduction` and `reflection` are concise plain text. An empty Markdown body makes a standalone entry. Add a body to create a full page. Optional `commentary.title`, `commentary.subtitle`, and `commentary.author` identify a separately titled essay. The full essay uses its supplied opening.
 - Reading is text-only by default. For an approved, rights-cleared image that gives readers meaningful value, optional `image.file` points to a repository-local image beside the Markdown. Use descriptive `image.alt` for informative images and empty alt text for decorative images. Astro generates responsive WebP widths for the static Cloudflare deployment. Keep Reading fixtures and their original placeholder cover out of `public/`.
 
-The loader uses the full `src/fixtures/reading/` directory only when Pages sets `CF_PAGES=1` and `CF_PAGES_BRANCH=preview/reading-journal`. The review-only routes use the same guard. On normal builds the collection loads published Reading files and displays its empty state when there are none. The review build keeps the real entry in the primary collection, with fictional entries and their sample source sheet in dedicated review views. Keep `SITE_INDEXING_ENABLED = false`.
+The separate fictional collection loads `src/fixtures/reading/` only when Pages sets `CF_PAGES=1` and `CF_PAGES_BRANCH=preview/reading-journal`. The review-only routes use the same guard. The ordinary and readiness builds use the real Reading collection. The Reading comparison build keeps real entries in the primary collection and uses dedicated views for examples and their sample source sheet. Keep `SITE_INDEXING_ENABLED = false`.
 
 To reproduce the branch preview in Codex Cloud, run:
 
@@ -221,7 +221,7 @@ The December 16, 2026 Reading decision followed a private cover experiment. The 
 
 The `preview/december-11-readiness` branch combines [Notes and Projects retirement](https://github.com/JLyve/personal-website/pull/16), the [Magnolia copyedit](https://github.com/JLyve/personal-website/pull/15), and the [Reading entry and December 4 opening correction](https://github.com/JLyve/personal-website/pull/17). Cloudflare Pages on this exact branch shows the two real pieces and a Reading navigation link. The homepage leads with **You Can Always Come Home** labeled Reading and places **Making Difficult Information Easier to Use** labeled Deep Note directly below it. This ordering is approved for the combined preview. The combined build excludes all sample content and comparison routes. The build generates a root `404.html` so Cloudflare Pages serves a not-found page on missing URLs. The legacy Projects redirects still go directly to `/blog/`. The homepage ships compact copies of the existing Fraunces Italic and Newsreader Light heading fonts with its HTML so their loading does not move the welcome and featured section after first paint. The Latin subsets retain optical sizing. The [Fraunces license](../src/assets/homepage-fonts/fraunces-OFL.txt) and [Newsreader license](../src/assets/homepage-fonts/newsreader-OFL.txt) are included.
 
-Both pieces still have preview status. Magnolia has no publication date in frontmatter, the page, the collection, or structured data. The Reading entry’s date added is for ordering. The presentation, navigation, and homepage curation passed creative review on December 15. Publication timing, release authorization, and the [technical launch gates](TECHNICAL_AUDIT_ROADMAP.md#mandatory-launch-gates) remain open.
+At the December 11 review stage, both pieces had preview status and Magnolia's publication date was withheld. The presentation, navigation, and homepage curation passed creative review on December 15. The final release candidate uses the normal collections as described below.
 
 To reproduce the combined preview, run:
 
@@ -236,7 +236,7 @@ Jason approved **Not Entirely Unrelated** as the permanent website name on Decem
 
 Normal builds use the Reading collection for the navigation link and use the approved preview order when both entries are eligible: **You Can Always Come Home** first and **Making Difficult Information Easier to Use** second. The existing combined branch remains the only Cloudflare review branch for this candidate. The two article bodies and the Reading card rule carry forward as reviewed.
 
-Both articles retain preview status in the repository. A published Note requires a confirmed publication date. Put only the approved Reading entry into the normal collection when authorized for release. The rehearsal used disposable local admission of the articles. The unchanged normal build still omits both article routes and Reading navigation until there is eligible content. Keep the rehearsal switches out of the PR and keep search indexing disabled.
+The candidate in draft PR #19 marks both approved entries as published in their normal collections so the ordinary build produces the six launch pages. Magnolia uses Jason's confirmed **December 17, 2026** date in the note, Notes index, and existing structured data. The Reading essay retains age **49**, its collection-ordering date, and the existing essay template. Run `npm run build`, `npm run check:release -- release`, and `npm run check:search` for the ordinary release build. Production deployment requires separate owner approval to merge and publish. [Mandatory launch gates](TECHNICAL_AUDIT_ROADMAP.md#mandatory-launch-gates)
 
 ## How Codex makes and saves changes
 
@@ -296,16 +296,17 @@ Use these Cloudflare Pages build settings:
 | Build command | `npm run build` |
 | Build output directory | `dist` |
 | Node.js version | Minimum `22.23.4`. Repository pin `24.24.0` LTS. |
+| Production and Preview variables | `SITE_URL=https://jasonlyvers.com` and `NODE_VERSION=22` |
 
-Cloudflare Pages preview builds use `NODE_VERSION=22` and have passed on **22.23.4**. Check the actual Node version in the build log before approving a production release. [Cloudflare Pages build image](https://developers.cloudflare.com/pages/configuration/build-image/)
+Jason confirmed the variables in both environments. Cloudflare Pages preview builds have passed on **22.23.4**, and the candidate has passed locally on that version. Check the actual Node version in the production build log at release. [Cloudflare Pages build image](https://developers.cloudflare.com/pages/configuration/build-image/)
 
 The site is a static Astro build, so it does not need a Cloudflare server adapter or server-side runtime.
 
-The website is deployed at `https://personal-website-alg.pages.dev`. The Astro configuration uses that production address for canonical links and, once indexing is enabled, the sitemap. It serves the website at the root with no `/astro-darkness` path. The intended public address is `jasonlyvers.com`. DNS and the canonical address will be updated during separate domain setup.
+The website's public address is `https://jasonlyvers.com`. It serves the site at the root. The release candidate defaults to this address for canonical URLs and structured data. Cloudflare's `SITE_URL` setting supplies the same value. The sitemap will use the canonical address after indexing is approved.
 
 The six launch pages use the page titles, descriptions, and share cards approved from the December 9 release review packet (`68cce77`). The metadata is defined in `src/utils/pageMetadata.ts`. The 1200 × 630 PNG cards in `public/social/` use the reviewed espresso-and-gold artwork and each page’s approved share title. Cloudflare previews use their own deployment URL for share images so those files can be reviewed before release. Canonical URLs continue to use the configured site address.
 
-The launch pages use `WebSite` on Home, `ProfilePage` on About, `CollectionPage` on Notes and Reading, and `BlogPosting` or `Article` on the two article pages. Jason Lyvers uses one person ID based on the configured canonical About URL. His `sameAs` matches both visible LinkedIn links on About. The Reading essay credits the source book’s author separately. Include only accurate properties supported by the visible page or approved metadata. Publication dates stay omitted until confirmed. Validate the rendered JSON-LD from the build while the search lock is on.
+The launch pages retain semantic HTML and use `WebSite` on Home, `ProfilePage` on About, `CollectionPage` on Notes and Reading, and `BlogPosting` or `Article` on the article pages. Jason Lyvers uses one person ID based on the canonical About URL. His `sameAs` matches both visible LinkedIn links on About. The Reading essay credits the source book’s author separately. Include only accurate properties supported by the visible page or approved metadata. Validate the rendered JSON-LD from the build while the search lock is on.
 
 ### Pre-launch search lock
 
@@ -334,18 +335,11 @@ Cloudflare Pages is connected to the GitHub repository, and the first production
 
 GitHub's `main` branch is the approved source for the public website. Pull-request branches are safe review areas.
 
-## How to connect a custom domain later
+## Custom domain and redirects
 
-The free `pages.dev` address can be used for as long as needed. A custom domain can be added later without redesigning the website:
+Jason connected `jasonlyvers.com` to Cloudflare Pages and SSL is active. The primary host serves HTTPS. Cloudflare redirects `www.jasonlyvers.com` and the original production hostname `personal-website-alg.pages.dev` to the primary host with a permanent redirect. Both preserve paths and query strings. Limit the Pages hostname rule to the production hostname so branch previews and deployment-specific hosts remain reachable. [Cloudflare custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/) · [Cloudflare Pages redirects](https://developers.cloudflare.com/pages/how-to/redirect-to-custom-domain/)
 
-1. Open the project in the Cloudflare dashboard.
-2. Choose **Custom domains**, then **Set up a custom domain**.
-3. Enter the preferred domain or subdomain.
-4. Follow Cloudflare's DNS instructions. Cloudflare manages this automatically when the domain already uses Cloudflare DNS.
-5. Set a Cloudflare Pages environment variable named `SITE_URL` to the full preferred address, such as `https://www.example.com`, for production and preview builds.
-6. Trigger a new deployment so the sitemap uses the custom address.
-
-The `SITE_URL` setting changes generated absolute URLs such as the sitemap. Navigation and assets remain rooted correctly without code changes.
+The existing production deployment can serve the earlier Pages canonical until the approved release is built. After release, verify the exact deployed revision, six canonical pages, article schema, share graphics, redirects, and search lock on `https://jasonlyvers.com`.
 
 ## How to request future changes
 
@@ -378,9 +372,7 @@ An intuitive reaction is valid creative feedback. Codex should translate it into
 - The pre-launch search lock was added through PR #10 and is active in production.
 - The repository retains the Darkness 1.1.0 Astro foundations, MIT license, attribution, and original animation components.
 - The site is configured for a root-level Cloudflare Pages deployment.
-- The production address is `https://personal-website-alg.pages.dev`.
-- A later `SITE_URL` environment variable can replace the production address when a custom domain is connected.
-- Every generated page includes a canonical URL on that production address.
+- The production address and canonical host at this baseline were `https://personal-website-alg.pages.dev`. The current canonical address is documented under [Custom domain and redirects](#custom-domain-and-redirects).
 - Search indexing is locked before launch, so every page is marked `noindex`, crawlers are blocked, and no sitemap is generated. Once the owner approves launch, the sitemap will use the same production address as the canonical links.
 - Dependencies install successfully from the npm lockfile in Codex Cloud.
 - Astro and TypeScript report zero errors, warnings, or hints.

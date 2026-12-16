@@ -1,9 +1,8 @@
-import { defineCollection } from 'astro:content';
+import { defineCollection, type SchemaContext } from 'astro:content';
 import { z } from 'astro/zod';
 import { existsSync, readdirSync } from 'node:fs';
 import { glob, type Loader } from 'astro/loaders';
 import { readingReviewEnabled } from './utils/readingReview';
-import { readinessPreviewEnabled } from './utils/readinessPreview';
 
 const hasMarkdownFiles = (base: string) =>
   existsSync(base) &&
@@ -16,9 +15,9 @@ const emptyLoader = (name: string): Loader => ({
   },
 });
 
-const editorialLoader = (name: string, base: string, pattern = '**/*.{md,mdx}') =>
+const editorialLoader = (name: string, base: string) =>
   hasMarkdownFiles(base)
-    ? glob({ pattern, base })
+    ? glob({ pattern: '**/*.{md,mdx}', base })
     : emptyLoader(name);
 
 const nonEmptyString = z.string().trim().min(1);
@@ -66,34 +65,39 @@ const noteSchema = z.discriminatedUnion('status', [
 });
 
 const readingSource = z.url({ protocol: /^https?$/ });
-const reading = defineCollection({
-  loader: editorialLoader(
-    'reading',
-    readingReviewEnabled || readinessPreviewEnabled ? './src/fixtures/reading' : './src/content/reading',
-    readinessPreviewEnabled ? 'you-can-always-come-home.md' : undefined,
-  ),
-  schema: ({ image }) => z.object({
-    status: z.enum(['draft', 'published', 'preview']),
-    sourceType: z.enum(['Book', 'Article', 'Essay', 'Research paper', 'Other']),
+const readingSchema = ({ image }: SchemaContext) => z.object({
+  status: z.enum(['draft', 'published', 'preview']),
+  sourceType: z.enum(['Book', 'Article', 'Essay', 'Research paper', 'Other']),
+  title: nonEmptyString,
+  sourceAuthor: nonEmptyString.optional(),
+  sourceCredit: nonEmptyString.optional(),
+  sourceUrl: readingSource,
+  readingStatus: z.enum(['exploring', 'completed']),
+  dateAdded: z.coerce.date(),
+  introduction: nonEmptyString,
+  reflection: nonEmptyString,
+  commentary: z.object({
     title: nonEmptyString,
-    sourceAuthor: nonEmptyString.optional(),
-    sourceCredit: nonEmptyString.optional(),
-    sourceUrl: readingReviewEnabled
-      ? z.union([readingSource, z.string().regex(/^\/reading\/review\/sources\/#[-a-z]+$/)])
-      : readingSource,
-    readingStatus: z.enum(['exploring', 'completed']),
-    dateAdded: z.coerce.date(),
-    introduction: nonEmptyString,
-    reflection: nonEmptyString,
-    commentary: z.object({
-      title: nonEmptyString,
-      subtitle: nonEmptyString.optional(),
-      author: nonEmptyString,
-    }).optional(),
-    image: z.object({
-      file: image(),
-      alt: z.string(),
-    }).optional(),
+    subtitle: nonEmptyString.optional(),
+    author: nonEmptyString,
+  }).optional(),
+  image: z.object({
+    file: image(),
+    alt: z.string(),
+  }).optional(),
+});
+
+const reading = defineCollection({
+  loader: editorialLoader('reading', './src/content/reading'),
+  schema: readingSchema,
+});
+
+const readingExamples = defineCollection({
+  loader: readingReviewEnabled
+    ? editorialLoader('readingExamples', './src/fixtures/reading')
+    : emptyLoader('readingExamples'),
+  schema: (context) => readingSchema(context).extend({
+    sourceUrl: z.union([readingSource, z.string().regex(/^\/reading\/review\/sources\/#[-a-z]+$/)]),
   }),
 });
 
@@ -102,4 +106,4 @@ const blog = defineCollection({
   schema: noteSchema,
 });
 
-export const collections = { blog, reading };
+export const collections = { blog, reading, readingExamples };

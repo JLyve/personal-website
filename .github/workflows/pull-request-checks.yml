@@ -25,7 +25,7 @@ jobs:
         run: |
           npm run build
           npm run check:search
-          npm run check:release -- held
+          npm run check:release -- release
       - name: Check combined review build
         env:
           CF_PAGES: '1'
