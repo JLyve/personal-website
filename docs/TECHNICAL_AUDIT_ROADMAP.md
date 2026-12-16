@@ -67,7 +67,7 @@ Completed in [PR #10](https://github.com/JLyve/personal-website/pull/10):
 
 | Area | Finding and evidence | Recommended solution and acceptance check |
 | --- | --- | --- |
-| **Release build and publication** | The current ordinary build serves four top-level pages and the custom 404. It hides the Reading nav and excludes both preview-status articles. The Reading essay still lives in the review fixtures. Magnolia's published Note requires a real date. Its data note describes the Google Search Console reporting, but the private exports and any applicable clearance for public use weren't verified. | After authorization, promote exactly the two approved entries using the normal Reading collection and Magnolia's actual publication date. Verify Magnolia's figures and scope against existing records privately. Check all six normal-build routes, both full bodies, the approved homepage order, Reading nav, metadata, exclusions, and search blocking. Repeat on the exact deployed release revision. |
+| **Release build and publication** | The current ordinary build serves four top-level pages and the custom 404. It hides the Reading nav and excludes both preview-status articles. The Reading essay still lives in the review fixtures. Magnolia's published Note requires a real date. The reporting verification and owner-confirmed disclosure scope are recorded below. | After authorization, promote exactly the two approved entries using the normal Reading collection and Magnolia's actual publication date. Check all six normal-build routes, both full bodies, the approved homepage order, Reading nav, metadata, exclusions, and search blocking. Repeat on the exact deployed release revision. |
 | **Accessibility and usability** | Draft PR #19 adds the missing Magnolia main landmark, site-wide **Skip to content**, a wrapping fallback for enlarged Magnolia titles, and a control for continuous decorative motion. | Jason approved the footer appearance and reported passing all five physical iPhone accessibility checks, including VoiceOver. Codex verified the browser checks separately. Carry this approved behavior into the final release build and check for regressions. [Bypass Blocks](https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html) · [Pause, Stop, Hide](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html) |
 | **Final performance review** | The mobile Lighthouse discrepancy was traced to a layout event before the first visible paint, shortly after Chrome resized the emulated viewport. No post-paint layout shifts appeared in the inspected Home traces. | Keep the approved Home layout. Check layout, loading, and touch responsiveness on a physical phone against the final release build. [Core Web Vitals](https://web.dev/articles/vitals) |
 | **Custom domain and search cutover** | Queries for the intended apex and `www` returned DNS name-not-found. The draft uses the configured Pages production host for canonicals and structured data. An isolated alternate-`SITE_URL` build proved that canonicals and person IDs follow configuration. | Confirm domain control and authorize setup. Configure the custom domain and `SITE_URL=https://jasonlyvers.com`, then verify HTTPS, apex and `www` handling, the path-preserving production Pages hostname redirect, both Projects aliases, and all six canonicals with the lock on. Verify the sitemap on the separately approved indexing change. [Cloudflare custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/) · [Redirect the Pages hostname](https://developers.cloudflare.com/pages/how-to/redirect-to-custom-domain/) |
@@ -115,10 +115,16 @@ Record the iPhone model, iOS version, and a pass or issue for each step. For any
 - Remove or isolate legacy theme assets and preview-only paths in a separate cleanup. Astro emits a roughly **495 KiB** minified Three.js chunk. No launch page requested it in the audited loads, and the separate legacy cursor script still registers handlers on the editorial pages. Keep the MIT license and attribution.
 - Consider additional article-image crops only when relevant and approved. The social images already serve their approved purpose. [Google Article guidance](https://developers.google.com/search/docs/appearance/structured-data/article)
 
+### Magnolia reporting verification and disclosure
+
+Jason approved the revised Magnolia wording and confirmed authorization to disclose the company's approved aggregate search figures publicly. The approved comparison uses Google Search Console country-level reports for January 1 through July 31 in 2025 and 2026, limited to United States web searches and excluding obituary pages. Codex verified the arithmetic against the approved totals. The increase in clicks rounds to **278 percent**, the increase in impressions rounds to **502 percent**, and the later click total is about **3.78 times** the earlier total.
+
+The revision uses the page-level reports to support the observation that people found Magnolia through its articles. It uses the aggregate comparison to describe search visibility and keeps the limit on what that comparison can establish about causation. The underlying reports remain in private storage. The draft records the approved reporting scope, totals and wording. Publication and merge still require owner approval.
+
 ### Decisions requiring owner approval
 
 1. Authorize setup for the intended `jasonlyvers.com` address and confirm access where needed.
-2. Confirm when the articles may go live, including the actual Magnolia publication date, and provide or confirm the private evidence for its reporting and any needed clearance. Approve the merge on the final locked release candidate.
+2. Confirm when the articles may go live, including the actual Magnolia publication date. Approve the merge on the final locked release candidate.
 3. Approve indexing separately after the deployment on the public domain is verified.
 
 The name, creative baseline, homepage order, metadata, share cards, and both article texts are settled.
@@ -158,20 +164,21 @@ Pass includes the local and hosted markup comparison and [Schema.org Markup Vali
 
 ### Verification limits
 
-- Codex didn’t independently observe Jason’s physical iPhone or VoiceOver session. Real-user Core Web Vitals for the intended domain, private Search Console exports, registrar access, and the final production build and indexing checks remain open. The Magnolia figures as printed reconcile after rounding. The underlying reports and permissions still need a private check.
+- Codex didn’t independently observe Jason’s physical iPhone or VoiceOver session. Real-user Core Web Vitals for the intended domain, registrar access, and the final production build and indexing checks remain open. The Magnolia verification here uses the owner-approved totals and reporting scope. The underlying exports remain private.
 - LinkedIn blocked the automated request. The visible and structured URLs match the owner-provided address. The publisher's product page confirmed title and author through retrieved search evidence. A live request from the audit shell timed out. The three Magnolia destinations and theme attribution returned HTTP 200.
 - Automated contrast tests were inconclusive on some gradient-backed Home text. Targeted color checks and the prior Reading and About checks are evidence toward the manual visual review.
 
 ### Prioritized implementation plan
 
 1. Carry the approved footer and verified preview accessibility into the final search-blocked release build. Check final-build performance and interaction on a physical phone.
-2. Patch dependencies, add focused regression checks, verify hosting settings, and prepare the approved domain and redirects. Finish the private Magnolia evidence review.
+2. Patch dependencies, add focused regression checks, verify hosting settings, and prepare the approved domain and redirects. Carry forward the verified Magnolia reporting and owner-confirmed disclosure scope.
 3. After publication authorization and timing, build the ordinary six-page release candidate. Recheck the articles, dates, URLs, metadata, search lock, exclusions, and deployment behavior. Present that locked candidate for merge approval.
 4. Verify the authorized release on the public domain with indexing off. Use a separate approved indexing change, verify production headers, robots rules, canonicals and sitemap, then submit the sitemap and monitor.
 
 ## Mandatory launch gates
 
 - [x] Permanent site name, launch creative review, and editorial approval of both article texts.
+- [x] Revised Magnolia reporting verified from the approved totals and scope, with disclosure authorization confirmed by Jason.
 - [x] Six combined preview routes, redirects, 404s, and search lock.
 - [x] Approved metadata, share cards, and rendered structured data in locked-preview comparisons.
 - [x] Footer motion control visually approved and all five iPhone accessibility checks passed, including VoiceOver, as reported by Jason.

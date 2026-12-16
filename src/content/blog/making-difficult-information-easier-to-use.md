@@ -20,7 +20,7 @@ If someone found one of our articles, I wanted them to come away thinking, "Thes
 
 That was the real goal. The blog was where the work would live, but publishing articles was only the beginning. I had to build the system behind them.
 
-Almost two years later, Magnolia has a growing library of articles and nearly four times as many clicks from Google Search. I keep adjusting our content process as I learn more about how people search.
+Almost two years later, Magnolia has a growing library of articles and nearly four times as many clicks from Google Search in the United States. I keep adjusting our content process as I learn more about how people search.
 
 I built that process while doing the work. Mostly, I figured it out as I went.
 
@@ -176,21 +176,17 @@ Keep the important complexity. Remove the unnecessary difficulty.
 
 I can see the change in Google Search Console, Google's tool for showing [how often a website appears in search results and how often people click it](https://support.google.com/webmasters/answer/10268906).
 
-From January through July 2025, Magnolia received 2,939 clicks from Google Search. During the same seven months in 2026, it received 11,107.
+From January through July 2025, Magnolia received 2,939 clicks from Google Search in the United States. During the same seven months in 2026, it received 11,107.
 
 That's an increase of 278 percent.
 
-The number of times Magnolia appeared in search results went from 655,056 to 3,943,190. That's an increase of 502 percent.
+The number of search impressions went from 655,056 to 3,943,190. That's an increase of 502 percent.
 
-Blog articles received 5,402 clicks during the 2026 period. Those clicks account for 66 percent of all the clicks Magnolia added between the two periods.
-
-The rest of the website grew too. Clicks to pages outside the blog went from 2,939 to 5,705, an increase of 94 percent.
+The page-level reports also show that people are finding Magnolia through the articles we're publishing.
 
 I'm careful about what I personally claim from those numbers.
 
-They show that Magnolia became far more visible in Google Search. They also show that the articles made up a big share of the added traffic.
-
-They don't prove that the blog caused every part of the growth.
+They show that Magnolia became far more visible in Google Search, but they don't prove that the blog caused every part of that growth.
 
 Magnolia's business has grown too. I believe the work we're doing across the website, the blog, Google Business Profile, and other places is helping more people find the company and choose it.
 
@@ -270,4 +266,4 @@ I hope they feel understood.
 
 Most of all, I hope they feel a little less alone.
 
-Data note: Search figures come from Magnolia Cremations' Google Search Console exports. They compare January 1 through July 31, 2025, with the same dates in 2026. The data covers United States web searches and excludes obituary pages. Blog contribution was calculated from page-level URL data. The blog launched on August 13, 2025, so the 2025 comparison period contains no blog traffic.
+Data note: Search figures come from Magnolia Cremations' Google Search Console country-level reports. They compare January 1 through July 31, 2025, with the same dates in 2026, covering United States web searches and excluding obituary pages.
