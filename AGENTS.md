@@ -13,7 +13,7 @@ Read `docs/PROJECT_GUIDE.md`, `docs/CREATIVE_BRIEF.md`, and `docs/EDITORIAL_GUID
 - Never merge, publish an editorial Note, connect a new service, spend money, or introduce large design changes without explicit approval. Explain the proposed effect in plain English.
 - Review rendered layouts and actual interactions at desktop and mobile sizes whenever feasible.
 - Run `npm run astro -- check` and `npm run build`, or the repository's current equivalents. Report results honestly and do not claim untested features work.
-- The current production host is Cloudflare Pages at `https://personal-website-alg.pages.dev`. Approved merges to `main` can automatically deploy. Do not treat a merged pull request as a private change.
+- The production site is `https://jasonlyvers.com` on Cloudflare Pages. Approved merges to `main` can deploy publicly.
 - Keep search crawling and indexing disabled using `SITE_INDEXING_ENABLED = false` in `site.config.mjs` until the owner explicitly approves making the site crawlable and indexable. Enabling indexing is a launch action requiring its own reviewed pull request.
 - Treat the mandatory launch gates in `docs/TECHNICAL_AUDIT_ROADMAP.md` as blocking requirements. Do not enable indexing, submit a sitemap, or describe the site as launch-ready until those gates are complete and verified.
 - Maintain appropriate canonical URLs, sitemap, accurate page metadata, accessible navigation, image handling, and relevant truthful structured data. SEO is a foundation, not an excuse to inflate text.
@@ -57,7 +57,7 @@ Don't recommend a merge with a required decision missing or conflicting, failed 
 - Do not create a Harry Potter imitation, space-themed interface, fake magical stock photography, or busy decorative collage.
 - Keep the website text-first. Images are optional, not mandatory for Notes or homepage cards.
 - Approved future public architecture: Notes is the editorial umbrella for short observations, researched explorations, professional work, and experiments. Reading and About remain separate experiences. Projects is not a separate future content type or public destination.
-- The current implementation still contains Projects in navigation, the `/projects/` route, the `projects` content collection and homepage loading, and the About link. Their removal is awaiting a separate reviewed implementation pull request; do not describe the code as already migrated.
+- The November 30, 2026 Notes collection implementation is approved for preview. The review branch retires Projects from navigation, content and homepage loading, proposes a legacy redirect and About changes, and keeps fixtures out of normal builds.
 - Preserve the collection-first homepage. Curate the strongest Notes, Reading selections, and other approved collection material rather than an automatic latest-post feed. Professional work may appear through relevant Notes; do not create a replacement portfolio or “case study” section without a new approved decision.
 - Do not use “Blog” or “Writings” as public section labels. Use “Notes.” Technical Astro content paths may remain named `blog` until an approved migration.
 - Never fabricate personal stories, quotes, outcomes, research, testimonials, professional credentials, or finished Note content.
@@ -68,8 +68,8 @@ Don't recommend a merge with a required decision missing or conflicting, failed 
 - Only approved copy enters publication pull requests.
 - Keep raw transcripts and sources separate from edited drafts.
 - Avoid committing private transcripts or Notion content to this public repository.
-- Notes use adaptable formats: Field Note, Deep Note, and Experiment.
-- Professional work uses the same Notes formats and editorial standards as other subjects. Magnolia Cremations is a likely first professional Deep Note or Experiment, but its title, exact format, copy, design, and publication are not approved.
+- Notes use adaptable formats: Field Note, Deep Note, and Experiment. Optional `marginalia` frontmatter holds author-approved annotation text only.
+- Professional work follows the Notes formats and editorial standards. The Magnolia Deep Note reading design was visually accepted in draft PR #15. Its article copy, metadata, claims, and publication still require approval. Keep that draft separate from the collection preview.
 - The author's spoken voice, nuance, humor, and uncertainty must survive editing.
 - For individual Notes, use an accurate title, description, author, publication date, genuine update date when relevant, topics, format, optional hero imagery, and applicable `BlogPosting` markup.
 - Distinguish personal beliefs and interpretations from established evidence.

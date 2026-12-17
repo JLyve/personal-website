@@ -1,20 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navigation from '../components/Navigation.astro';
+import { JASON_LINKEDIN_URL, JASON_PORTRAIT_PATH } from '../utils/structuredData';
 
 const base = import.meta.env.BASE_URL;
-const portraitSrc = `${base}images/jason-portrait-window-896.webp`;
-const projectsHref = `${base}projects/`;
+const portraitSrc = `${base}${JASON_PORTRAIT_PATH}`;
+const notesHref = `${base}blog/`;
 ---
 
 <BaseLayout
+  footerAttribution="about"
   editorial
   title="About Jason Lyvers"
   description="Jason Lyvers is a digital marketing strategist and curious generalist who cares about useful, accurate information."
 >
   <Navigation />
 
-  <main class="about-preview">
+  <main id="main-content" class="about-preview" tabindex="-1">
     <div class="page-shell">
       <header class="about-intro">
         <figure class="portrait-placement">
@@ -36,7 +38,7 @@ const projectsHref = `${base}projects/`;
         </div>
       </header>
 
-      <div class="about-sequence" aria-label="About Jason Lyvers">
+      <div class="about-sequence">
         <section aria-labelledby="thinking-title">
           <p class="sequence-number" aria-hidden="true">01</p>
           <div>
@@ -70,12 +72,12 @@ const projectsHref = `${base}projects/`;
                 </svg>
               </span>
             </div>
-            <p>Most marketing advice starts with a tactic. I usually want to back up a step.</p>
-            <p>Who is this for? What are they trying to understand? What evidence do we have, and what would make the answer more useful?</p>
-            <p>Those questions shape how I work on websites and search. They also shape how I think about content that may appear in AI-generated answers.</p>
-            <p>AI is part of my process. I use it to research, compare sources, test ideas, and pressure-check writing. Two models can agree and still be wrong. I still read the work, check the links, and verify the claims. The final judgment stays with the person whose name is on the work.</p>
+            <p>I've never been a big fan of meetings, but I love the kind of conversations where something one person says may trigger an idea in someone else. I enjoy being in environments where people feel comfortable tossing around ideas and asking questions without worrying about how they'll be perceived.</p>
+            <p>Like most of us, I enjoy being right. But I also recognize that surrounding myself with people who think like me is probably not the best way to grow. It takes trust to create an environment where people feel just as comfortable disagreeing with each other as they do agreeing.</p>
+            <p>I like to think things through, but once a conversation starts going in circles, I'm usually ready to do something. Taking action tends to uncover questions and opportunities we wouldn't have discovered sitting around talking about them.</p>
+            <p>I also really enjoy seeing people win. There's something particularly rewarding about watching someone take another step in their growth, seeing them recognize it in themselves, and knowing I played some small part in it.</p>
             <p>LinkedIn has the dates and job titles, because someone ought to keep them in order.</p>
-            <p class="preview-link-label"><a href="https://www.linkedin.com/in/jasonlyvers/">View my experience on LinkedIn</a></p>
+            <p class="preview-link-label"><a href={JASON_LINKEDIN_URL}>View my experience on LinkedIn</a></p>
           </div>
         </section>
 
@@ -95,8 +97,8 @@ const projectsHref = `${base}projects/`;
                 </svg>
               </span>
             </div>
-            <p>The projects here will be specific about what I contributed, who else was involved, and what the evidence supports. Good work is usually shared work, and every public result needs a source I can stand behind.</p>
-            <p class="section-action"><a href={projectsHref}>Explore selected projects</a></p>
+            <p>When I write about work in Notes, I’ll be specific about what I contributed, who else was involved, and what the evidence supports. Good work is usually shared work, and every public result needs a source I can stand behind.</p>
+            <p class="section-action"><a href={notesHref}>Explore Notes</a></p>
           </div>
         </section>
 
@@ -117,24 +119,19 @@ const projectsHref = `${base}projects/`;
             <p>I like good questions, useful disagreements, unexpected common ground, and work worth thinking through.</p>
             <p>Send me an email if something here makes you want to compare notes or talk about a project. You can also find me on LinkedIn.</p>
             <p>No pitch required.</p>
-            <div class="preview-actions" aria-label="Contact links">
+            <div class="preview-actions" role="group" aria-label="Contact links">
               <a class="preview-link-label" href="mailto:jasonalyvers@gmail.com">Email Jason</a>
-              <a class="preview-link-label" href="https://www.linkedin.com/in/jasonlyvers/">Find me on LinkedIn</a>
+              <a class="preview-link-label" href={JASON_LINKEDIN_URL}>Find me on LinkedIn</a>
             </div>
           </div>
         </section>
       </div>
     </div>
   </main>
-
-  <footer class="about-footer">
-    <p>Built from the open-source <a href="https://github.com/kpab/astro-darkness">Darkness Astro theme</a> by kpab.</p>
-  </footer>
 </BaseLayout>
 
 <style>
-  .about-preview,
-  .about-footer {
+  .about-preview {
     width: min(100% - 2rem, 1120px);
     margin-inline: auto;
   }
@@ -245,7 +242,7 @@ const projectsHref = `${base}projects/`;
 
   .sequence-number {
     margin: 0;
-    color: #8f785c;
+    color: #a4896b;
     font-size: 0.65rem;
     font-weight: 600;
     letter-spacing: 0.14em;
@@ -478,30 +475,8 @@ const projectsHref = `${base}projects/`;
     text-underline-offset: 0.24rem;
   }
 
-  .about-footer {
-    padding: 2rem 0 2.5rem;
-    display: flex;
-    justify-content: flex-end;
-    gap: 2rem;
-    border-top: 1px solid rgba(205, 170, 112, 0.15);
-    color: #a9a093;
-    font-size: 0.72rem;
-    line-height: 1.65;
-  }
-
-  .about-footer p {
-    max-width: 52ch;
-    margin: 0;
-  }
-
-  .about-footer a {
-    color: #ccb184;
-    text-underline-offset: 0.2rem;
-  }
-
   @media (max-width: 720px) {
-    .about-preview,
-    .about-footer {
+    .about-preview {
       width: min(100% - 1.5rem, 1120px);
     }
 
@@ -575,10 +550,6 @@ const projectsHref = `${base}projects/`;
     .connect-point-left { animation-name: connect-left-motion-mobile; }
     .connect-point-right { animation-name: connect-right-motion-mobile; }
 
-    .about-footer {
-      flex-direction: column;
-      gap: 0.9rem;
-    }
   }
 
   @keyframes connect-left-motion-mobile {
@@ -589,6 +560,16 @@ const projectsHref = `${base}projects/`;
   @keyframes connect-right-motion-mobile {
     0%, 100% { opacity: 0.54; transform: translateX(0); }
     50% { opacity: 0.85; transform: translateX(-10px); }
+  }
+
+  .about-title-star,
+  .think-star,
+  .work-dash,
+  .work-corner-spark,
+  .selected-glint,
+  .connect-glow,
+  .connect-point {
+    animation-play-state: var(--decorative-animation-play-state, running);
   }
 
   @media (prefers-reduced-motion: reduce) {

@@ -1,3 +1,5 @@
+export const SITE_URL = process.env.SITE_URL ?? 'https://jasonlyvers.com';
+
 /**
  * Pre-launch safety switch.
  *

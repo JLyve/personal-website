@@ -2,12 +2,19 @@
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
 import ThreeBackground from '../components/ThreeBackground.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { pageMetadata } from '../utils/pageMetadata';
+import { pageStructuredData, type StructuredData } from '../utils/structuredData';
 import { SITE_INDEXING_ENABLED } from '../../site.config.mjs';
+import frauncesHomepage from '../assets/homepage-fonts/fraunces.woff2?inline';
+import newsreaderHomepage from '../assets/homepage-fonts/newsreader-300.woff2?inline';
 
 interface Props {
   title?: string;
   description?: string;
   editorial?: boolean;
+  footerAttribution?: 'home' | 'about';
+  structuredData?: StructuredData | undefined;
 }
 
 const base = import.meta.env.BASE_URL;
@@ -15,15 +22,28 @@ const {
   title = 'Darkness - Dark Theme',
   description = 'An intense motion-filled dark theme Astro site',
   editorial = false,
+  footerAttribution,
+  structuredData,
 } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const path = Astro.url.pathname.slice(base.length - 1);
+const metadata = editorial ? pageMetadata[path] : undefined;
+const schema = structuredData ?? (editorial ? pageStructuredData(path, canonicalURL, base) : undefined);
+const previewURL = process.env.CF_PAGES === '1' && process.env.CF_PAGES_BRANCH !== 'main'
+  ? process.env.CF_PAGES_URL
+  : undefined;
+const shareImageURL = metadata
+  ? new URL(`${base}social/${metadata.image}`, previewURL || canonicalURL).href
+  : undefined;
+const homepage = editorial && Astro.url.pathname === base;
+const homepageFontRange = 'U+0020-007E,U+00A0,U+00B7,U+2013-2019,U+2022,U+2026,U+2190-2192';
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-motion-paused={editorial || undefined}>
   <head>
     <meta charset="UTF-8" />
-    <meta name="description" content={description} />
+    <meta name="description" content={metadata?.description ?? description} />
     <meta
       name="robots"
       content={SITE_INDEXING_ENABLED
@@ -31,28 +51,147 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         : 'noindex, nofollow, noarchive, nosnippet'}
     />
     <meta name="viewport" content="width=device-width" />
+    {editorial && (
+      <script is:inline>
+        (() => {
+          const storageKey = 'neu-pause-motion';
+          const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+          let paused = false;
+
+          try {
+            paused = localStorage.getItem(storageKey) === 'true';
+          } catch {
+            // The control also works for the current visit when storage is unavailable.
+          }
+
+          const sync = (page) => {
+            const systemReduced = reducedMotion.matches;
+            page.documentElement.toggleAttribute('data-motion-paused', paused || systemReduced);
+
+            const button = page.getElementById('motion-control');
+            if (!button) return;
+
+            button.querySelector('[data-motion-label]').textContent = systemReduced
+              ? 'Motion off'
+              : paused ? 'Resume motion' : 'Pause motion';
+            button.dataset.motionState = paused && !systemReduced ? 'paused' : 'default';
+            if (systemReduced) {
+              button.setAttribute('aria-disabled', 'true');
+              button.setAttribute('aria-label', 'Motion off because of your device setting');
+            } else {
+              button.removeAttribute('aria-disabled');
+              button.removeAttribute('aria-label');
+            }
+            button.disabled = false;
+            page.querySelector('[data-motion-shortcut]')?.removeAttribute('hidden');
+          };
+
+          sync(document);
+          document.addEventListener('DOMContentLoaded', () => sync(document), { once: true });
+          document.addEventListener('astro:before-swap', (event) => sync(event.newDocument));
+          reducedMotion.addEventListener('change', () => sync(document));
+
+          document.addEventListener('click', (event) => {
+            if (!(event.target instanceof Element) || !event.target.closest('#motion-control')) return;
+            if (reducedMotion.matches) return;
+
+            paused = !paused;
+            sync(document);
+            try {
+              localStorage.setItem(storageKey, String(paused));
+            } catch {
+              // The in-memory setting carries across page navigation.
+            }
+          });
+        })();
+      </script>
+    )}
     <link rel="canonical" href={canonicalURL} />
+    {schema && (
+      <script type="application/ld+json" is:inline set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
+    )}
+    {metadata && shareImageURL && (
+      <>
+        <meta property="og:site_name" content="Not Entirely Unrelated" />
+        <meta property="og:type" content={metadata.type ?? 'website'} />
+        <meta property="og:url" content={canonicalURL.href} />
+        <meta property="og:title" content={metadata.shareTitle} />
+        <meta property="og:description" content={metadata.description} />
+        <meta property="og:image" content={shareImageURL} />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={metadata.shareTitle} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={metadata.shareTitle} />
+        <meta name="twitter:description" content={metadata.description} />
+        <meta name="twitter:image" content={shareImageURL} />
+        <meta name="twitter:image:alt" content={metadata.shareTitle} />
+      </>
+    )}
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <meta name="generator" content={Astro.generator} />
-    <!-- The homepage preview uses the approved editorial font direction. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     {editorial ? (
-      <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Fraunces:ital,opsz,wght@1,9..144,400&family=Manrope:wght@400;500;600&family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&display=swap" rel="stylesheet" />
+      <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400&family=Manrope:wght@400;500;600&family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&display=swap" rel="stylesheet" />
     ) : (
       <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
     )}
-    <title>{title}</title>
+    {homepage && (
+      <style is:inline set:html={`
+        @font-face {
+          font-family: 'Newsreader';
+          src: url('${newsreaderHomepage}') format('woff2');
+          font-weight: 300;
+          font-display: swap;
+          unicode-range: ${homepageFontRange};
+        }
+        @font-face {
+          font-family: 'Fraunces';
+          src: url('${frauncesHomepage}') format('woff2');
+          font-style: italic;
+          font-weight: 400;
+          font-display: swap;
+          unicode-range: ${homepageFontRange};
+        }
+      `} />
+    )}
+    <title>{metadata?.title ?? title}</title>
     <ClientRouter />
   </head>
   <body class:list={{ 'editorial-page': editorial }}>
+    {editorial && <a class="skip-link" href="#main-content">Skip to content</a>}
     <div class="cursor-follower"></div>
     {!editorial && <ThreeBackground />}
     <div id="page-content">
       <slot />
+      {editorial && <SiteFooter attribution={footerAttribution} />}
     </div>
 
     <style>
+      .skip-link {
+        position: fixed;
+        inset-block-start: 0.75rem;
+        inset-inline-start: 1rem;
+        z-index: 1001;
+        padding: 0.65rem 1rem;
+        border: 1px solid var(--color-primary);
+        background: var(--color-bg-darker);
+        color: var(--color-text);
+        font: 600 0.9rem/1.4 var(--font-body);
+        text-underline-offset: 0.15em;
+      }
+
+      .skip-link:not(:focus) {
+        clip-path: inset(50%);
+      }
+
+      .skip-link:focus {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+      }
+
       #page-content {
         position: relative;
         z-index: 1;

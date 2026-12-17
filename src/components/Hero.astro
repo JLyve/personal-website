@@ -16,13 +16,10 @@
   </div>
 
   <div class="welcome-copy">
-    <p class="preview-label">A brief welcome <span aria-hidden="true">·</span> provisional wording</p>
     <h1 id="welcome-title">
       I'm Jason Lyvers, a <span class="profession-accent"><span class="profession-start">digital<svg class="profession-star" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M8 0 10 6 16 8 10 10 8 16 6 10 0 8 6 6Z" /></svg></span> <span class="profession-middle">marketing<span class="profession-spark spark-start" aria-hidden="true"></span></span> <span class="profession-ending">strategist<span class="profession-spark spark-end" aria-hidden="true"></span></span></span> with a curiosity that rarely stays in its lane.
     </h1>
-    <p>
-      I'm fascinated by life's mysteries, unexpected discoveries, and all the interesting things I might stumble across along the way.
-    </p>
+    <p>This is where I share things I'm working on, books that have made me think, and ideas I'm still trying to make sense of.</p>
   </div>
 </section>
 
@@ -117,6 +114,7 @@
     animation: profession-wander 16s linear infinite,
       profession-shimmer 17s ease-in-out infinite;
     animation-delay: -3s, -5s;
+    animation-play-state: var(--decorative-animation-play-state, running);
     transition: none;
   }
 
@@ -133,6 +131,7 @@
     animation: profession-wander 19s linear infinite,
       profession-shimmer 16s ease-in-out infinite;
     animation-delay: -7s, -3s;
+    animation-play-state: var(--decorative-animation-play-state, running);
   }
 
   .spark-start {
@@ -191,6 +190,7 @@
   .slow-orbit {
     transform-origin: 130px 130px;
     animation: alchemy-turn 36s linear infinite;
+    animation-play-state: var(--decorative-animation-play-state, running);
   }
 
   .fine-line {

@@ -1,18 +1,32 @@
 ---
+import { readingReviewEnabled } from '../utils/readingReview';
+import { readinessPreviewEnabled } from '../utils/readinessPreview';
+import { getReadingEntries } from '../utils/reading';
+
 const base = import.meta.env.BASE_URL;
 const currentPath = Astro.url.pathname;
 const relativePath = currentPath.replace(base.slice(0, -1), '') || '/';
 
 const links = [
   { label: 'Notes', href: `${base}blog/`, active: relativePath.startsWith('/blog') },
-  { label: 'Projects', href: `${base}projects/`, active: relativePath.startsWith('/projects') },
   { label: 'About', href: `${base}about/`, active: relativePath.startsWith('/about') },
 ];
+
+if (readingReviewEnabled || readinessPreviewEnabled || (await getReadingEntries()).length) {
+  links.splice(1, 0, {
+    label: 'Reading',
+    href: `${base}reading/`,
+    active: relativePath.startsWith('/reading/'),
+  });
+}
 ---
 
 <header class="site-header">
+  <a class="motion-shortcut" href="#motion-control" data-motion-shortcut hidden>
+    Motion controls
+  </a>
   <nav class="nav" aria-label="Primary navigation">
-    <a href={base} class:list={['identity', { active: relativePath === '/' }]} aria-label="Not Entirely Unrelated by Jason Lyvers — Home">
+    <a href={base} class:list={['identity', { active: relativePath === '/' }]}>
       <span class="identity-mark" aria-hidden="true">✦</span>
       <span class="identity-copy">
         <span class="collection-name">Not Entirely Unrelated</span>
@@ -47,7 +61,30 @@ const links = [
 </header>
 
 <style>
-  .site-header { position: fixed; inset: 0 0 auto; z-index: 1000; padding: 0.75rem clamp(1rem, 4vw, 3rem) 0; pointer-events: none; }
+  .site-header { --header-gutter: clamp(1rem, 4vw, 3rem); position: fixed; inset: 0 0 auto; z-index: 1000; padding: 0.75rem var(--header-gutter) 0; pointer-events: none; }
+
+  .motion-shortcut {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-end: max(var(--header-gutter), calc((100% - 1180px) / 2));
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    padding-inline: 0.65em;
+    background: #18130f;
+    color: #d6b477;
+    font: 600 0.75rem/1.35 var(--font-body);
+    text-underline-offset: 0.18em;
+    pointer-events: auto;
+  }
+
+  .motion-shortcut[hidden],
+  .site-header:has(.mobile-menu:not([hidden])) .motion-shortcut { display: none; }
+
+  .motion-shortcut:focus-visible {
+    outline: 2px solid #d6b477;
+    outline-offset: -2px;
+  }
   .nav, .mobile-menu { max-width: 1180px; margin: 0 auto; pointer-events: auto; }
   .nav { min-height: 68px; padding: 0.55rem 0.65rem 0.55rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; position: relative; z-index: 1; border: 1px solid rgba(205, 170, 112, 0.22); background: rgba(23, 18, 14, 0.88); box-shadow: 0 16px 55px rgba(6, 4, 3, 0.24); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
   .identity { min-height: 48px; display: inline-flex; align-items: center; gap: 0.7rem; color: var(--color-text); text-decoration: none; }
@@ -56,18 +93,18 @@ const links = [
   .identity-copy { display: grid; line-height: 1.03; }
   .collection-name { font-family: 'Newsreader', Georgia, serif; font-size: 1.08rem; font-weight: 400; letter-spacing: 0.01em; }
   .author-name { margin-top: 0.28rem; color: #ad9d88; font-size: 0.58rem; font-weight: 650; letter-spacing: 0.15em; text-transform: uppercase; }
-  .nav-links { display: flex; align-items: center; gap: clamp(0.25rem, 1.4vw, 1rem); }
+  .nav-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: clamp(0.25rem, 1.4vw, 1rem); }
   .nav-link { min-height: 44px; padding: 0 0.72rem; display: inline-flex; align-items: center; position: relative; color: #baae9d; font-size: 0.82rem; font-weight: 550; text-decoration: none; }
   .nav-link::after { content: ''; height: 1px; position: absolute; right: 0.72rem; bottom: 7px; left: 0.72rem; background: #c7a26c; transform: scaleX(0); transform-origin: left; transition: transform 180ms ease; }
   .nav-link:hover, .nav-link:focus-visible, .nav-link.active { color: #f0e4d2; }
   .nav-link:hover::after, .nav-link:focus-visible::after, .nav-link.active::after { transform: scaleX(1); }
   .mobile-menu-btn { min-width: 76px; min-height: 44px; padding: 0.5rem 0.7rem; display: none; align-items: center; justify-content: center; gap: 0.45rem; border: 1px solid rgba(205, 170, 112, 0.28); border-radius: 0; background: rgba(205, 170, 112, 0.035); color: var(--color-text); cursor: pointer; font: 600 0.78rem/1 var(--font-body); }
-  .mobile-menu { margin-top: 0.4rem; padding: 0.45rem; border: 1px solid rgba(205, 170, 112, 0.22); background: #18130f; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35); }
+  .mobile-menu { margin-top: 0.4rem; padding: 0.45rem; border: 1px solid rgba(205, 170, 112, 0.22); background: #18130f; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35); max-block-size: max(44px, calc(100dvh - 6rem)); overflow-y: auto; }
   .mobile-menu[hidden] { display: none; }
   .mobile-nav-link { min-height: 48px; padding: 0.75rem 1rem; display: flex; align-items: center; color: #c2b4a1; font-size: 0.92rem; font-weight: 500; text-decoration: none; }
   .mobile-nav-link:hover, .mobile-nav-link:focus-visible, .mobile-nav-link.active { background: rgba(205, 170, 112, 0.06); color: #f0e4d2; }
   @media (max-width: 720px) {
-    .site-header { padding: 0.6rem 0.75rem 0; }
+    .site-header { --header-gutter: 0.75rem; padding-block-start: 0.6rem; }
     .nav { min-height: 64px; padding-left: 0.75rem; }
     .nav-links { display: none; }
     .mobile-menu-btn { display: flex; }
@@ -100,6 +137,9 @@ const links = [
       if (willOpen) mobileMenu.querySelector<HTMLAnchorElement>('a')?.focus();
     });
     mobileMenu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => closeMenu()));
+    mobileMenu.addEventListener('focusout', ({ relatedTarget }) => {
+      if (relatedTarget instanceof Node && relatedTarget !== mobileMenuBtn && !mobileMenu.contains(relatedTarget)) closeMenu();
+    });
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && !mobileMenu.hidden) closeMenu(true);
     });

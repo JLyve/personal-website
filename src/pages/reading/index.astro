@@ -1,0 +1,9 @@
+---
+import ReadingCollection from '../../components/ReadingCollection.astro';
+import { getReadingEntries } from '../../utils/reading';
+import { readingReviewEnabled } from '../../utils/readingReview';
+
+const collection = await getReadingEntries();
+---
+
+<ReadingCollection entries={collection} review={readingReviewEnabled ? 'entry' : undefined} />

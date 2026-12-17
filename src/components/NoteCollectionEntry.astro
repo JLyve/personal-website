@@ -1,0 +1,231 @@
+---
+interface Props {
+  format: 'Field Note' | 'Deep Note' | 'Experiment';
+  title: string;
+  description: string;
+  date?: Date | undefined;
+  href?: string | undefined;
+  marginalia?: string | undefined;
+}
+
+const { format, title, description, date, href, marginalia } = Astro.props;
+const formattedDate = date && new Intl.DateTimeFormat('en-US', {
+  dateStyle: 'medium',
+  timeZone: 'UTC',
+}).format(date);
+---
+
+<article class:list={['note-entry', { field: format === 'Field Note', experiment: format === 'Experiment' }]}>
+  {format === 'Experiment' && (
+    <svg class="working-diagram" aria-hidden="true" focusable="false" viewBox="0 0 304 148" fill="none">
+      <path d="M17 111 79 64 129 97 191 31 233 85 285 52 M79 64 113 21 191 31 M129 97 194 129 233 85 M17 111 129 97" stroke="currentColor" stroke-width="1" stroke-dasharray="3 5" />
+      <g fill="currentColor">
+        <circle cx="17" cy="111" r="2.5" />
+        <circle cx="79" cy="64" r="3" />
+        <circle cx="113" cy="21" r="2" />
+        <circle cx="129" cy="97" r="2.5" />
+        <circle cx="191" cy="31" r="3" />
+        <circle cx="194" cy="129" r="2" />
+        <circle cx="233" cy="85" r="3" />
+        <circle cx="285" cy="52" r="2.5" />
+      </g>
+    </svg>
+  )}
+
+  <div class="entry-copy">
+    <p class="metadata">
+      <span class="format">{format}</span>
+      {date && <time datetime={date.toISOString().slice(0, 10)}>{formattedDate}</time>}
+    </p>
+    <h2>{href ? <a href={href}>{title}</a> : title}</h2>
+    <p class="description">{description}</p>
+    {marginalia && (
+      <details>
+        <summary>
+          <span class="sparkle" aria-hidden="true">✦</span>
+          Read the marginalia
+          <svg class="chevron" aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 12 12">
+            <path d="m2.75 4.5 3.25 3 3.25-3" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </summary>
+        <p class="annotation">{marginalia}</p>
+      </details>
+    )}
+  </div>
+</article>
+
+<style>
+  @font-face {
+    font-family: 'Reenie Beanie';
+    src: url('/fonts/reenie-beanie/reenie-beanie-latin-400-normal.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+  }
+
+  .note-entry {
+    --entry-gold: #c7a26c;
+    --entry-inset: clamp(0.625rem, 2.2vw, 1.5rem);
+    position: relative;
+    isolation: isolate;
+    padding: clamp(1.75rem, 4vw, 2.875rem) var(--entry-inset);
+    scroll-margin-top: 6rem;
+  }
+
+  .field::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle, var(--entry-gold) 0.8px, transparent 1.1px) 0 0 / 13px 13px;
+    opacity: 0.084;
+    mask-image: linear-gradient(90deg, transparent, rgb(0 0 0 / 32%) 25%, rgb(0 0 0 / 32%) 45%, black 74%);
+  }
+
+  .working-diagram {
+    position: absolute;
+    z-index: -1;
+    inset: 50% var(--entry-inset) auto auto;
+    width: min(33%, 304px);
+    height: auto;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: var(--entry-gold);
+    opacity: 0.14;
+    transition: opacity 200ms ease;
+  }
+
+  .experiment:focus-within .working-diagram {
+    opacity: 0.26;
+  }
+
+  @media (hover: hover) {
+    .experiment:hover .working-diagram {
+      opacity: 0.26;
+    }
+  }
+
+  .entry-copy {
+    max-width: 56ch;
+    overflow-wrap: anywhere;
+  }
+
+  .metadata {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.65rem;
+    margin-bottom: 0.65rem;
+    color: #ad9d88;
+    font: 550 0.76rem/1.5 var(--font-body);
+  }
+
+  .format {
+    color: var(--entry-gold);
+    font-weight: 650;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .metadata time::before {
+    content: '·';
+    margin-inline-end: 0.65rem;
+    color: var(--entry-gold);
+  }
+
+  h2 {
+    color: var(--color-text);
+    font: 400 clamp(1.95rem, 4vw, 3rem)/1.07 var(--font-heading);
+    letter-spacing: -0.027em;
+    text-wrap: balance;
+  }
+
+  h2 a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.17em;
+    scroll-margin-top: 6rem;
+  }
+
+  h2 a:hover, h2 a:focus-visible {
+    color: #f0d9ae;
+    text-decoration-color: var(--entry-gold);
+  }
+
+  .description {
+    margin-top: 0.55rem;
+    color: var(--color-text-dim);
+    font: 400 clamp(0.93rem, 1.5vw, 1rem)/1.72 var(--font-body);
+  }
+
+  details {
+    margin-top: 0.45rem;
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    min-height: 44px;
+    gap: 0.45rem;
+    color: #cbae81;
+    cursor: pointer;
+    font: 550 0.8rem/1.4 var(--font-body);
+    list-style: none;
+    scroll-margin-top: 6rem;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:hover, summary:focus-visible {
+    color: #f0d9ae;
+  }
+
+  .sparkle {
+    color: var(--entry-gold);
+    font-size: 0.72rem;
+  }
+
+  .chevron {
+    flex: none;
+  }
+
+  details[open] .chevron {
+    transform: rotate(180deg);
+  }
+
+  .annotation {
+    max-width: 40ch;
+    margin-inline-start: 0.25rem;
+    padding: 0.2rem 0 0.2rem 0.85rem;
+    border-inline-start: 1px solid var(--color-border);
+    color: #d2b88e;
+    font: 400 clamp(1.75rem, 3vw, 2.1rem)/1.12 'Reenie Beanie', Georgia, serif;
+    white-space: pre-line;
+  }
+
+  @media (max-width: 760px) {
+    .working-diagram {
+      inset-block-start: 1.15rem;
+      width: clamp(105px, 33%, 180px);
+      transform: none;
+      mask-image: linear-gradient(90deg, transparent, black 55%);
+    }
+
+    .field::before {
+      opacity: 0.1;
+      mask-image: linear-gradient(90deg, transparent, rgb(0 0 0 / 30%) 40%, rgb(0 0 0 / 65%));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .working-diagram {
+      transition: none;
+    }
+  }
+</style>

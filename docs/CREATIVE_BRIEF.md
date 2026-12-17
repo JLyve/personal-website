@@ -1,6 +1,30 @@
 # Personal Website -- Creative & Strategy Brief
 
-Status: approved production starting baseline for the search-hidden site, plus an approved future Notes architecture that is not yet implemented. The design and copy may continue to evolve. Updated 2026-11-17.
+Status: permanent website name and launch creative review approved. Both article texts have editorial approval. Draft PR #19 remains in technical review. Updated 2026-12-15.
+
+## Launch creative review (approved 2026-12-15)
+
+Jason completed the creative review of Home, About, Notes, and Reading in [draft PR #19](https://github.com/JLyve/personal-website/pull/19). The reviewed layouts, copy, navigation, and homepage order are the launch creative baseline. The Home feature leads with **You Can Always Come Home**, followed by **Making Difficult Information Easier to Use**. The Reading collection retains its source-title hierarchy, **A PERSONAL REFLECTION:** treatment, and shared essay-link rule. The titles, descriptions, and share cards approved from the December 9 packet (`68cce77`) carry forward.
+
+Jason also approved both article texts editorially. Preserve the reviewed copy through the technical audit. Separate approvals still govern publication, merge, and indexing. Earlier preview-only decisions below document how the current baseline was reached.
+
+## Permanent website name (approved 2026-12-14)
+
+Jason approved **Not Entirely Unrelated** as the permanent website name. Use it in the site header, page and sharing metadata, and structured data. This supersedes the earlier working name **The Curiosity Engine** and the preview-era references to **Not Entirely Unrelated** as a provisional name. The approval is recorded in [draft PR #19](https://github.com/JLyve/personal-website/pull/19) and does not authorize publication or indexing.
+
+## About: How I work (approved for preview 2026-12-14)
+
+Jason approved the following five paragraphs for the **How I work** section in [draft PR #19](https://github.com/JLyve/personal-website/pull/19). They supersede the previous body copy for this section. The heading, section number, typography, charm, and existing LinkedIn link carry forward. This approval covers the draft preview. Publication requires separate approval.
+
+> I've never been a big fan of meetings, but I love the kind of conversations where something one person says may trigger an idea in someone else. I enjoy being in environments where people feel comfortable tossing around ideas and asking questions without worrying about how they'll be perceived.
+>
+> Like most of us, I enjoy being right. But I also recognize that surrounding myself with people who think like me is probably not the best way to grow. It takes trust to create an environment where people feel just as comfortable disagreeing with each other as they do agreeing.
+>
+> I like to think things through, but once a conversation starts going in circles, I'm usually ready to do something. Taking action tends to uncover questions and opportunities we wouldn't have discovered sitting around talking about them.
+>
+> I also really enjoy seeing people win. There's something particularly rewarding about watching someone take another step in their growth, seeing them recognize it in themselves, and knowing I played some small part in it.
+>
+> LinkedIn has the dates and job titles, because someone ought to keep them in order.
 
 ## Production starting baseline (approved 2026-11-17)
 
@@ -18,7 +42,7 @@ The approved production baseline includes:
 - the title star and four larger, faster section charms; and
 - the current responsive, accessibility, keyboard, and reduced-motion behavior.
 
-Approval establishes a production starting point, not a permanent creative lock. The site name, homepage wording, About copy, portrait treatment, and motion may be refined in later reviewed pull requests.
+The starting baseline records the November 17 approval. The December 14 decision above settles the permanent website name. Later copy, portrait, and motion refinements have their own approval scope.
 
 The following publication safeguards remain in force:
 
@@ -29,9 +53,9 @@ The following publication safeguards remain in force:
 
 PR #13 also shipped empty Notes and Projects states and treated Projects as a public destination. That remains accurate historical context for the production starting baseline. The later approved direction below supersedes Projects as the future architecture; it does not rewrite PR #13 as though Projects never existed.
 
-## Notes architecture (approved 2026-11-17; awaiting implementation)
+## Notes architecture (approved 2026-11-17)
 
-This is an approved creative and information-architecture decision. The website code has not been changed yet.
+PR #14 records the approved information architecture.
 
 - Retire Projects as a separate content type and public destination.
 - Use Notes as the editorial umbrella for short observations, researched explorations, professional work, and experiments.
@@ -39,14 +63,28 @@ This is an approved creative and information-architecture decision. The website 
 - Let professional credibility emerge through relevant Notes rather than a separate portfolio or “case study” presentation.
 - Keep Reading and About as separate experiences.
 - Preserve the collection-first homepage direction. Professional Notes may participate in its intentional curation alongside other approved collection material.
-- Magnolia Cremations is the likely first professional Deep Note or Experiment. Its title, exact format, copy, design, and publication are not approved.
+- The Magnolia Deep Note reading design was visually accepted in draft PR #15. The December 4 copyedit is approved for preview. Metadata, claims review, and publication remain open.
 - Keep `SITE_INDEXING_ENABLED = false`.
 
-The current implementation still includes Projects in primary navigation, a `/projects/` page, a `projects` content collection and homepage loader, and the About page's Projects link. Removing those surfaces is **awaiting a future reviewed implementation pull request**. This documentation-only decision does not authorize replacement About copy, a replacement link destination, redirects, a Note title, a page design, or publication.
+### Notes collection design (approved for implementation preview 2026-11-30)
+
+- Keep the H1 **Ideas worth returning to.** The approved introduction goes immediately beneath it. **Observations, rabbit holes, experiments, and things I haven’t quite figured out yet.**
+- Give the introduction breathing room before the format navigation. Use **All Notes**, **Field Notes**, **Deep Notes**, and **Experiments** with a quiet antique-gold active underline. Show format controls when the collection contains at least two formats and list the formats actually present.
+- Replace index cards with a continuous text-first collection of serif titles, short descriptions, subtle metadata, restrained dividers, and generous spacing. Use the existing warm espresso, cream, and antique-gold palette with Newsreader and Manrope.
+- Keep a shared entry layout across formats. Field Notes have an antique-gold dot grid at 8.4% base opacity, 13px spacing, and about 0.8px radius, softened beneath copy. Deep Notes have a clean surface. Experiments use dashed connections and nodes at about 14% base opacity, with a restrained lift on hover and keyboard focus.
+- Use 10% Field Note grid opacity at viewport widths up to 760px in the phone preview. Keep the mobile mask that softens the grid beneath the copy.
+- Optional Marginalia starts collapsed. A small gold sparkle, invitation, and chevron open the note inline by touch or keyboard. Only the annotation uses James Grieshaber's self-hosted Reenie Beanie, in muted gold with a readable serif fallback. Keep visible focus and honor reduced motion.
+- Use the neutral fixtures to review the separate Notes branch. The December 11 readiness preview uses the real Magnolia entry and the legacy Projects redirects. Production approval and decisions about Reading, homepage design, broader atmosphere, and individual article presentation remain separate.
+
+### Selected work on About (approved for the December 11 preview)
+
+Use the approved paragraph from [PR #16](https://github.com/JLyve/personal-website/pull/16) and link **Explore Notes** to `/blog/` in both normal and preview builds.
+
+> When I write about work in Notes, I’ll be specific about what I contributed, who else was involved, and what the evidence supports. Good work is usually shared work, and every public result needs a source I can stand behind.
 
 ## Purpose and positioning
 
-A personal collection of ideas, experiments, and things worth thinking about. A curious person's home for marketing/strategy, books/reading, philosophy, creativity, personal reflection, and future interests. Not a conventional résumé site, corporate marketing funnel, or narrowly limited subject blog. Working concept: “The Curiosity Engine”; working hero thought: “Curiosity is a way of life.” Neither is approved final branding or final published copy.
+A personal collection of ideas, experiments, and things worth thinking about. A curious person's home for marketing/strategy, books/reading, philosophy, creativity, personal reflection, and future interests. Not a conventional résumé site, corporate marketing funnel, or narrowly limited subject blog. Early planning used “The Curiosity Engine” as a working concept and “Curiosity is a way of life” as a working welcome thought. The December 14 name approval supersedes the working concept. The earlier welcome thought remains a historical draft.
 
 ### Three balanced goals
 
@@ -65,6 +103,30 @@ Every article should serve visitors arriving directly from search as well as hom
 ## Architecture
 
 Approved future architecture has no separate Projects destination. **Notes**, **Reading**, and **About** remain distinct experiences, with discreet identity/logo and an accessible contact route. Notes are the publication label and editorial umbrella; “blog” may remain an internal technical content collection until an approved migration. Marketing, Books, Philosophy, Creativity, Life, Experiments, and professional work may be cross-cutting topics or material within Notes rather than separate top-level destinations. Exact taxonomy remains open.
+
+### Reading journal (approved for implementation preview only)
+
+Reading shares discoveries from written sources. Notes is where the author develops original ideas. Reading can draw on books, articles, essays, research papers, and other writing, including material still being explored or worth considering without endorsing it. The aim is to share an interesting idea or question through an annotation.
+
+Use a continuous, text-first journal with the existing espresso, cream, and antique-gold palette. Use Newsreader for the collection heading. Give the source title more prominence than the annotation. Use generous spacing and quiet dividers. Present all source types and reading statuses in the same flow, without tabs, filters, grids, ratings, or decorative treatments.
+
+Each entry identifies the source and, when available, the author or publication. It pairs a concise introduction with a distinct, slightly indented reflection or question. For this preview, set reflections in upright Newsreader with a thin antique-gold line wherever the reflection appears. The “Currently exploring” label is optional.
+
+Source headings use the homepage’s Fraunces Italic and antique gold (#d6b477), with a sentence-case source type on its own line and the muted Manrope credit directly beneath the title. An optional “Currently exploring” label sits below the source identification. Use the homepage’s small four-point Wandering Magic stars, with independently timed shimmer and short, closed paths lasting 13 to 19 seconds. Fit the placement to the words and their wrapping, with three stars for *The Alchemist* and fewer where the title needs less. Keep the stars quiet and still for visitors who prefer reduced motion. The separate commentary title and essay section headings use Newsreader.
+
+A short entry can live in the collection and link directly to its source. Substantial commentary uses a complete Reading page with source attribution, a source link, and contextual links in the prose where they fit.
+
+The reviewed combined collection uses **Reading** as its heading. **Worth exploring.** was provisional in the earlier comparison. The collection foregrounds the book, and the full page foregrounds the essay **You Can Always Come Home**, a text-only commentary on Paulo Coelho’s *The Alchemist*. Clearly labeled fictional examples and the original mock cover remain confined to the separate comparison build.
+
+#### Text-only Reading layouts (approved December 16, 2026)
+
+Jason approved dropping routine book covers after reviewing the private *Alchemist* cover experiment. Keep the approved text-only Reading collection and essay layouts and the approved article copy. Future content may use an image when it provides meaningful reader value and its rights and use have been approved. The approved social share graphics remain part of the launch design.
+
+#### Reading collection hierarchy and links (approved for preview 2026-12-14)
+
+In the shared Reading collection entry, slightly reduce the introduction and reflection sizes so the source title leads. Widen the reflection's reading column and put the small uppercase **A PERSONAL REFLECTION:** label immediately above it. Use the essay link's antique gold (#d6b477) and align the label with the introduction and the left edge of the reflection's rule. Keep the reflection text indented in upright Newsreader with warm cream text and its thin antique-gold rule. Preserve the title's existing magical treatment.
+
+Append a thin right-pointing arrow to essay links. Keep it close to the final word so it wraps with the text, share the link's antique-gold color, and retain the text underline. The arrow is static and decorative, and assistive technology reads the existing link text. This treatment applies to collection entries with essay links. Standalone links to original sources and full essay pages keep their existing treatment. The approval covers the preview in [draft PR #19](https://github.com/JLyve/personal-website/pull/19).
 
 ### Homepage hierarchy (proposed)
 
@@ -88,11 +150,35 @@ Content priority: reader clarity first, editorial curation second, magical rewar
 - Do not imitate copyrighted fictional franchises or introduce literal fantasy-world branding. Avoid excessive particles, giant orbs, floating books, elaborate collages, and decorative imagery.
 - Preserve motion preferences: reduced motion, keyboard activation, touch behavior and reasonable load/performance budget. Darkness particle system may be adapted selectively, not blindly retained at full intensity.
 
+### Site-wide footer motion control (owner approved)
+
+Draft PR #19 puts **Pause motion** in the shared footer as antique-gold text with a small pause icon. It changes to **Resume motion** and a play icon when paused. A separate **Motion controls** link just below the header jumps to and focuses the footer button. It stays within reach while reading and follows **Skip to content** in the keyboard order.
+
+The default decorative paths, timing, palette, and placement carry forward. The browser remembers the visitor’s choice across pages and reloads when storage is available. The device’s Reduce Motion preference takes priority and the footer shows **Motion off** while it is active. The footer placement replaces the earlier desktop navigation and mobile Menu button. Jason visually approved the footer control in the Cloudflare preview for draft PR #19 at `4caa29a`. He reported passing all five physical iPhone accessibility checks, including VoiceOver. Those device results are owner-reported. Codex separately verified the shortcut, keyboard and touch behavior, contrast, and motion settings in Chrome and WebKit.
+
+On December 17, 2026, Jason reported that all five final physical iPhone checks passed on the six-page release candidate and approved the production release through PR #19 with indexing off. See the [owner testing record](TECHNICAL_AUDIT_ROADMAP.md#physical-iphone-and-voiceover-checklist).
+
+## December 11 readiness homepage
+
+Keep the existing welcome heading exactly as written. **I'm Jason Lyvers, a digital marketing strategist with a curiosity that rarely stays in its lane.** Remove the welcome label, the paragraph beginning “I'm fascinated by life's mysteries,” and the footer line calling the name provisional. Keep the site name, theme credit, and collection style.
+
+Feature **You Can Always Come Home** as **Reading** and place **Making Difficult Information Easier to Use** as **Deep Note** immediately below it on desktop and mobile. Give Reading the larger feature treatment. This curation was first approved for the combined Cloudflare preview and is part of the December 15 launch creative baseline.
+
+### December 14 homepage refinements (approved for preview)
+
+Keep the welcome headline and put this paragraph immediately below it using the existing supporting text treatment. This paragraph supersedes the earlier preview decision to leave the welcome without supporting copy.
+
+> This is where I share things I'm working on, books that have made me think, and ideas I'm still trying to make sense of.
+
+Keep the feature order and use this excerpt only on the homepage card for **You Can Always Come Home**. Italicize the book title.
+
+> Two ideas from Paulo Coelho's *The Alchemist* really stuck with me: the language of the universe and the treasures we carry within ourselves.
+
 ## Homepage design direction for the first Codex preview (agreed 2026-10-30)
 
-The dated subsections below preserve the review instructions and approval boundaries that applied while PR #13 was being developed. Statements that the current PR #13 result was not approved for merge or production were superseded by the production starting-baseline approval on 2026-11-17. The restrictions on example content, search indexing, private material, and separate future decisions remain active.
+The dated subsections below preserve the review instructions and approval boundaries that applied while PR #13 was being developed. Statements that the current PR #13 result was not approved for merge or production were superseded by the production starting-baseline approval on 2026-11-17. The restrictions on example content, search indexing, private material, and separate future decisions remain active. References below to a provisional name or selected name direction describe earlier previews. The December 14 permanent-name decision supersedes them.
 
-References below to Projects, the Projects route, and “Explore selected projects” are preserved as PR #13 history. They do not override the later approved Notes architecture above, and their implementation remains unchanged until a future reviewed code PR.
+References below to Projects, the Projects route, and “Explore selected projects” are preserved as PR #13 history. See the November 30 Notes preview above for the current review scope.
 
 ### Revised opening and collection direction (authorized for preview 2026-11-11)
 
@@ -164,7 +250,7 @@ I’m interested in what other people think and why they see things the way they
 
 Either one counts.
 
-#### How I work
+#### How I work (historical copy, superseded 2026-12-14)
 
 Most marketing advice starts with a tactic. I usually want to back up a step.
 
@@ -251,13 +337,13 @@ This is a preview-only refinement in PR #13. Final design approval, merge, and p
 - **Newsreader**: thin, literary serif for prominent headings and card titles.
 - **Manrope**: clear, modern body text and UI/navigation.
 - **Fraunces Italic**: occasional expressive italic emphasis (for example, in a hero phrase). Use sparingly; it should remain special.
-- **Caveat**: small, rare handwritten marginalia. Keep major headings, navigational links, labels, and CTAs straight and aligned; do not angle key elements.
+- **Reenie Beanie** by James Grieshaber: only for the revealed Notes collection annotations. Keep headings, navigation, labels, and disclosure invitations in the standard editorial fonts.
 - Font weights, exact sizes, loading strategy, fallbacks, and contrast must be validated in the real responsive build, not copied blindly from mockups.
 
 ### Imagery, color and enchantment
 
 - Rich espresso/charcoal surfaces, warm cream text, restrained antique gold/copper accents. Exact color values are still subject to implementation review.
-- Typography-first content **Option A** was chosen. Avoid filling the site with decorative AI-generated coffee-table photos. Real photography, book covers, project screenshots, original charts, or other relevant images are optional when they convey actual meaning and are approved.
+- Typography-first content **Option A** was chosen. Avoid filling the site with decorative AI-generated coffee-table photos. Photography, project screenshots, original charts, and other relevant imagery are optional when they provide meaningful reader value and are approved and rights-cleared. Reading uses the text-only default approved on December 16.
 - Quiet ambient stars, dots, imperfect hand-drawn marks, and near-transparent geometric/celestial linework may drift **very slowly in whitespace**, never across readable text. Keep alchemical iconography sparse, not forced or dominant.
 - Tiny sparkle/glint reactions can reward hover, focus, and tap; optional hidden discoveries can appear occasionally. Do not gate links or important information behind surprises. Avoid visual noise, janky animations, or excessive particle effects.
 - Respect reduced-motion preferences, touch and keyboard input, contrast, page speed, and accessible semantics. Keep a static/fallback state that is attractive without animation.
@@ -271,13 +357,21 @@ This is a preview-only refinement in PR #13. Final design approval, merge, and p
 
 ## Editorial presentation
 
-Notes index is text-first, approachable, filterable by useful topics, with curated features and clear format labels if helpful. Distinct adaptive reading experiences:
+The November 30 preview above governs the collection index. Topical filtering, curated features, and the individual reading experiences remain future design work. The editorial formats support these reading experiences:
 
 - **Field Note:** short, book-like, minimal layout.
 - **Deep Note:** longer, supports headings, quotations, evidence, optional TOC and media.
 - **Experiment:** supports question/method/observations/lessons, optional screenshots and results.
 
 Same recognizable typography and layout rhythm across all three; no mandatory images or article lengths.
+
+### Magnolia Deep Note reading preview (November 23, 2026)
+
+Jason approved a revised reading preview in PR #15. Use antique gold (`#d6b477`) for the Newsreader title and section headings, with a comfortable reading column and enough space to see where each subject changes.
+
+Jason’s latest feedback supersedes the earlier direction to ornament each section heading. Keep the nine H2s as antique-gold text alone, with their existing spacing and natural wrapping. For this comparison preview, keep the title’s small wandering four-point star. It stays outside the lettering and out of keyboard navigation and the screen-reader experience. The star is static for reduced-motion readers.
+
+The broader warm-light and sparse-sparkle atmosphere remains an unapproved future exploration. This treatment is for visual review of the Magnolia Note. Its use on other Notes and any production publication require separate decisions. [Jason’s feedback on PR #15](https://github.com/JLyve/personal-website/pull/15#issuecomment-7113122067)
 
 ## Editorial selection & measurement
 
@@ -291,7 +385,7 @@ Astro's static pages should be crawlable and fast. Verify unique titles/descript
 
 ## Open decisions (do not guess)
 
-Possible future refinements to the site name and logo treatment, homepage wording, About copy, portrait treatment, and motion; exact palette and font-loading/performance decisions; content inventory; final layouts beyond the current Home and About baseline; taxonomy; custom domain; new pages; professional evidence; future content; and search-indexing launch approval. Magnolia's title, exact Note format, copy, design, and publication also remain open. The current production baseline may be revised through later reviewed pull requests; do not treat approval of PR #13 or the Notes-architecture decision as approval of these deferred decisions.
+Future logo, portrait, motion, taxonomy, and content ideas remain optional. The current launch creative decisions are complete. The [launch roadmap](TECHNICAL_AUDIT_ROADMAP.md#decisions-requiring-owner-approval) tracks the separate publication, domain setup, merge, and indexing decisions and any launch evidence still needed.
 
 ## Links
 

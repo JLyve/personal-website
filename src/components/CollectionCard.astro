@@ -1,8 +1,8 @@
 ---
 interface Props {
-  kind: 'Note' | 'Project' | 'Reading';
+  kind: 'Note' | 'Deep Note' | 'Reading';
   title: string;
-  excerpt: string;
+  excerpt: string | { before: string; bookTitle: string; after: string };
   href?: string | undefined;
   featured?: boolean | undefined;
   placeholder?: boolean | undefined;
@@ -19,7 +19,7 @@ const CardContent = href ? 'a' : 'div';
       {placeholder && <span>Layout example</span>}
     </div>
     <h3>{title}</h3>
-    <p>{excerpt}</p>
+    <p>{typeof excerpt === 'string' ? excerpt : <>{excerpt.before}<cite>{excerpt.bookTitle}</cite>{excerpt.after}</>}</p>
     {href && (
       <span class="card-action">
         Open {kind.toLowerCase()}
@@ -41,7 +41,7 @@ const CardContent = href ? 'a' : 'div';
   .card-meta { margin-bottom: clamp(2rem, 5vw, 4.5rem); display: flex; justify-content: space-between; gap: 1rem; color: #bc9b6b; font-size: 0.65rem; font-weight: 650; letter-spacing: 0.15em; line-height: 1.4; text-transform: uppercase; }
   .featured .card-meta { margin-bottom: clamp(2rem, 4vw, 3rem); }
   .card-meta span:last-child:not(:first-child) { color: #958673; text-align: right; }
-  h3 { max-width: 17ch; margin: 0; color: var(--color-text); font-family: 'Newsreader', Georgia, serif; font-size: clamp(1.8rem, 3.3vw, 2.55rem); font-weight: 350; letter-spacing: -0.025em; line-height: 1.08; }
+  h3 { overflow-wrap: anywhere; max-width: 17ch; margin: 0; color: var(--color-text); font-family: 'Newsreader', Georgia, serif; font-size: clamp(1.8rem, 3.3vw, 2.55rem); font-weight: 350; letter-spacing: -0.025em; line-height: 1.08; }
   .featured h3 { max-width: 15ch; font-size: clamp(2.17rem, 4.93vw, 3.95rem); font-weight: 300; line-height: 0.98; }
   p { max-width: 46ch; margin: 1.05rem 0 0; color: var(--color-text-dim); font-size: 0.92rem; line-height: 1.7; }
   .featured p { max-width: 52ch; font-size: 0.98rem; }
