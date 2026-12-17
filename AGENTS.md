@@ -13,7 +13,7 @@ Read `docs/PROJECT_GUIDE.md`, `docs/CREATIVE_BRIEF.md`, and `docs/EDITORIAL_GUID
 - Never merge, publish an editorial Note, connect a new service, spend money, or introduce large design changes without explicit approval. Explain the proposed effect in plain English.
 - Review rendered layouts and actual interactions at desktop and mobile sizes whenever feasible.
 - Run `npm run astro -- check` and `npm run build`, or the repository's current equivalents. Report results honestly and do not claim untested features work.
-- The current production host is Cloudflare Pages at `https://personal-website-alg.pages.dev`. Approved merges to `main` can automatically deploy. Do not treat a merged pull request as a private change.
+- The production site is `https://jasonlyvers.com` on Cloudflare Pages. Approved merges to `main` can deploy publicly.
 - Keep search crawling and indexing disabled using `SITE_INDEXING_ENABLED = false` in `site.config.mjs` until the owner explicitly approves making the site crawlable and indexable. Enabling indexing is a launch action requiring its own reviewed pull request.
 - Treat the mandatory launch gates in `docs/TECHNICAL_AUDIT_ROADMAP.md` as blocking requirements. Do not enable indexing, submit a sitemap, or describe the site as launch-ready until those gates are complete and verified.
 - Maintain appropriate canonical URLs, sitemap, accurate page metadata, accessible navigation, image handling, and relevant truthful structured data. SEO is a foundation, not an excuse to inflate text.

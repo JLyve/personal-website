@@ -156,6 +156,8 @@ Draft PR #19 puts **Pause motion** in the shared footer as antique-gold text wit
 
 The default decorative paths, timing, palette, and placement carry forward. The browser remembers the visitor’s choice across pages and reloads when storage is available. The device’s Reduce Motion preference takes priority and the footer shows **Motion off** while it is active. The footer placement replaces the earlier desktop navigation and mobile Menu button. Jason visually approved the footer control in the Cloudflare preview for draft PR #19 at `4caa29a`. He reported passing all five physical iPhone accessibility checks, including VoiceOver. Those device results are owner-reported. Codex separately verified the shortcut, keyboard and touch behavior, contrast, and motion settings in Chrome and WebKit.
 
+On December 17, 2026, Jason reported that all five final physical iPhone checks passed on the six-page release candidate and approved the production release through PR #19 with indexing off. See the [owner testing record](TECHNICAL_AUDIT_ROADMAP.md#physical-iphone-and-voiceover-checklist).
+
 ## December 11 readiness homepage
 
 Keep the existing welcome heading exactly as written. **I'm Jason Lyvers, a digital marketing strategist with a curiosity that rarely stays in its lane.** Remove the welcome label, the paragraph beginning “I'm fascinated by life's mysteries,” and the footer line calling the name provisional. Keep the site name, theme credit, and collection style.

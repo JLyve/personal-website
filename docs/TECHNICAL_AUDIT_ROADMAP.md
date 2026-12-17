@@ -1,6 +1,6 @@
 # Technical Audit and Launch-Readiness Roadmap
 
-Status: launch audit active in draft PR #19. Created November 5, 2026. Updated December 15, 2026.
+Status: six-page release approved for December 17, 2026. Created November 5, 2026. Updated December 17, 2026.
 
 This document is the durable record of the website's technical audit: why it began, what has been completed, what remains, and when the deferred work must resume. It prevents the launch-readiness work from being lost while naming, design, and content continue.
 
@@ -20,7 +20,7 @@ The goal is a technically sound, maintainable personal website, not a perfect au
 
 ## Current status
 
-Jason completed creative review of Home, About, Notes, and Reading and editorially approved both launch articles on December 15, 2026. The final draft candidate builds all six launch pages and the approved homepage order through the ordinary build. Jason connected the custom domain and confirmed December 17, 2026 for Magnolia's publication date. Production publication, merge, and indexing still require their respective approvals.
+Jason completed creative review of Home, About, Notes, and Reading and editorially approved both launch articles on December 15, 2026. On December 17, 2026, he reported that all five final physical iPhone checks passed and explicitly approved merging PR #19 and publishing its six pages to `jasonlyvers.com` once the pre-publication checks passed. The ordinary build uses the approved homepage order and December 17, 2026 as Magnolia's publication date. Indexing remains off and requires separate approval.
 
 The audit inspected [draft PR #19 at `f7122de`](https://github.com/JLyve/personal-website/commit/f7122dea10f8318111e05cb86e5330bade56c719) and its [matching Cloudflare deployment](https://5f70c03e.personal-website-alg.pages.dev/). Earlier Reading, About, article, and routing work was used as a baseline. The December 15 update records the technical audit and reconciles the approved scope in the [Creative Brief](CREATIVE_BRIEF.md), [Editorial Guide](EDITORIAL_GUIDE.md), and [Project Guide](PROJECT_GUIDE.md).
 
@@ -76,8 +76,8 @@ Completed in [PR #10](https://github.com/JLyve/personal-website/pull/10):
 ### Keyboard and Home performance follow-up
 
 - **Keyboard bypass.** The first keyboard stop is **Skip to content**. Enter focuses the main content landmark, and Tab continues beyond the primary navigation. The link appears when focused and takes up no page space. Chrome and WebKit passed at 390 and 1440 CSS px on the six launch routes and 404. Magnolia also passed without JavaScript at 320 px. Chrome axe scans found zero detected A/AA violations in those 14 local checks. [W3C skip-link technique](https://www.w3.org/WAI/WCAG22/Techniques/general/G1)
-- **Home performance.** The original 412 px trace recorded the movement 1.31 seconds before the page first painted. Fresh Lighthouse traces at 390, 412, and 430 CSS px repeated the pattern. Each raw event followed a resize of Chrome's emulated viewport by 10–15 ms and preceded the first visible paint. Lighthouse counted the raw event in some runs. The filmstrips and direct throttled browser checks showed no visible jump. The homepage layout and typography carry forward. Physical-device verification remains open. [Lighthouse metric implementation](https://github.com/GoogleChrome/lighthouse/blob/v13.8.0/core/computed/metrics/cumulative-layout-shift.js) · [CLS guidance](https://web.dev/articles/cls)
-- **Release protections.** Astro diagnostics, the normal and combined builds, and both search checks passed. The review build retains both article texts and the approved homepage order. The normal build continues to hold both articles while they have preview status.
+- **Home performance.** The original 412 px trace recorded the movement 1.31 seconds before the page first painted. Fresh Lighthouse traces at 390, 412, and 430 CSS px repeated the pattern. Each raw event followed a resize of Chrome's emulated viewport by 10–15 ms and preceded the first visible paint. Lighthouse counted the raw event in some runs. The filmstrips and direct throttled browser checks showed no visible jump. The homepage layout and typography carry forward. See the owner-reported final device results below. [Lighthouse metric implementation](https://github.com/GoogleChrome/lighthouse/blob/v13.8.0/core/computed/metrics/cumulative-layout-shift.js) · [CLS guidance](https://web.dev/articles/cls)
+- **Release protections.** Astro diagnostics, the normal and combined builds, and both search checks passed. Both article bodies and the approved homepage order carry forward. The earlier normal build held both articles while they had preview status. The final ordinary build includes both approved articles.
 
 ### Enlarged text and motion control
 
@@ -93,12 +93,15 @@ Completed in [PR #10](https://github.com/JLyve/personal-website/pull/10):
 
 **Owner result.** Jason visually approved the footer control and reported that all five physical iPhone accessibility checks, including VoiceOver, passed on the preview at `4caa29a`. Codex independently verified browser behavior in Chrome and WebKit. The physical device and spoken VoiceOver results are Jason’s observations.
 
-Open the latest Cloudflare preview linked at the top of [draft PR #19](https://github.com/JLyve/personal-website/pull/19) in Safari on an actual iPhone.
+**Final candidate result.** On December 17, 2026, Jason reported that all five final physical iPhone checks passed on the [release candidate](https://b6ec64c5.personal-website-alg.pages.dev/). The device results are owner-reported. The independent browser and lab results are documented separately in [PR #19](https://github.com/JLyve/personal-website/pull/19).
+
+Use Safari on a physical iPhone for this checklist.
 
 1. **Layout.** Open the Magnolia article from Notes. Increase the size to **200%** using Safari’s Page Menu. Check that every word of the headline stays visible and the Menu still works. Rotate once and check again. [Safari Page Zoom](https://support.apple.com/guide/iphone/customize-your-safari-settings-iphb3100d149/ios)
 2. **Motion.** Open Magnolia and tap **Motion controls** below the header. Safari should jump directly to **Pause motion** in the footer. Tap it, use Safari Back to check that your reading position returns, then open Reading and check that its stars stay still. Use the shortcut again and reload. The footer should still offer **Resume motion**. Tap it, then check that motion returns.
 3. **Device preference.** Turn on **Reduce Motion** in **Settings › Accessibility › Motion**. Tap **Motion controls** and check that the footer says **Motion off** and the decoration stays still. Restore your original setting after checking. [Apple Reduce Motion](https://support.apple.com/en-us/111781)
 4. **VoiceOver.** Turn it on in **Settings › Accessibility › VoiceOver**. On Magnolia, swipe right through the page controls to **Motion controls** and double-tap. Focus should move to **Pause motion** in the footer. Activate it, then swipe away and back to check that it reads **Resume motion**. On Reading, check the essay link says **Read the essay: You Can Always Come Home** and opens the essay. Restore your original VoiceOver setting and page size. [Apple VoiceOver setup and practice](https://support.apple.com/guide/iphone/turn-on-and-practice-voiceover-iph3e2e415f/ios)
+5. **Loading and touch.** Open Home in a fresh tab and watch for visible jumps as the page loads. Open and close Menu, follow a collection link, and check that taps respond as expected.
 
 Record the iPhone model, iOS version, and a pass or issue for each step. For any issue, include the page, what you saw or heard, and the step where it occurred.
 
@@ -106,7 +109,7 @@ Record the iPhone model, iOS version, and a pass or issue for each step. For any
 
 - **Integrate the approved Astro upgrade.** Astro **7.5.1** clears both advisories reported directly against Astro. Jason approved incorporating PR #20 into the launch-readiness branch and accepted the residual risk with the controls below. Production release and indexing require separate approvals. [Astro upgrade PR #20](https://github.com/JLyve/personal-website/pull/20) · [Astro release](https://github.com/withastro/astro/releases/tag/astro%407.5.1)
 - **Review the header and regression checks in draft PR #19.** The static build now emits explicit MIME-sniffing and referrer policies, denies camera, geolocation and microphone access, and restricts embedded objects, form submissions, and document-base changes. The search rule is still emitted while the launch switch is off. The site uses Google Fonts and local assets. The review adds no reporting service or third-party script. HSTS and decisions about external framing or a broader content policy belong with the final domain and hosting checks. [Cloudflare Pages response headers](https://developers.cloudflare.com/pages/configuration/headers/)
-- **Use automated release checks and dependency monitoring.** GitHub Actions installs the lockfile and checks Astro, both build modes, search visibility, and the output of `npm run check:release`. This includes the expected route set, direct Projects redirects, custom 404, metadata, structured data, share-card files, internal links, article order, and the footer shortcut. The ordinary build currently uses **held** mode. Use **release** mode in the approved change that promotes both articles. GitHub's dependency graph and Dependabot alerts are on for this repository. The Dependabot file proposes monthly npm and GitHub Actions version updates once it reaches the default branch. [GitHub Actions check for #19](https://github.com/JLyve/personal-website/actions/runs/49580123327/job/152668885780) · [Repository security settings](https://github.com/JLyve/personal-website/settings/security_analysis)
+- **Use automated release checks and dependency monitoring.** GitHub Actions installs the lockfile and checks Astro, both build modes, search visibility, and the output of `npm run check:release`. This covers the route set, Projects redirects, custom 404, metadata, structured data, share-card files, internal links, article order, and the footer shortcut. The ordinary build uses **release** mode for both approved articles. GitHub's dependency graph and Dependabot alerts are on. The Dependabot configuration schedules monthly npm and GitHub Actions version updates on the default branch. [GitHub Actions](https://github.com/JLyve/personal-website/actions) · [Repository security settings](https://github.com/JLyve/personal-website/settings/security_analysis)
 - **Provide a mobile navigation fallback.** With JavaScript disabled, the menu stayed hidden and the homepage identity was the only visible navigation link. Consider progressive enhancement so a failed script leaves the top-level routes reachable.
 
 ### Optional post-launch improvements
@@ -125,11 +128,11 @@ The revision uses the page-level reports to support the observation that people 
 
 - **Domain and hosting.** Jason confirmed the Cloudflare Pages **Production** and **Preview** environments use `SITE_URL=https://jasonlyvers.com` and `NODE_VERSION=22`. Independent HTTPS requests to the apex passed. HTTPS requests to `www.jasonlyvers.com` and `personal-website-alg.pages.dev` returned a single 301 to the apex with the same path, encoded query value, and repeated query parameters. The HTTP apex redirected to HTTPS. The readiness branch alias and its deployment-specific preview remained reachable with indexing blocked. [Project Guide](PROJECT_GUIDE.md#custom-domain-and-redirects)
 - **Candidate content and metadata.** The ordinary release build serves all six routes with Reading navigation and the approved homepage order. The six canonicals, Open Graph URLs, and structured-data page identifiers use the apex. The ordinary build uses apex URLs for all six approved social images. Cloudflare preview builds use their own image host so reviewers can open the files before production release. Existing schema types and semantic HTML carry forward. Markdown for Agents is optional for future work.
-- **Current production.** The apex serves the existing deployment with `noindex`. Its HTML still lists Pages canonicals and serves the older homepage fallback on missing article URLs. Confirm the new canonicals, true 404s, all six launch routes, production Node version, and the continued search lock after the separately authorized deployment.
+- **Production verification.** Before release, the older deployment used Pages canonicals and returned the homepage on some missing routes. Verify the exact released revision, apex canonicals, true 404s, all six routes, production Node version, and the continued search lock after deployment. [PR #19 release record](https://github.com/JLyve/personal-website/pull/19)
 
 ### Email spoofing protection
 
-The authoritative Cloudflare DNS returned no MX record, no SPF TXT record at the apex, and no DMARC record at `_dmarc.jasonlyvers.com`. The site uses Jason's Gmail address. If the domain will neither send nor receive mail, use these records after confirming that scope:
+Jason confirmed on December 17, 2026 that Gmail remains his only email service. The site continues to use his Gmail address, and `jasonlyvers.com` neither sends nor receives mail. On the same day, both authoritative Cloudflare name servers and the public resolvers at `1.1.1.1` and `8.8.8.8` returned all three configured records:
 
 | Type | Name | Value |
 | --- | --- | --- |
@@ -137,13 +140,11 @@ The authoritative Cloudflare DNS returned no MX record, no SPF TXT record at the
 | TXT | `@` | `v=spf1 -all` to authorize no senders. |
 | TXT | `_dmarc` | `v=DMARC1; p=reject; sp=reject` to request rejection for messages that fail authentication from the domain and its subdomains. |
 
-If Jason plans domain email, use the mail provider's MX, SPF, and DKIM settings, then test legitimate sending before enforcing DMARC. The recommendation is pending a decision on domain mail use. [Cloudflare email authentication records](https://developers.cloudflare.com/dns/manage-dns-records/how-to/email-records/) · [Null MX standard](https://www.rfc-editor.org/rfc/rfc7505) · [DMARC standard](https://www.rfc-editor.org/rfc/rfc9989)
+If Jason later approves email at the domain, use the mail provider's MX, SPF, and DKIM settings, and test legitimate sending before enforcing DMARC. [Cloudflare email authentication records](https://developers.cloudflare.com/dns/manage-dns-records/how-to/email-records/) · [Null MX standard](https://www.rfc-editor.org/rfc/rfc7505) · [DMARC standard](https://www.rfc-editor.org/rfc/rfc9989)
 
 ### Decisions requiring owner approval
 
-1. Approve the merge and public deployment of the locked six-page candidate.
-2. Confirm whether the domain will send or receive mail before authorizing the appropriate DNS records.
-3. Approve indexing separately after verifying the deployment on the public domain.
+Search indexing is the remaining separate owner decision after production verification. On December 17, Jason approved the merge and public deployment of the six-page release with indexing off, and confirmed Gmail-only use.
 
 The name, creative baseline, homepage order, metadata, share cards, and both article texts are settled.
 
@@ -188,10 +189,9 @@ Pass includes the local and hosted markup comparison and [Schema.org Markup Vali
 
 ### Prioritized implementation plan
 
-1. Carry the approved footer and verified preview accessibility into the final search-blocked release build. Check final-build performance and interaction on a physical phone.
-2. Keep the accepted Astro risks under monitoring. Carry forward the verified domain redirects and Magnolia disclosure scope. Confirm the email DNS plan with Jason.
-3. Present the ordinary six-page release candidate with the confirmed Magnolia date for separate merge and publication approval.
-4. Verify the authorized release on the public domain with indexing off. Use a separate approved indexing change, verify production headers, robots rules, canonicals and sitemap, then submit the sitemap and monitor.
+1. Verify the authorized release on the public domain with indexing off. Record the exact revision and production checks in PR #19.
+2. Keep the accepted Astro risks under monitoring and track real-user performance when enough data is available.
+3. Use a separate owner-approved indexing change. Verify production headers, robots rules, canonicals and sitemap, then submit the sitemap and monitor.
 
 ## Mandatory launch gates
 
@@ -202,12 +202,13 @@ Pass includes the local and hosted markup comparison and [Schema.org Markup Vali
 - [x] Footer motion control visually approved and all five iPhone accessibility checks passed, including VoiceOver, as reported by Jason.
 - [x] Targeted accessibility and mobile browser checks passed independently on the reviewed preview.
 - [x] Reconcile the conflicting Home layout-shift results in the lab.
-- [ ] Verify performance and interaction on a physical mobile device and the final release build.
-- [ ] Close the dependency, hosting, external-resource, and credential reviews.
+- [x] Record Jason's pass on all five final physical iPhone checks and independently verify the final release build.
+- [x] Complete pre-release dependency, hosting, external-resource and credential reviews. Keep the three accepted build-time advisories under monitoring.
 - [x] Confirm apex HTTPS, the host redirects, preview access, and the apex canonicals in the locked release build.
 - [x] Confirm Magnolia's publication date and verify the ordinary six-page release build and fixture exclusions.
-- [ ] Verify the production canonicals and finish the publishing checklist after production authorization.
-- [ ] Obtain explicit merge approval and verify the deployed production revision.
+- [x] Obtain explicit approval to merge and publish with indexing off.
+- [x] Confirm Gmail-only use and verify the configured no-mail DNS records.
+- Verify the deployed revision and production checklist in the [PR #19 release record](https://github.com/JLyve/personal-website/pull/19).
 - [ ] Obtain separate indexing approval, review the dedicated search change, and verify production search policy and sitemap before submission.
 
 After launch, retain this roadmap as the historical record and transfer recurring checks to the existing project maintenance guidance.

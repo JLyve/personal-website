@@ -230,13 +230,13 @@ CF_PAGES=1 CF_PAGES_BRANCH=preview/december-11-readiness npm run build
 npm run check:search
 ```
 
-### Launch candidate review in draft PR #19
+### Launch release in PR #19
 
-Jason approved **Not Entirely Unrelated** as the permanent website name on December 14, 2026. The [Creative Brief](CREATIVE_BRIEF.md#permanent-website-name-approved-2026-12-14) records the approval and earlier naming history. The approved Home metadata, header name, and structured data already use it. Draft PR #19 adds the approved welcome paragraph below the existing headline and the approved Alchemist excerpt only to the homepage feature. Jason completed creative review of the four top-level pages and editorially approved both articles on December 15. The [roadmap](TECHNICAL_AUDIT_ROADMAP.md#december-15-launch-audit) records the technical audit. Owner approval is still required to publish and merge.
+Jason approved **Not Entirely Unrelated** as the permanent website name on December 14, 2026. The [Creative Brief](CREATIVE_BRIEF.md#permanent-website-name-approved-2026-12-14) records the approval and earlier naming history. The approved Home metadata, header name, and structured data use it. PR #19 adds the approved welcome paragraph below the existing headline and the approved Alchemist excerpt only to the homepage feature. Jason completed creative review of the four top-level pages and editorially approved both articles on December 15. On December 17 he approved merging PR #19 and publishing the six-page release with indexing off. The [roadmap](TECHNICAL_AUDIT_ROADMAP.md#december-15-launch-audit) records the audit and [PR #19](https://github.com/JLyve/personal-website/pull/19) carries the deployment evidence.
 
 Normal builds use the Reading collection for the navigation link and use the approved preview order when both entries are eligible: **You Can Always Come Home** first and **Making Difficult Information Easier to Use** second. The existing combined branch remains the only Cloudflare review branch for this candidate. The two article bodies and the Reading card rule carry forward as reviewed.
 
-The candidate in draft PR #19 marks both approved entries as published in their normal collections so the ordinary build produces the six launch pages. Magnolia uses Jason's confirmed **December 17, 2026** date in the note, Notes index, and existing structured data. The Reading essay retains age **49**, its collection-ordering date, and the existing essay template. Run `npm run build`, `npm run check:release -- release`, and `npm run check:search` for the ordinary release build. Production deployment requires separate owner approval to merge and publish. [Mandatory launch gates](TECHNICAL_AUDIT_ROADMAP.md#mandatory-launch-gates)
+Both approved entries are published in their normal collections so the ordinary build produces the six launch pages. Magnolia uses the **December 17, 2026** release date in the note, Notes index, and existing structured data. The Reading essay retains age **49**, its collection-ordering date, and the existing essay template. Run `npm run build`, `npm run check:release -- release`, and `npm run check:search` for the ordinary release build. [Mandatory launch gates](TECHNICAL_AUDIT_ROADMAP.md#mandatory-launch-gates)
 
 ## How Codex makes and saves changes
 
@@ -302,6 +302,8 @@ Jason confirmed the variables in both environments. Cloudflare Pages preview bui
 
 The site is a static Astro build, so it does not need a Cloudflare server adapter or server-side runtime.
 
+Jason uses Gmail exclusively. The site contact stays on Gmail. The independently verified MX and SPF records declare that the apex doesn't receive or send mail. The DMARC policy requests rejection for failed authentication at the apex and its subdomains. [DNS verification](TECHNICAL_AUDIT_ROADMAP.md#email-spoofing-protection)
+
 The website's public address is `https://jasonlyvers.com`. It serves the site at the root. The release candidate defaults to this address for canonical URLs and structured data. Cloudflare's `SITE_URL` setting supplies the same value. The sitemap will use the canonical address after indexing is approved.
 
 The six launch pages use the page titles, descriptions, and share cards approved from the December 9 release review packet (`68cce77`). The metadata is defined in `src/utils/pageMetadata.ts`. The 1200 × 630 PNG cards in `public/social/` use the reviewed espresso-and-gold artwork and each page’s approved share title. Cloudflare previews use their own deployment URL for share images so those files can be reviewed before release. Canonical URLs continue to use the configured site address.
@@ -310,7 +312,7 @@ The launch pages retain semantic HTML and use `WebSite` on Home, `ProfilePage` o
 
 ### Pre-launch search lock
 
-The Cloudflare pages remain intentionally search-blocked pending separate launch and indexing approval. The URLs are directly reachable. Search controls don’t make a preview private. `SITE_INDEXING_ENABLED` in `site.config.mjs` is the single launch switch and must remain `false` until the owner explicitly approves search indexing.
+Production and preview pages remain intentionally search-blocked pending separate indexing approval. The URLs are directly reachable. `SITE_INDEXING_ENABLED` in `site.config.mjs` controls search visibility and must remain `false` until the owner explicitly approves search indexing.
 
 While the switch is off:
 

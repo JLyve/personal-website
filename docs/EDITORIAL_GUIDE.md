@@ -182,7 +182,7 @@ Add `marginalia` as an optional plain-text field in a Note's YAML frontmatter wh
 
 The collection displays the annotation in a native disclosure that starts closed and uses the same behavior across all three formats. Only the revealed text uses Reenie Beanie by James Grieshaber. The self-hosted Latin WOFF2 comes from Fontsource 5.3.0 and is accompanied by its [SIL Open Font License 1.1](../public/fonts/reenie-beanie/OFL.txt).
 
-The separate Notes implementation preview uses explicitly labeled neutral fixtures outside the Markdown collection. The ordinary and combined readiness builds omit those fixtures. The final candidate in draft PR #19 builds the two approved articles from their normal collections. Magnolia uses Jason's confirmed December 17, 2026 publication date. The Reading essay retains Jason's approved wording, including age 49. Its date added still serves collection ordering. Production publication requires separate authorization.
+The separate Notes implementation preview uses explicitly labeled neutral fixtures outside the Markdown collection. The ordinary and combined readiness builds omit those fixtures. Jason approved public release of both articles through [PR #19](https://github.com/JLyve/personal-website/pull/19) on December 17, 2026. Both build from their normal collections. Magnolia uses the December 17, 2026 launch date. The Reading essay retains Jason's approved wording, including age 49. Its date added serves collection ordering.
 
 Draft material must not appear in generated production pages, the sitemap, site search, or feeds.
 
