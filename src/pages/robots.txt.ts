@@ -1,11 +1,11 @@
 import type { APIRoute } from 'astro';
-import { SITE_INDEXING_ENABLED } from '../../site.config.mjs';
+import { INDEX_THIS_BUILD } from '../../site.config.mjs';
 
 export const prerender = true;
 
 export const GET: APIRoute = ({ site }) => {
   const sitemapURL = new URL('sitemap-index.xml', site).href;
-  const body = SITE_INDEXING_ENABLED
+  const body = INDEX_THIS_BUILD
     ? `User-agent: *\nAllow: /\nSitemap: ${sitemapURL}\n`
     : 'User-agent: *\nDisallow: /\n';
 

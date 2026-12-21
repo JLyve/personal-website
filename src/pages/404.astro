@@ -5,7 +5,7 @@ import Navigation from '../components/Navigation.astro';
 const home = import.meta.env.BASE_URL;
 ---
 
-<BaseLayout editorial title="Page not found | Not Entirely Unrelated" description="The requested page could not be found.">
+<BaseLayout noindex editorial title="Page not found | Not Entirely Unrelated" description="The requested page could not be found.">
   <Navigation />
   <main id="main-content" class="not-found" tabindex="-1">
     <h1>Page not found</h1>

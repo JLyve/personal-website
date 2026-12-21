@@ -5,11 +5,12 @@ import ThreeBackground from '../components/ThreeBackground.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { pageMetadata } from '../utils/pageMetadata';
 import { pageStructuredData, type StructuredData } from '../utils/structuredData';
-import { SITE_INDEXING_ENABLED } from '../../site.config.mjs';
+import { INDEX_THIS_BUILD } from '../../site.config.mjs';
 import frauncesHomepage from '../assets/homepage-fonts/fraunces.woff2?inline';
 import newsreaderHomepage from '../assets/homepage-fonts/newsreader-300.woff2?inline';
 
 interface Props {
+  noindex?: boolean;
   title?: string;
   description?: string;
   editorial?: boolean;
@@ -19,6 +20,7 @@ interface Props {
 
 const base = import.meta.env.BASE_URL;
 const {
+  noindex = false,
   title = 'Darkness - Dark Theme',
   description = 'An intense motion-filled dark theme Astro site',
   editorial = false,
@@ -46,7 +48,7 @@ const homepageFontRange = 'U+0020-007E,U+00A0,U+00B7,U+2013-2019,U+2022,U+2026,U
     <meta name="description" content={metadata?.description ?? description} />
     <meta
       name="robots"
-      content={SITE_INDEXING_ENABLED
+      content={INDEX_THIS_BUILD && !noindex
         ? 'index, follow'
         : 'noindex, nofollow, noarchive, nosnippet'}
     />
