@@ -12,7 +12,7 @@ The website is based on the Darkness Astro theme and is live as **Not Entirely U
 
 **Hosting:** Cloudflare Pages
 
-PR #19 published the six-page release. Search crawling and indexing must remain disabled until Jason separately approves search indexing.
+PR #19 published the six-page release. Jason approved search discovery for those six pages on the production apex only. Verify deployment separately. Google and Bing submissions are outside this approval.
 
 ## Maintained sources
 
@@ -65,7 +65,7 @@ If a required source is inaccessible, identify the gap and any verified public-s
 - Keep private dictations, transcripts, drafts, and Notion material out of the public repository unless Jason explicitly approves the precise material.
 - Never invent personal experiences, opinions, credentials, quotations, research, or results.
 - Refer to public articles as “Notes,” not “Blogs” or “Writings.”
-- Keep `SITE_INDEXING_ENABLED = false` until Jason separately approves search indexing.
+- Keep previews locked and preserve every production guard in `site.config.mjs`.
 - Do not describe the website as launch-ready while mandatory items remain in `docs/TECHNICAL_AUDIT_ROADMAP.md`.
 - Do not merge, publish, connect services, spend money, or create another synchronization system without explicit authorization.
 
