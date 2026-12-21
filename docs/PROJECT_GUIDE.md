@@ -160,7 +160,7 @@ The owner approved the following public-safe direction on November 17, 2026. Thi
 - Present professional work through relevant Notes, not through a separate portfolio or “case study” section.
 - Keep Reading and About as separate experiences.
 - Preserve the collection-first homepage direction.
-- Keep `SITE_INDEXING_ENABLED = false` until separate indexing approval.
+- Keep all previews search-blocked.
 
 ### Notes collection implementation preview (approved November 30, 2026)
 
@@ -199,7 +199,7 @@ For approved content, keep one Markdown file per source in `src/content/reading/
 - `introduction` and `reflection` are concise plain text. An empty Markdown body produces a collection entry without its own URL. Add a body to create a full page. Optional `commentary.title`, `commentary.subtitle`, and `commentary.author` identify a separately titled essay. The full essay uses its supplied opening.
 - Reading is text-only by default. For an approved, rights-cleared image that gives readers meaningful value, optional `image.file` points to a repository-local image beside the Markdown. Use descriptive `image.alt` for informative images and empty alt text for decorative images. Astro generates responsive WebP widths for the static Cloudflare deployment. Keep Reading fixtures and their original placeholder cover out of `public/`.
 
-The separate fictional collection loads `src/fixtures/reading/` only when Pages sets `CF_PAGES=1` and `CF_PAGES_BRANCH=preview/reading-journal`. The review-only routes use the same guard. The ordinary and readiness builds use the real Reading collection. The Reading comparison build keeps real entries in the primary collection and uses dedicated views for examples and their sample source sheet. Keep `SITE_INDEXING_ENABLED = false`.
+The separate fictional collection loads `src/fixtures/reading/` only when Pages sets `CF_PAGES=1` and `CF_PAGES_BRANCH=preview/reading-journal`. The review-only routes use the same guard. The ordinary and readiness builds use the real Reading collection. The Reading comparison build keeps real entries in the primary collection and uses dedicated views for examples and their sample source sheet. Keep the production marker absent from Preview.
 
 To reproduce the branch preview in Codex Cloud, run:
 
@@ -304,17 +304,17 @@ The site is a static Astro build, so it does not need a Cloudflare server adapte
 
 Jason uses Gmail exclusively. The site contact stays on Gmail. The independently verified MX and SPF records declare that the apex doesn't receive or send mail. The DMARC policy requests rejection for failed authentication at the apex and its subdomains. [DNS verification](TECHNICAL_AUDIT_ROADMAP.md#email-spoofing-protection)
 
-The website's public address is `https://jasonlyvers.com`. It serves the site at the root. The release defaults to this address for canonical URLs and structured data. Cloudflare's `SITE_URL` setting supplies the same value. The sitemap will use the canonical address after indexing is approved.
+The website's public address is `https://jasonlyvers.com`. It serves the site at the root. The release defaults to this address for canonical URLs and structured data. Cloudflare's `SITE_URL` setting supplies the same value. Eligible builds use the canonical address in the sitemap.
 
 The six launch pages use the page titles, descriptions, and share cards approved from the December 9 release review packet (`68cce77`). The metadata is defined in `src/utils/pageMetadata.ts`. The 1200 × 630 PNG cards in `public/social/` use the reviewed espresso-and-gold artwork and each page’s approved share title. Cloudflare previews use their own deployment URL for share images so those files can be reviewed before release. Canonical URLs continue to use the configured site address.
 
 The launch pages retain semantic HTML and use `WebSite` on Home, `ProfilePage` on About, `CollectionPage` on Notes and Reading, and `BlogPosting` or `Article` on the article pages. Jason Lyvers uses one person ID based on the canonical About URL. His `sameAs` matches both visible LinkedIn links on About. The Reading essay credits the source book’s author separately. Include only accurate properties supported by the visible page or approved metadata. Validate the rendered JSON-LD from the build while the search lock is on.
 
-### Search lock after publication
+### Production-only search visibility
 
-Production and preview pages remain intentionally search-blocked pending separate indexing approval. The URLs are directly reachable. `SITE_INDEXING_ENABLED` in `site.config.mjs` controls search visibility and must remain `false` until the owner explicitly approves search indexing.
+Jason approved indexing for the six live pages on `https://jasonlyvers.com` only. The switch records approval. The effective policy is `INDEX_THIS_BUILD` in `site.config.mjs`.
 
-While the switch is off:
+Whenever any guard fails, including on previews:
 
 - every page outputs `noindex, nofollow, noarchive, nosnippet` metadata;
 - Cloudflare sends the same instruction through `X-Robots-Tag`;
@@ -327,11 +327,13 @@ For each newly approved article, supply unique route metadata in `src/utils/page
 
 For an approved standalone page outside those collections, add the Astro page, metadata, share card and appropriate structured data, then register its route and expected schema type in the release check’s static route map. No separate sitemap list is needed.
 
-Only a separate owner-approved indexing PR may change the switch. Before that change, verify Pages reserves `main` for production, supplies `CF_PAGES=1` and the correct `CF_PAGES_BRANCH`, and uses `SITE_URL=https://jasonlyvers.com`. The design also requires `SEARCH_ENVIRONMENT=production` scoped exclusively to Production and absent from Preview. Missing or unexpected values keep indexing locked. Never override the platform branch or reuse production output for previews.
+Only a separate owner-approved indexing PR may change the switch. Before merging, verify Pages reserves `main` for production, supplies `CF_PAGES=1` and the correct `CF_PAGES_BRANCH`, and uses `SITE_URL=https://jasonlyvers.com`. The design also requires `SEARCH_ENVIRONMENT=production` scoped exclusively to Production and absent from Preview. Missing or unexpected values keep indexing locked. Never override the platform branch or reuse production output for previews.
 
 Run `npm run build` and `npm run check:search` with the same environment. Locked builds retain the single blanket header. In an eligible build, [Cloudflare hostname rules](https://developers.cloudflare.com/pages/configuration/headers/#prevent-your-pagesdev-urls-showing-in-search-results) in `_headers` send `X-Robots-Tag: noindex` on static responses from `personal-website-alg.pages.dev` and its branch and deployment subdomains. The apex receives no blanket robots header. These rules do not change redirects or restrict access.
 
-Before cutover, confirm the Production-only marker in the Pages dashboard and check a fresh preview remains blocked. Once a new production deployment is separately approved, test its own hash hostname on `/` and `/about/` for HTTP noindex, compare the apex responses and confirm the existing bare Pages and www redirects. An older deployment or a locked preview cannot establish that the new rules work. After an approved cutover, verify HTTP headers, robots, canonicals and sitemap on the public domain before any submission.
+Before cutover, confirm the Production-only marker in the Pages dashboard and check a fresh preview remains blocked. Once a new production deployment is separately approved, test its own hash hostname on `/` and `/about/` for HTTP noindex, compare the apex responses and confirm the existing bare Pages and www redirects. An older deployment or a locked preview cannot establish that the new rules work. A production alias can serve the same indexable HTML, permissive robots file and apex-only sitemap as the apex. Its HTTP noindex rule does not restrict access. Check all six apex responses, canonicals, robots and sitemap contents. Do not submit to Google or Bing.
+
+If verification fails, roll back to the approved locked [PR #21 deployment](https://413280bd.personal-website-alg.pages.dev/) at `4666c75` under release authority. Restore the false switch through a reviewed revert before further production builds. Recheck blanket HTML and HTTP noindex, crawl blocking and absent sitemaps. Changing a build variable alone cannot replace deployed files.
 
 The [Technical Audit and Launch-Readiness Roadmap](TECHNICAL_AUDIT_ROADMAP.md) records completed checks, current findings, and mandatory launch gates. The comprehensive review resumed on December 15 after creative and editorial approval. Finish and verify the mandatory gates before enabling search indexing.
 

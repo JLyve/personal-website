@@ -1,6 +1,6 @@
 # Technical Audit and Launch-Readiness Roadmap
 
-Status: six-page release approved for December 17, 2026. Created November 5, 2026. Updated December 17, 2026.
+Status: six-page release approved for December 17, 2026. Created November 5, 2026. Updated for the production indexing review.
 
 This document is the durable record of the website's technical audit: why it began, what has been completed, what remains, and when the deferred work must resume. It prevents the launch-readiness work from being lost while naming, design, and content continue.
 
@@ -20,7 +20,7 @@ The goal is a technically sound, maintainable personal website, not a perfect au
 
 ## Current status
 
-Jason completed creative review of Home, About, Notes, and Reading and editorially approved both launch articles on December 15, 2026. On December 17, 2026, he reported that all five final physical iPhone checks passed and explicitly approved merging PR #19 and publishing its six pages to `jasonlyvers.com` once the pre-publication checks passed. The ordinary build uses the approved homepage order and December 17, 2026 as Magnolia's publication date. Indexing remains off and requires separate approval.
+Jason completed creative review of Home, About, Notes, and Reading and editorially approved both launch articles on December 15, 2026. On December 17, 2026, he reported that all five final physical iPhone checks passed and explicitly approved merging PR #19 and publishing its six pages to `jasonlyvers.com` once the pre-publication checks passed. The ordinary build uses the approved homepage order and December 17, 2026 as Magnolia's publication date. PR #21 deployed the locked safeguards at `4666c75`. Jason subsequently approved indexing the six pages on the production apex only. The dedicated change still requires review and live verification.
 
 The audit inspected [draft PR #19 at `f7122de`](https://github.com/JLyve/personal-website/commit/f7122dea10f8318111e05cb86e5330bade56c719) and its [matching Cloudflare deployment](https://5f70c03e.personal-website-alg.pages.dev/). Earlier Reading, About, article, and routing work was used as a baseline. The December 15 update records the technical audit and reconciles the approved scope in the [Creative Brief](CREATIVE_BRIEF.md), [Editorial Guide](EDITORIAL_GUIDE.md), and [Project Guide](PROJECT_GUIDE.md).
 
@@ -144,7 +144,7 @@ If Jason later approves email at the domain, use the mail provider's MX, SPF, an
 
 ### Decisions requiring owner approval
 
-Search indexing is the remaining separate owner decision after production verification. On December 17, Jason approved the merge and public deployment of the six-page release with indexing off, and confirmed Gmail-only use.
+Search indexing was reserved for a separate owner decision after production verification. On December 17, Jason approved the merge and public deployment of the six-page release with indexing off, and confirmed Gmail-only use.
 
 The name, creative baseline, homepage order, metadata, share cards, and both article texts are settled.
 
@@ -191,7 +191,7 @@ Pass includes the local and hosted markup comparison and [Schema.org Markup Vali
 
 1. Verify the authorized release on the public domain with indexing off. Record the exact revision and production checks in PR #19.
 2. Keep the accepted Astro risks under monitoring and track real-user performance when enough data is available.
-3. Use a separate owner-approved indexing change. Verify production headers, robots rules, canonicals and sitemap, then submit the sitemap and monitor.
+3. Use a separate owner-approved indexing change. Verify production headers, robots rules, canonicals and sitemap, without submitting to Google or Bing.
 
 ## Mandatory launch gates
 
@@ -208,7 +208,8 @@ Pass includes the local and hosted markup comparison and [Schema.org Markup Vali
 - [x] Confirm Magnolia's publication date and verify the ordinary six-page release build and fixture exclusions.
 - [x] Obtain explicit approval to merge and publish with indexing off.
 - [x] Confirm Gmail-only use and verify the configured no-mail DNS records.
-- Verify the deployed revision and production checklist in the [PR #19 release record](https://github.com/JLyve/personal-website/pull/19).
-- [ ] Obtain separate indexing approval, review the dedicated search change, and verify production search policy and sitemap before submission.
+- [x] Verified the deployed revision and production checklist in the [PR #19 release record](https://github.com/JLyve/personal-website/pull/19).
+- [x] Obtain separate indexing approval for the six apex pages.
+- [ ] Review the dedicated change, confirm the Production-only marker and verify live search policy, deployment aliases and sitemap. No submission is authorized.
 
 After launch, retain this roadmap as the historical record and transfer recurring checks to the existing project maintenance guidance.
