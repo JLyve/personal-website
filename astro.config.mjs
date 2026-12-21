@@ -18,6 +18,15 @@ const staticResponseHeaders = {
         "  Content-Security-Policy: base-uri 'self'; form-action 'none'; object-src 'none'",
       ];
       if (INDEX_THIS_BUILD) {
+        // Production files are also reachable through Pages deployment aliases.
+        headers.push(
+          '',
+          'https://personal-website-alg.pages.dev/*',
+          '  X-Robots-Tag: noindex',
+          '',
+          'https://:version.personal-website-alg.pages.dev/*',
+          '  X-Robots-Tag: noindex',
+        );
         eligiblePages = await sitemapPages(dir, SITE_URL);
       } else {
         headers.push('  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet');

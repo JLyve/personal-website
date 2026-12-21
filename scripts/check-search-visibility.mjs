@@ -27,7 +27,18 @@ if (INDEX_THIS_BUILD) {
   const dist = new URL('../dist/', import.meta.url);
   const index = 'sitemap-index.xml';
   assert.equal(robots, `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/${index}\n`);
-  assert.doesNotMatch(headers, /X-Robots-Tag/i);
+  // Check all robots directives with their actual scope, including global rules.
+  const robotsRules = [];
+  let scope;
+  for (const line of headers.split(/\r?\n/)) {
+    if (!line.trim() || line.trimStart().startsWith('#')) continue;
+    if (/^\S/.test(line)) scope = line;
+    if (/x-robots-tag/i.test(line)) robotsRules.push([scope, line.trim()]);
+  }
+  assert.deepEqual(robotsRules, [
+    ['https://personal-website-alg.pages.dev/*', 'X-Robots-Tag: noindex'],
+    ['https://:version.personal-website-alg.pages.dev/*', 'X-Robots-Tag: noindex'],
+  ], 'Only the two Pages host rules may set X-Robots-Tag');
   const locations = async file => {
     const xml = await readFile(new URL(file, dist), 'utf8');
     return Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g), match => match[1]);
