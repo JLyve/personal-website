@@ -160,7 +160,7 @@ The owner approved the following public-safe direction on November 17, 2026. Thi
 - Present professional work through relevant Notes, not through a separate portfolio or “case study” section.
 - Keep Reading and About as separate experiences.
 - Preserve the collection-first homepage direction.
-- Keep `SITE_INDEXING_ENABLED = false` until a separate launch approval.
+- Keep `SITE_INDEXING_ENABLED = false` until separate indexing approval.
 
 ### Notes collection implementation preview (approved November 30, 2026)
 
@@ -170,14 +170,14 @@ The preview removes Projects from navigation, content, and homepage loading. The
 
 Neutral Notes fixtures are shown only for the Cloudflare Pages review branch `preview/notes-collection`. Normal builds and the combined readiness preview exclude them. To reproduce the branch preview locally, run `CF_PAGES=1 CF_PAGES_BRANCH=preview/notes-collection npm run build`. The review handoff covers desktop and mobile layouts, empty, sparse and populated states, accessibility and interactions, font loading, redirects, and production fixture exclusion.
 
-The Magnolia reading design was visually accepted in separate draft [PR #15](https://github.com/JLyve/personal-website/pull/15). Draft PR #19 carries the editorially approved copy and approved metadata. Claims evidence and production authorization are tracked in the [launch roadmap](TECHNICAL_AUDIT_ROADMAP.md).
+The Magnolia reading design was visually accepted in separate draft [PR #15](https://github.com/JLyve/personal-website/pull/15). Merged PR #19 carries the editorially approved copy and approved metadata. Claims evidence and production authorization are tracked in the [launch roadmap](TECHNICAL_AUDIT_ROADMAP.md).
 
 ## Where the website files are stored
 
 | Location | What it contains |
 | --- | --- |
 | `src/pages/` | Home, About, Notes (technical `/blog/` routes), Reading, and the custom 404 page. |
-| `src/content/blog/` | Markdown for Notes, including the preview-status Magnolia Note. |
+| `src/content/blog/` | Markdown for Notes, including the published Magnolia Note. |
 | `src/content/reading/` | The normal Reading collection, including the approved launch essay. |
 | `src/fixtures/notesReview.ts` | Neutral sample entries for the Notes collection review branch. |
 | `src/components/` | Reusable pieces such as navigation, cards, the hero area, and the animated background. |
@@ -196,7 +196,7 @@ For approved content, keep one Markdown file per source in `src/content/reading/
 - `status` is `draft`, `published`, or `preview`. Put real entries in `src/content/reading/`. The ordinary build generates pages for published entries. Use `preview` for entries approved only for the designated review builds. Keep private drafts outside GitHub and fictional examples in `src/fixtures/reading/`.
 - `sourceType` is `Book`, `Article`, `Essay`, `Research paper`, or `Other`. Add the source `title`, optional `sourceAuthor` for a confirmed individual author or `sourceCredit` for another attribution, and an HTTPS or HTTP `sourceUrl`.
 - `readingStatus` is `exploring` or `completed`. The collection labels work in progress. `dateAdded` temporarily sorts entries newest first, then by slug for ties. It records entry to the collection or preview. A publication date requires separate editorial approval.
-- `introduction` and `reflection` are concise plain text. An empty Markdown body makes a standalone entry. Add a body to create a full page. Optional `commentary.title`, `commentary.subtitle`, and `commentary.author` identify a separately titled essay. The full essay uses its supplied opening.
+- `introduction` and `reflection` are concise plain text. An empty Markdown body produces a collection entry without its own URL. Add a body to create a full page. Optional `commentary.title`, `commentary.subtitle`, and `commentary.author` identify a separately titled essay. The full essay uses its supplied opening.
 - Reading is text-only by default. For an approved, rights-cleared image that gives readers meaningful value, optional `image.file` points to a repository-local image beside the Markdown. Use descriptive `image.alt` for informative images and empty alt text for decorative images. Astro generates responsive WebP widths for the static Cloudflare deployment. Keep Reading fixtures and their original placeholder cover out of `public/`.
 
 The separate fictional collection loads `src/fixtures/reading/` only when Pages sets `CF_PAGES=1` and `CF_PAGES_BRANCH=preview/reading-journal`. The review-only routes use the same guard. The ordinary and readiness builds use the real Reading collection. The Reading comparison build keeps real entries in the primary collection and uses dedicated views for examples and their sample source sheet. Keep `SITE_INDEXING_ENABLED = false`.
@@ -304,13 +304,13 @@ The site is a static Astro build, so it does not need a Cloudflare server adapte
 
 Jason uses Gmail exclusively. The site contact stays on Gmail. The independently verified MX and SPF records declare that the apex doesn't receive or send mail. The DMARC policy requests rejection for failed authentication at the apex and its subdomains. [DNS verification](TECHNICAL_AUDIT_ROADMAP.md#email-spoofing-protection)
 
-The website's public address is `https://jasonlyvers.com`. It serves the site at the root. The release candidate defaults to this address for canonical URLs and structured data. Cloudflare's `SITE_URL` setting supplies the same value. The sitemap will use the canonical address after indexing is approved.
+The website's public address is `https://jasonlyvers.com`. It serves the site at the root. The release defaults to this address for canonical URLs and structured data. Cloudflare's `SITE_URL` setting supplies the same value. The sitemap will use the canonical address after indexing is approved.
 
 The six launch pages use the page titles, descriptions, and share cards approved from the December 9 release review packet (`68cce77`). The metadata is defined in `src/utils/pageMetadata.ts`. The 1200 × 630 PNG cards in `public/social/` use the reviewed espresso-and-gold artwork and each page’s approved share title. Cloudflare previews use their own deployment URL for share images so those files can be reviewed before release. Canonical URLs continue to use the configured site address.
 
 The launch pages retain semantic HTML and use `WebSite` on Home, `ProfilePage` on About, `CollectionPage` on Notes and Reading, and `BlogPosting` or `Article` on the article pages. Jason Lyvers uses one person ID based on the canonical About URL. His `sameAs` matches both visible LinkedIn links on About. The Reading essay credits the source book’s author separately. Include only accurate properties supported by the visible page or approved metadata. Validate the rendered JSON-LD from the build while the search lock is on.
 
-### Pre-launch search lock
+### Search lock after publication
 
 Production and preview pages remain intentionally search-blocked pending separate indexing approval. The URLs are directly reachable. `SITE_INDEXING_ENABLED` in `site.config.mjs` controls search visibility and must remain `false` until the owner explicitly approves search indexing.
 
@@ -321,7 +321,17 @@ While the switch is off:
 - `robots.txt` blocks all crawlers; and
 - the production build does not publish a sitemap.
 
-Turning the switch on is a launch action, not ordinary development. It requires an explicit owner-approved pull request, a successful `npm run check:search`, and a production verification after merging.
+PR #19 is live. Jason selected Home, About, Notes, Reading and both published articles for future discovery. This is the initial baseline. Astro builds the sitemap from generated self-canonical pages and excludes noindex pages and redirects. New published Notes and Reading entries join automatically. The release check requires the six launch pages and computes additional article routes from published Markdown and MDX in the two normal collections. Ordinary and combined CI exclude draft and preview entries. The dedicated Reading comparison still supports preview entries.
+
+For each newly approved article, supply unique route metadata in `src/utils/pageMetadata.ts` and a distinct approved share graphic in `public/social/`. Full Reading essays need a body and commentary for Article structured data. A collection-only Reading entry needs neither a route nor a share card. Review the actual copy, metadata and artwork before publishing. CI checks the output and asset paths but cannot verify editorial approval or artwork.
+
+For an approved standalone page outside those collections, add the Astro page, metadata, share card and appropriate structured data, then register its route and expected schema type in the release check’s static route map. No separate sitemap list is needed.
+
+Only a separate owner-approved indexing PR may change the switch. Before that change, verify Pages reserves `main` for production, supplies `CF_PAGES=1` and the correct `CF_PAGES_BRANCH`, and uses `SITE_URL=https://jasonlyvers.com`. The design also requires `SEARCH_ENVIRONMENT=production` scoped exclusively to Production and absent from Preview. Missing or unexpected values keep indexing locked. Never override the platform branch or reuse production output for previews.
+
+Run `npm run build` and `npm run check:search` with the same environment. Locked builds retain the single blanket header. In an eligible build, [Cloudflare hostname rules](https://developers.cloudflare.com/pages/configuration/headers/#prevent-your-pagesdev-urls-showing-in-search-results) in `_headers` send `X-Robots-Tag: noindex` on static responses from `personal-website-alg.pages.dev` and its branch and deployment subdomains. The apex receives no blanket robots header. These rules do not change redirects or restrict access.
+
+Before cutover, confirm the Production-only marker in the Pages dashboard and check a fresh preview remains blocked. Once a new production deployment is separately approved, test its own hash hostname on `/` and `/about/` for HTTP noindex, compare the apex responses and confirm the existing bare Pages and www redirects. An older deployment or a locked preview cannot establish that the new rules work. After an approved cutover, verify HTTP headers, robots, canonicals and sitemap on the public domain before any submission.
 
 The [Technical Audit and Launch-Readiness Roadmap](TECHNICAL_AUDIT_ROADMAP.md) records completed checks, current findings, and mandatory launch gates. The comprehensive review resumed on December 15 after creative and editorial approval. Finish and verify the mandatory gates before enabling search indexing.
 

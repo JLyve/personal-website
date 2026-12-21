@@ -1,7 +1,9 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITE_INDEXING_ENABLED } from '../site.config.mjs';
+import assert from 'node:assert/strict';
+import { sitemapPages } from './sitemap-pages.mjs';
+import { INDEX_THIS_BUILD, SITE_URL } from '../site.config.mjs';
 
 const distDirectory = fileURLToPath(new URL('../dist/', import.meta.url));
 
@@ -21,10 +23,32 @@ const headers = await readFile(join(distDirectory, '_headers'), 'utf8');
 const outputFiles = await readdir(distDirectory);
 const sitemapFiles = outputFiles.filter((file) => file.startsWith('sitemap'));
 
-if (SITE_INDEXING_ENABLED) {
-  if (!robots.includes('Allow: /') || sitemapFiles.length === 0 || headers.includes('X-Robots-Tag')) {
-    throw new Error('Launch search visibility is not configured consistently.');
+if (INDEX_THIS_BUILD) {
+  const dist = new URL('../dist/', import.meta.url);
+  const index = 'sitemap-index.xml';
+  assert.equal(robots, `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/${index}\n`);
+  // Check all robots directives with their actual scope, including global rules.
+  const robotsRules = [];
+  let scope;
+  for (const line of headers.split(/\r?\n/)) {
+    if (!line.trim() || line.trimStart().startsWith('#')) continue;
+    if (/^\S/.test(line)) scope = line;
+    if (/x-robots-tag/i.test(line)) robotsRules.push([scope, line.trim()]);
   }
+  assert.deepEqual(robotsRules, [
+    ['https://personal-website-alg.pages.dev/*', 'X-Robots-Tag: noindex'],
+    ['https://:version.personal-website-alg.pages.dev/*', 'X-Robots-Tag: noindex'],
+  ], 'Only the two Pages host rules may set X-Robots-Tag');
+  const locations = async file => {
+    const xml = await readFile(new URL(file, dist), 'utf8');
+    return Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g), match => match[1]);
+  };
+  const chunks = sitemapFiles.filter(file => file !== index);
+  assert.deepEqual((await locations(index)).sort(), chunks.map(file => `${SITE_URL}/${file}`).sort());
+  const expected = await sitemapPages(dist, SITE_URL);
+  assert.ok(expected.has(SITE_URL + '/'), 'Missing indexable homepage');
+  assert.deepEqual((await Promise.all(chunks.map(locations))).flat().sort(), [...expected].sort());
+  assert.match(await readFile(new URL('404.html', dist), 'utf8'), /name="robots" content="noindex/);
 } else {
   for (const file of htmlFiles) {
     const html = await readFile(file, 'utf8');
@@ -46,4 +70,4 @@ if (SITE_INDEXING_ENABLED) {
   }
 }
 
-console.log(`Search visibility check passed (${SITE_INDEXING_ENABLED ? 'launch' : 'pre-launch'} mode).`);
+console.log(`Search visibility check passed (${INDEX_THIS_BUILD ? 'indexable' : 'locked'} mode).`);
