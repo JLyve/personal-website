@@ -177,7 +177,7 @@ The Magnolia reading design was visually accepted in separate draft [PR #15](htt
 | Location | What it contains |
 | --- | --- |
 | `src/pages/` | Home, About, Notes (technical `/blog/` routes), Reading, and the custom 404 page. |
-| `src/content/blog/` | Markdown for Notes, including the preview-status Magnolia Note. |
+| `src/content/blog/` | Markdown for Notes, including the published Magnolia Note. |
 | `src/content/reading/` | The normal Reading collection, including the approved launch essay. |
 | `src/fixtures/notesReview.ts` | Neutral sample entries for the Notes collection review branch. |
 | `src/components/` | Reusable pieces such as navigation, cards, the hero area, and the animated background. |
@@ -196,7 +196,7 @@ For approved content, keep one Markdown file per source in `src/content/reading/
 - `status` is `draft`, `published`, or `preview`. Put real entries in `src/content/reading/`. The ordinary build generates pages for published entries. Use `preview` for entries approved only for the designated review builds. Keep private drafts outside GitHub and fictional examples in `src/fixtures/reading/`.
 - `sourceType` is `Book`, `Article`, `Essay`, `Research paper`, or `Other`. Add the source `title`, optional `sourceAuthor` for a confirmed individual author or `sourceCredit` for another attribution, and an HTTPS or HTTP `sourceUrl`.
 - `readingStatus` is `exploring` or `completed`. The collection labels work in progress. `dateAdded` temporarily sorts entries newest first, then by slug for ties. It records entry to the collection or preview. A publication date requires separate editorial approval.
-- `introduction` and `reflection` are concise plain text. An empty Markdown body makes a standalone entry. Add a body to create a full page. Optional `commentary.title`, `commentary.subtitle`, and `commentary.author` identify a separately titled essay. The full essay uses its supplied opening.
+- `introduction` and `reflection` are concise plain text. An empty Markdown body produces a collection entry without its own URL. Add a body to create a full page. Optional `commentary.title`, `commentary.subtitle`, and `commentary.author` identify a separately titled essay. The full essay uses its supplied opening.
 - Reading is text-only by default. For an approved, rights-cleared image that gives readers meaningful value, optional `image.file` points to a repository-local image beside the Markdown. Use descriptive `image.alt` for informative images and empty alt text for decorative images. Astro generates responsive WebP widths for the static Cloudflare deployment. Keep Reading fixtures and their original placeholder cover out of `public/`.
 
 The separate fictional collection loads `src/fixtures/reading/` only when Pages sets `CF_PAGES=1` and `CF_PAGES_BRANCH=preview/reading-journal`. The review-only routes use the same guard. The ordinary and readiness builds use the real Reading collection. The Reading comparison build keeps real entries in the primary collection and uses dedicated views for examples and their sample source sheet. Keep `SITE_INDEXING_ENABLED = false`.
@@ -321,7 +321,11 @@ While the switch is off:
 - `robots.txt` blocks all crawlers; and
 - the production build does not publish a sitemap.
 
-PR #19 is live. Jason selected Home, About, Notes, Reading and both published articles for future discovery. This is the initial baseline. Astro builds the sitemap from generated self-canonical pages and excludes noindex pages and redirects. New published Notes and Reading entries join automatically. The release check separately pins the reviewed page inventory.
+PR #19 is live. Jason selected Home, About, Notes, Reading and both published articles for future discovery. This is the initial baseline. Astro builds the sitemap from generated self-canonical pages and excludes noindex pages and redirects. New published Notes and Reading entries join automatically. The release check requires the six launch pages and computes additional article routes from published Markdown and MDX in the two normal collections. Ordinary and combined CI exclude draft and preview entries. The dedicated Reading comparison still supports preview entries.
+
+For each newly approved article, supply unique route metadata in `src/utils/pageMetadata.ts` and a distinct approved share graphic in `public/social/`. Full Reading essays need a body and commentary for Article structured data. A collection-only Reading entry needs neither a route nor a share card. Review the actual copy, metadata and artwork before publishing. CI checks the output and asset paths but cannot verify editorial approval or artwork.
+
+For an approved standalone page outside those collections, add the Astro page, metadata, share card and appropriate structured data, then register its route and expected schema type in the release check’s static route map. No separate sitemap list is needed.
 
 Only a separate owner-approved indexing PR may change the switch. Before that change, verify Pages reserves `main` for production, supplies `CF_PAGES=1` and the correct `CF_PAGES_BRANCH`, and uses `SITE_URL=https://jasonlyvers.com`. The design also requires `SEARCH_ENVIRONMENT=production` scoped exclusively to Production and absent from Preview. Missing or unexpected values keep indexing locked. Never override the platform branch or reuse production output for previews.
 

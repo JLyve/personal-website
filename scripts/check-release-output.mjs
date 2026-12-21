@@ -1,3 +1,5 @@
+import { parseFrontmatter } from 'astro/markdown';
+import { slug } from 'github-slugger';
 import { tags } from './static-tags.mjs';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
@@ -22,8 +24,24 @@ const routes = new Map([
   ['/reading/', 'CollectionPage'],
 ]);
 if (mode !== 'held') {
-  routes.set(essay, 'Article');
-  routes.set(magnolia, 'BlogPosting');
+  // Derive the exact inventory from editorial sources, never from emitted HTML.
+  for (const [collection, type] of [['blog', 'BlogPosting'], ['reading', 'Article']]) {
+    const root = resolve('src/content', collection);
+    for (const file of await readdir(root, { recursive: true })) {
+      if (!/\.mdx?$/.test(file)) continue;
+      const { frontmatter, content } = parseFrontmatter(await readFile(resolve(root, file), 'utf8'));
+      if (frontmatter.status !== 'published') continue;
+      if (collection === 'reading' && !content.trim()) continue; // hasReadingPage
+
+      // Match Astro's glob loader, including explicit slugs and nested index files.
+      const segments = file.replace(/\.mdx?$/, '').split(/[\\/]/);
+      const id = frontmatter.slug || segments.map(part => slug(part)).join('/').replace(/\/index$/, '');
+      const route = `/${collection}/${id}/`;
+      assert.ok(!routes.has(route), 'Duplicate publication route: ' + route);
+      routes.set(route, type);
+    }
+  }
+  assert.ok(routes.has(essay) && routes.has(magnolia), 'Both launch articles must remain published.');
 }
 
 const output = await readdir(dist, { recursive: true, withFileTypes: true });

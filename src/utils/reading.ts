@@ -1,6 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { readingReviewEnabled } from './readingReview';
-import { readinessPreviewEnabled } from './readinessPreview';
 
 export type ReadingEntry = CollectionEntry<'reading'> | CollectionEntry<'readingExamples'>;
 
@@ -9,7 +8,7 @@ const newestFirst = (a: ReadingEntry, b: ReadingEntry) =>
 
 export async function getReadingEntries() {
   const entries = await getCollection('reading', ({ data }) =>
-    data.status === 'published' || ((readingReviewEnabled || readinessPreviewEnabled) && data.status === 'preview')
+    data.status === 'published' || (readingReviewEnabled && data.status === 'preview')
   );
   return entries.sort(newestFirst);
 }
