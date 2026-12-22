@@ -12,7 +12,7 @@ The website is based on the Darkness Astro theme and is live as **Not Entirely U
 
 **Hosting:** Cloudflare Pages
 
-PR #19 published the six-page release. Jason approved search discovery for those six pages on the production apex only. Verify deployment separately. Google and Bing submissions are outside this approval.
+PR #19 published the six-page release on December 17, 2026. PR #22 enabled and verified search discovery on the production apex only on December 21. Google Search Console and Bing Webmaster Tools ownership and sitemap submissions were separately approved and completed December 22; processing and actual indexing remain unconfirmed. Keep previews locked.
 
 ## Maintained sources
 
