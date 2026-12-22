@@ -312,7 +312,7 @@ The launch pages retain semantic HTML and use `WebSite` on Home, `ProfilePage` o
 
 ### Production-only search visibility
 
-Jason approved indexing for the six live pages on `https://jasonlyvers.com` only. The switch records approval. The effective policy is `INDEX_THIS_BUILD` in `site.config.mjs`.
+Jason approved indexing for the six live pages on `https://jasonlyvers.com` only on December 21, 2026. [PR #22](https://github.com/JLyve/personal-website/pull/22) merged at `890fc292` and the deployed production policy was verified. The switch records approval. The effective policy is `INDEX_THIS_BUILD` in `site.config.mjs`.
 
 Whenever any guard fails, including on previews:
 
@@ -331,11 +331,17 @@ Only a separate owner-approved indexing PR may change the switch. Before merging
 
 Run `npm run build` and `npm run check:search` with the same environment. Locked builds retain the single blanket header. In an eligible build, [Cloudflare hostname rules](https://developers.cloudflare.com/pages/configuration/headers/#prevent-your-pagesdev-urls-showing-in-search-results) in `_headers` send `X-Robots-Tag: noindex` on static responses from `personal-website-alg.pages.dev` and its branch and deployment subdomains. The apex receives no blanket robots header. These rules do not change redirects or restrict access.
 
-Before cutover, confirm the Production-only marker in the Pages dashboard and check a fresh preview remains blocked. Once a new production deployment is separately approved, test its own hash hostname on `/` and `/about/` for HTTP noindex, compare the apex responses and confirm the existing bare Pages and www redirects. An older deployment or a locked preview cannot establish that the new rules work. A production alias can serve the same indexable HTML, permissive robots file and apex-only sitemap as the apex. Its HTTP noindex rule does not restrict access. Check all six apex responses, canonicals, robots and sitemap contents. Do not submit to Google or Bing.
+Before cutover, confirm the Production-only marker in the Pages dashboard and check a fresh preview remains blocked. Once a new production deployment is separately approved, test its own hash hostname on `/` and `/about/` for HTTP noindex, compare the apex responses and confirm the existing bare Pages and www redirects. An older deployment or a locked preview cannot establish that the new rules work. A production alias can serve the same indexable HTML, permissive robots file and apex-only sitemap as the apex. Its HTTP noindex rule does not restrict access. Check the approved apex responses, canonicals, robots and sitemap contents. Submit to search engines only under separate owner authorization.
 
 If verification fails, roll back to the approved locked [PR #21 deployment](https://413280bd.personal-website-alg.pages.dev/) at `4666c75` under release authority. Restore the false switch through a reviewed revert before further production builds. Recheck blanket HTML and HTTP noindex, crawl blocking and absent sitemaps. Changing a build variable alone cannot replace deployed files.
 
-The [Technical Audit and Launch-Readiness Roadmap](TECHNICAL_AUDIT_ROADMAP.md) records completed checks, current findings, and mandatory launch gates. The comprehensive review resumed on December 15 after creative and editorial approval. Finish and verify the mandatory gates before enabling search indexing.
+The [Technical Audit and Launch-Readiness Roadmap](TECHNICAL_AUDIT_ROADMAP.md) records the completed initial launch gates and current post-launch checks. Verify equivalent release safeguards for future changes.
+
+### Post-launch discovery and measurement
+
+On December 22, 2026, the owner approved allowing legitimate search, AI search, AI agents and model-training crawlers, while preserving preview protection and existing security safeguards. Google Search Console and Bing Webmaster Tools ownership was verified independently and the canonical [sitemap index](https://jasonlyvers.com/sitemap-index.xml) submitted once to each. Engine processing and actual indexing are separate from technical eligibility and remain unconfirmed at this checkpoint. Future approved articles are included automatically; do not submit a separate sitemap per article.
+
+Use existing Cloudflare Web Analytics for estimated audience activity, filtered to the apex hostname and excluding identified bots. Do not interpret infrastructure request totals or crawler counts as human audience. Use search-engine reports for discovery and relevant queries. Interpret small samples cautiously; preserve existing privacy and security controls and obtain separate approval for new services.
 
 Cloudflare Pages is connected to the GitHub repository, and the first production deployment is live.
 
@@ -353,7 +359,7 @@ GitHub's `main` branch is the approved source for the public website. Pull-reque
 
 Jason connected `jasonlyvers.com` to Cloudflare Pages and SSL is active. The primary host serves HTTPS. Cloudflare redirects `www.jasonlyvers.com` and the original production hostname `personal-website-alg.pages.dev` to the primary host with a permanent redirect. Both preserve paths and query strings. Limit the Pages hostname rule to the production hostname so branch previews and deployment-specific hosts remain reachable. [Cloudflare custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/) · [Cloudflare Pages redirects](https://developers.cloudflare.com/pages/how-to/redirect-to-custom-domain/)
 
-The existing production deployment can serve the earlier Pages canonical until the approved release is built. After release, verify the exact deployed revision, six canonical pages, article schema, share graphics, redirects, and search lock on `https://jasonlyvers.com`.
+The production release and canonical apex were verified through PRs #19 and #22. For subsequent deployments, verify the exact deployed revision, eligible canonical pages, article schema, share graphics, redirects, and effective production-only search policy on `https://jasonlyvers.com`.
 
 ## How to request future changes
 
