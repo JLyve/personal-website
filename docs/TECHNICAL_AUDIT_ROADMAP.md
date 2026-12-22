@@ -1,6 +1,6 @@
 # Technical Audit and Launch-Readiness Roadmap
 
-Status: six-page release approved for December 17, 2026. Created November 5, 2026. Updated for the production indexing review.
+Status: six-page release live; initial launch gates complete; production-only indexing enabled and verified December 21, 2026. Created November 5, 2026. Updated December 22, 2026.
 
 This document is the durable record of the website's technical audit: why it began, what has been completed, what remains, and when the deferred work must resume. It prevents the launch-readiness work from being lost while naming, design, and content continue.
 
@@ -20,7 +20,7 @@ The goal is a technically sound, maintainable personal website, not a perfect au
 
 ## Current status
 
-Jason completed creative review of Home, About, Notes, and Reading and editorially approved both launch articles on December 15, 2026. On December 17, 2026, he reported that all five final physical iPhone checks passed and explicitly approved merging PR #19 and publishing its six pages to `jasonlyvers.com` once the pre-publication checks passed. The ordinary build uses the approved homepage order and December 17, 2026 as Magnolia's publication date. PR #21 deployed the locked safeguards at `4666c75`. Jason subsequently approved indexing the six pages on the production apex only. The dedicated change still requires review and live verification.
+Jason completed creative review of Home, About, Notes, and Reading and editorially approved both launch articles on December 15, 2026. On December 17, 2026, he reported that all five final physical iPhone checks passed and explicitly approved merging PR #19 and publishing its six pages to `jasonlyvers.com` once the pre-publication checks passed. The ordinary build uses the approved homepage order and December 17, 2026 as Magnolia's publication date. PR #21 deployed the locked safeguards at `4666c75`. Jason subsequently approved indexing the six pages on the production apex only. [PR #22](https://github.com/JLyve/personal-website/pull/22) merged at `890fc2925faac84a0bdcfd03bb8d857c3abb0dba`; the production deployment and indexing policy were verified on December 21. All six approved apex pages returned 200 with self-canonicals and index/follow, robots.txt permits crawling, and the sitemap lists exactly the six canonical URLs. The deployment alias sends HTTP noindex and the branch preview remains fully locked. The owner then separately authorized Google and Bing verification and sitemap submissions; both ownership checks and submissions completed December 22. Search-engine processing and actual indexing remain unconfirmed. See the Project Guide for ongoing discovery and measurement policy.
 
 The audit inspected [draft PR #19 at `f7122de`](https://github.com/JLyve/personal-website/commit/f7122dea10f8318111e05cb86e5330bade56c719) and its [matching Cloudflare deployment](https://5f70c03e.personal-website-alg.pages.dev/). Earlier Reading, About, article, and routing work was used as a baseline. The December 15 update records the technical audit and reconciles the approved scope in the [Creative Brief](CREATIVE_BRIEF.md), [Editorial Guide](EDITORIAL_GUIDE.md), and [Project Guide](PROJECT_GUIDE.md).
 
@@ -187,11 +187,11 @@ Pass includes the local and hosted markup comparison and [Schema.org Markup Vali
 - LinkedIn blocked the automated request. The visible and structured URLs match the owner-provided address. The publisher's product page confirmed title and author through retrieved search evidence. A live request from the audit shell timed out. The three Magnolia destinations and theme attribution returned HTTP 200.
 - Automated contrast tests were inconclusive on some gradient-backed Home text. Targeted color checks and the prior Reading and About checks are evidence toward the manual visual review.
 
-### Prioritized implementation plan
+### Prioritized post-launch plan
 
-1. Verify the authorized release on the public domain with indexing off. Record the exact revision and production checks in PR #19.
-2. Keep the accepted Astro risks under monitoring and track real-user performance when enough data is available.
-3. Use a separate owner-approved indexing change. Verify production headers, robots rules, canonicals and sitemap, without submitting to Google or Bing.
+1. Confirm Google and Bing sitemap processing; distinguish discovered URLs from indexed pages. Investigate persistent errors before changing the sitemap or resubmitting.
+2. Keep the accepted build-time advisories under monitoring and track real-user performance when enough data is available.
+3. Preserve the production-only search guards, approved publication workflow, and automated sitemap/release checks as the site grows. Use the existing analytics and search reports; avoid measuring raw request counts as readership.
 
 ## Mandatory launch gates
 
@@ -210,6 +210,6 @@ Pass includes the local and hosted markup comparison and [Schema.org Markup Vali
 - [x] Confirm Gmail-only use and verify the configured no-mail DNS records.
 - [x] Verified the deployed revision and production checklist in the [PR #19 release record](https://github.com/JLyve/personal-website/pull/19).
 - [x] Obtain separate indexing approval for the six apex pages.
-- [ ] Review the dedicated change, confirm the Production-only marker and verify live search policy, deployment aliases and sitemap. No submission is authorized.
+- [x] Review the dedicated change, confirm the Production-only marker and verify live search policy, deployment aliases and sitemap ([PR #22 production verification](https://github.com/JLyve/personal-website/pull/22)). Google and Bing submission was separately authorized and completed December 22; follow-up processing remains pending.
 
-After launch, retain this roadmap as the historical record and transfer recurring checks to the existing project maintenance guidance.
+Retain the audit sections above as historical evidence of the locked launch candidate. Use the current post-launch plan and existing Project Guide for ongoing maintenance.
