@@ -1,6 +1,6 @@
 # Personal Website -- Creative & Strategy Brief
 
-Status: permanent website name and launch creative review approved. Both article texts have editorial approval. Draft PR #19 remains in technical review. Updated 2026-12-15.
+Status: permanent name, launch creative direction and both article texts approved and published through PR #19 on December 17, 2026. Production-only indexing verified through PR #22 on December 21. Earlier dated preview directions below are historical. Updated 2026-12-22.
 
 ## Launch creative review (approved 2026-12-15)
 
@@ -176,7 +176,7 @@ Keep the feature order and use this excerpt only on the homepage card for **You 
 
 ## Homepage design direction for the first Codex preview (agreed 2026-10-30)
 
-The dated subsections below preserve the review instructions and approval boundaries that applied while PR #13 was being developed. Statements that the current PR #13 result was not approved for merge or production were superseded by the production starting-baseline approval on 2026-11-17. The restrictions on example content, search indexing, private material, and separate future decisions remain active. References below to a provisional name or selected name direction describe earlier previews. The December 14 permanent-name decision supersedes them.
+The dated subsections below preserve the review instructions and approval boundaries that applied while PR #13 was being developed. Statements that the current PR #13 result was not approved for merge or production were superseded by the production starting-baseline approval on 2026-11-17. The restrictions on example content, private material, preview indexing, and separate future decisions remain active. The December 21 production-only discovery approval supersedes the earlier global search lock. References below to a provisional name or selected name direction describe earlier previews. The December 14 permanent-name decision supersedes them.
 
 References below to Projects, the Projects route, and “Explore selected projects” are preserved as PR #13 history. See the November 30 Notes preview above for the current review scope.
 
@@ -385,7 +385,7 @@ Astro's static pages should be crawlable and fast. Verify unique titles/descript
 
 ## Open decisions (do not guess)
 
-Future logo, portrait, motion, taxonomy, and content ideas remain optional. The current launch creative decisions are complete. The [launch roadmap](TECHNICAL_AUDIT_ROADMAP.md#decisions-requiring-owner-approval) tracks the separate publication, domain setup, merge, and indexing decisions and any launch evidence still needed.
+Future logo, portrait, motion, taxonomy, and content ideas remain optional. The current launch creative decisions are complete. The [technical roadmap](TECHNICAL_AUDIT_ROADMAP.md#current-status) records completed launch and indexing decisions and current post-launch checks.
 
 ## Links
 
