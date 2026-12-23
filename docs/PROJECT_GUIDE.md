@@ -280,7 +280,7 @@ Jason has retired routine uploaded Project copies of GitHub documents. Do not cr
 
 At the beginning of substantial work, fetch and read the latest relevant GitHub documents. Consult the relevant Notion records only when the task requires them and Jason has authorized access. If a required source is inaccessible, identify the gap and any verified public-safe handoff used; don't claim a direct comparison.
 
-After an approved merge, verify the actual merged result and production deployment separately. Report any remaining authorized Notion reconciliation without creating another synchronization system. ChatGPT updates private decision progress only when authorized, using accurate labels and GitHub references.
+After an approved merge, Codex verifies the merged result and production deployment separately and reports any pending Notion updates. ChatGPT handles Notion reconciliation only when authorized. It updates private decision progress using accurate labels and GitHub references and follows the [Idea Inbox workflow](EDITORIAL_GUIDE.md#idea-inbox) for articles verified live on the public site.
 
 ## How GitHub and Cloudflare Pages work together
 

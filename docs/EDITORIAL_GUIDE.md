@@ -2,7 +2,7 @@
 
 Status: agreed voice-first workflow and approved Notes editorial umbrella. Jason granted editorial approval to both launch articles on December 15, 2026. There is no automatic synchronization or publication.
 
-Updated 2026-11-30.
+Updated 2026-12-23.
 
 ## Editorial promise
 
@@ -91,6 +91,17 @@ The Idea Inbox is the source of truth for:
 - editorial progress.
 
 It is not the source of truth for approved website design, behavior, public copy, or implementation requirements.
+
+The same database has four filtered views. As an idea changes status, update the original Notion record in place to preserve its sources, drafts, and editorial history.
+
+| View | Status filter |
+| --- | --- |
+| Idea Inbox | Captured |
+| In Development | Exploring, Drafting, or Review |
+| Published Library | Published, sorted by **Published Date** (newest first) |
+| Parked Ideas | Parked |
+
+Verify that the article is live at its public URL before marking it **Published**. Once verified, and with Jason's authorization, ChatGPT updates the status, records the actual publication date in **Published Date**, and saves the public URL in **Live Article**.
 
 ### Living Creative Direction
 
