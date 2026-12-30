@@ -60,6 +60,7 @@ const structuredData = {
           <p class="post-description">{description}</p>
           <div class="post-meta">
             <span>By {author}</span>
+            {!pubDate && <span>Preview · Publication date pending review</span>}
             {pubDate && (
               <>
                 <span aria-hidden="true">·</span>
@@ -164,6 +165,7 @@ const structuredData = {
   }
 
   .post-content {
+    overflow-wrap: anywhere;
     padding-top: clamp(2.75rem, 6vw, 4rem);
     border-top: 1px solid rgba(205, 170, 112, 0.2);
   }

@@ -238,6 +238,12 @@ Normal builds use the Reading collection for the navigation link and use the app
 
 Both approved entries are published in their normal collections so the ordinary build produces the six launch pages. Magnolia uses the **December 17, 2026** release date in the note, Notes index, and existing structured data. The Reading essay retains age **49**, its collection-ordering date, and the existing essay template. Run `npm run build`, `npm run check:release -- release`, and `npm run check:search` for the ordinary release build. [Mandatory launch gates](TECHNICAL_AUDIT_ROADMAP.md#mandatory-launch-gates)
 
+### What Is Worth Cultivating? review
+
+The December 30 editorial handoff approves the article text for review. Only the `review/what-is-worth-cultivating` Pages branch includes this undated preview Note in Notes and at `/blog/what-is-worth-cultivating/`. Reproduce it locally with `CF_PAGES=1 CF_PAGES_BRANCH=review/what-is-worth-cultivating npm run build`. Check the search lock with the same environment. The proposed card builds from `src/assets/social/` only alongside the Note. Home stays curated as before.
+
+Review the Magnolia reading treatment, metadata and card with Jason. Before an approved release, confirm the actual publication date, set `status: published` and `pubDate`, move the approved card to `public/social/`, retire the temporary preview route and branch exception, and rerun release and search checks. Merge and publication require separate approval.
+
 ## How Codex makes and saves changes
 
 The owner can describe a change in ordinary language. For example:
