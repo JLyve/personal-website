@@ -238,6 +238,12 @@ Normal builds use the Reading collection for the navigation link and use the app
 
 Both approved entries are published in their normal collections so the ordinary build produces the six launch pages. Magnolia uses the **December 17, 2026** release date in the note, Notes index, and existing structured data. The Reading essay retains age **49**, its collection-ordering date, and the existing essay template. Run `npm run build`, `npm run check:release -- release`, and `npm run check:search` for the ordinary release build. [Mandatory launch gates](TECHNICAL_AUDIT_ROADMAP.md#mandatory-launch-gates)
 
+### What Is Worth Cultivating? release candidate
+
+On December 30, 2026, Jason approved the article, presentation, metadata and share card for [PR #26](https://github.com/JLyve/personal-website/pull/26). The candidate uses the regular published Note workflow, the approved card in `public/social/` and the shared `BlogPosting` template. The Note appears at `/blog/what-is-worth-cultivating/` and in Notes. The production sitemap includes it automatically when eligible. Homepage selections remain unchanged.
+
+The intended initial publication date is **December 30, 2026**. Confirm actual timing before merge. If the release moves, change `pubDate` to the actual initial date and repeat the release, search and preview checks. Do not add an update date for initial publication. The release candidate still requires explicit merge and publication approval. Verify the live deployment separately after an approved merge.
+
 ## How Codex makes and saves changes
 
 The owner can describe a change in ordinary language. For example:

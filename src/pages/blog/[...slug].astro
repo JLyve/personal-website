@@ -24,7 +24,7 @@ const { Content } = await render(entry);
   author={entry.data.author}
   format={entry.data.format}
   tags={entry.data.tags}
-  magnoliaPreview={entry.id === 'making-difficult-information-easier-to-use'}
+  magnoliaPreview={['making-difficult-information-easier-to-use', 'what-is-worth-cultivating'].includes(entry.id)}
 >
   <Content />
 </BlogPostLayout>

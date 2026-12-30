@@ -1,6 +1,6 @@
 # Technical Audit and Launch-Readiness Roadmap
 
-Status: six-page release live; initial launch gates complete; production-only indexing enabled and verified December 21, 2026. Created November 5, 2026. Updated December 22, 2026.
+Status: six-page release live; initial launch gates complete; production-only indexing enabled and verified December 21, 2026. Created November 5, 2026. Updated December 30, 2026.
 
 This document is the durable record of the website's technical audit: why it began, what has been completed, what remains, and when the deferred work must resume. It prevents the launch-readiness work from being lost while naming, design, and content continue.
 
@@ -179,7 +179,27 @@ Pass includes the local and hosted markup comparison and [Schema.org Markup Vali
 - **External resources.** Chrome and WebKit requested Google Fonts styles and fonts. The remaining site requests were same-origin. A broader test-only content policy allowed those fonts and the existing inline styles and scripts. All six routes and the 404 kept their sampled layouts, and the footer motion control and page navigation worked. The draft deploys the narrower policy without a report collector.
 - **Hosted verification.** The [combined Cloudflare preview](https://256176bd.personal-website-alg.pages.dev/) returned all six pages. The ordinary [upgrade preview](https://0284ec6e.personal-website-alg.pages.dev/) served all four index pages and returned the custom 404 for both held articles. On both previews the four security headers, HTML and HTTP `noindex`, both direct Projects 301s, custom 404, and absent sitemaps passed.
 - **Owner-accepted risk and safeguards.** Jason accepted the three moderate advisories in `css-what` for the current static site. A malicious SVG in a build could interrupt it or change the generated styles. Build only from reviewed repository SVGs and source markup. The current workflow uses local, reviewed inputs and produces static pages. Reassess the risk before adding external SVG ingestion, visitor uploads, or request-time SVG processing. [Parser advisory](https://github.com/advisories/GHSA-2xp8-p559-r942) · [Serializer advisory](https://github.com/advisories/GHSA-9j36-46c5-8qff) · [Selector output advisory](https://github.com/advisories/GHSA-4x64-245j-54h4)
-- **Monitoring and remediation.** Keep all three Dependabot alerts open. Astro **7.5.1** uses SVGO **4.1.0**, which requires `css-what ^7.0.0` and `css-select ^6.0.0`. The fixed release is `css-what 8.1.0`, outside those supported ranges. Recheck the advisories before release and when Dependabot reports a fix. Once Astro or SVGO supports the patched chain, update the lockfile in a focused PR. Rerun npm audit, the ordinary and combined builds, and the Cloudflare checks for SVG output, routes, and the search lock. Verify that the alerts close after the fixed dependencies reach the default branch. [Dependabot alerts](https://github.com/JLyve/personal-website/security/dependabot) · [SVGO package](https://www.npmjs.com/package/svgo/v/4.1.0)
+
+### December 30, 2026 dependency review
+
+Jason explicitly accepted the six additional `domutils` advisories **temporarily** for the current static build under the existing safeguards. This decision adds to the three previously accepted `css-what` advisories. It covers only the findings listed here and grants no publication approval. Keep all alerts open. No alerts were dismissed or suppressed, and [PR #26](https://github.com/JLyve/personal-website/pull/26) changes no dependencies.
+
+| Severity in npm audit | Advisory | Potential effect on the build |
+| --- | --- | --- |
+| High | [GHSA-42h4-gpjh-8xhf](https://github.com/advisories/GHSA-42h4-gpjh-8xhf) | Excessive CPU use in `removeSubsets` |
+| High | [GHSA-67qx-9g9r-35qr](https://github.com/advisories/GHSA-67qx-9g9r-35qr) | Excessive memory use in feed parsing |
+| Moderate | [GHSA-qx47-vpjg-465w](https://github.com/advisories/GHSA-qx47-vpjg-465w) | Slow element searches |
+| Moderate | [GHSA-f3vc-4w2g-4762](https://github.com/advisories/GHSA-f3vc-4w2g-4762) | Stack exhaustion during text extraction |
+| Moderate | [GHSA-5pwf-qwq7-cwxj](https://github.com/advisories/GHSA-5pwf-qwq7-cwxj) | Stack exhaustion during element lookup |
+| Moderate | [GHSA-pvqx-4ghw-x6gp](https://github.com/advisories/GHSA-pvqx-4ghw-x6gp) | Slow node comparisons |
+
+**Safeguards.** Continue building static pages from reviewed repository markup and SVGs only. No untrusted uploads, external SVG ingestion or request-time processing. Reassess before changing those inputs or the build model, or if new evidence changes exposure. The audit identifies installed code. It does not establish that every affected function runs during this build.
+
+**Dependabot reconciliation remains open.** The December 30 npm audit identified nine distinct advisories across `domutils` and `css-what`. Its summary counts six affected packages including parent dependencies (two high, four moderate). GitHub's default-branch notice reported five vulnerabilities (one high, four moderate). The [Dependabot alerts](https://github.com/JLyve/personal-website/security/dependabot) API returned HTTP 403 for this integration. The individual records could not be matched. Compare open GHSA IDs, affected versions and manifest paths against the same revision in an authorized view before drawing conclusions about the difference. Do not infer dismissal or resolution from the counts.
+
+**Monitoring and remediation.** The lockfile resolves Astro 7.5.1 → SVGO 4.1.0 → css-select 6.0.0 → domutils 3.2.2. The six findings affect versions through 4.0.2. The patched 4.1.x line is outside css-select 6's `^3.2.2` range. SVGO and css-select also require `css-what ^7.0.0`, excluding the fixed 8.1.0. As of December 30, SVGO 4.1.0 still requires `css-select ^6.0.0`. A newer css-select major alone does not resolve this chain.
+
+Keep Dependabot enabled and monitor supported upstream releases. Recheck at release and when a compatible fix becomes available. Avoid forced major overrides. Prepare a focused dependency PR when the supported ranges allow a fix. Repeat npm audit, ordinary and combined builds, release checks, SVG review and Cloudflare search checks. Verify resolution against the default branch before recording any finding as fixed.
 
 ### Verification limits
 

@@ -45,4 +45,11 @@ export const pageMetadata: Partial<Record<string, PageMetadata>> = {
     image: 'making-difficult-information-easier-to-use.png',
     type: 'article',
   },
+  '/blog/what-is-worth-cultivating/': {
+    title: 'What Is Worth Cultivating? | Jason Lyvers',
+    description: 'What happens to creativity, judgment, relationships, and personal growth when AI makes it easier to turn our ideas into tangible things?',
+    shareTitle: 'What Is Worth Cultivating?',
+    image: 'what-is-worth-cultivating.png',
+    type: 'article',
+  },
 };

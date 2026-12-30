@@ -199,6 +199,8 @@ The collection displays the annotation in a native disclosure that starts closed
 
 The separate Notes implementation preview uses explicitly labeled neutral fixtures outside the Markdown collection. The ordinary and combined readiness builds omit those fixtures. Jason approved public release of both articles through [PR #19](https://github.com/JLyve/personal-website/pull/19) on December 17, 2026. Both build from their normal collections. Magnolia uses the December 17, 2026 launch date. The Reading essay retains Jason's approved wording, including age 49. Its date added serves collection ordering.
 
+Jason approved **What Is Worth Cultivating?** as a Deep Note on December 30, 2026. Preserve the article and all five contextual links. Reciprocal links remain deferred. See the [release candidate](PROJECT_GUIDE.md#what-is-worth-cultivating-release-candidate) for date confirmation and publication approval.
+
 Draft material must not appear in generated production pages, the sitemap, site search, or feeds.
 
 Repository files and deployments are public. Private material belongs in Notion or another appropriate private tool until editorial approval.
@@ -213,6 +215,6 @@ Deferred choices include:
 - a possible content management system;
 - publishing automation;
 - versioned draft collaboration;
-- future topical taxonomy and content beyond the six approved launch pages.
+- future topical taxonomy and additional content without individual approval.
 
 Do not build these without approval.
