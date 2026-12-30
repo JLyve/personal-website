@@ -2,7 +2,7 @@
 
 Status: agreed voice-first workflow and approved Notes editorial umbrella. Jason granted editorial approval to both launch articles on December 15, 2026. There is no automatic synchronization or publication.
 
-Updated 2026-12-23.
+Updated 2026-12-30.
 
 ## Editorial promise
 
@@ -68,7 +68,11 @@ On December 16, 2026, Jason approved keeping the Reading collection and essays t
 ## Voice-first process
 
 1. **Speak and capture:** The author dictates in ChatGPT or Wispr Flow. Raw recordings and transcripts may contain private material. Preserve an accessible original text or source link separately.
-2. **Thinking session:** ChatGPT identifies promising insights, assumptions, useful questions, and interesting tangents. Have a genuine discussion before defaulting to an article draft.
+2. **Thinking session:** Act as a thinking partner. A simple idea or short Field Note may need only a conversation.
+   - Before a substantial interview, agree with the author on a question limit for the first round. Six questions can work well, but the subject may call for fewer or more.
+   - Ask one question at a time and let each answer guide the next. Challenge assumptions, explore counterarguments, point out contradictions, and preserve genuine uncertainty. Resist turning the first promising insight into a thesis. Follow useful tangents.
+   - At each agreed stopping point, pause for an **editorial checkpoint**. What central insights are emerging? What is distinctive about the author’s contribution? Which tensions and counterarguments remain unresolved? When working from sources, what have we covered and what have we missed? What might readers gain? Would further questions materially deepen the discussion?
+   - If a specific gap merits more exploration, propose a short, focused round and agree on its stopping point. The conversation can end without a Note. Once there’s enough material for a Note the author wants to pursue, end the interview and prepare the [five-question editorial brief](#five-question-editorial-brief) for Jason’s review and approval before drafting.
 3. **Save intentionally:** Create or propose an Idea Inbox entry only when the author explicitly asks to preserve an idea. Never imply that saving succeeded without connector confirmation.
 4. **Develop:** Agree on a provisional central insight, reader job, original contribution, weak points, evidence needs, and likely format. Label source interpretations and editorial additions.
 5. **Draft and review:** Organize the prose, protect the author's voice, check material facts, and assess reader value and search intent when warranted. The author approves the precise final copy.
