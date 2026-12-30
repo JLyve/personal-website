@@ -2,7 +2,6 @@
 import { render } from 'astro:content';
 import BlogPostLayout from '../../layouts/BlogPostLayout.astro';
 import { getVisibleNotes } from '../../utils/content';
-import { reviewNoteId } from '../../utils/notesReview';
 
 export async function getStaticPaths() {
   const blogEntries = await getVisibleNotes();
@@ -25,7 +24,7 @@ const { Content } = await render(entry);
   author={entry.data.author}
   format={entry.data.format}
   tags={entry.data.tags}
-  magnoliaPreview={entry.id === 'making-difficult-information-easier-to-use' || entry.id === reviewNoteId}
+  magnoliaPreview={['making-difficult-information-easier-to-use', 'what-is-worth-cultivating'].includes(entry.id)}
 >
   <Content />
 </BlogPostLayout>

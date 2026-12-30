@@ -1,6 +1,6 @@
 # Personal Website -- Creative & Strategy Brief
 
-Status: permanent name, launch creative direction and both article texts approved and published through PR #19 on December 17, 2026. Production-only indexing verified through PR #22 on December 21. Earlier dated preview directions below are historical. Updated 2026-12-22.
+Status: permanent name, launch creative direction and both article texts approved and published through PR #19 on December 17, 2026. Production-only indexing verified through PR #22 on December 21. Earlier dated preview directions below are historical. Updated 2026-12-30.
 
 ## Launch creative review (approved 2026-12-15)
 
@@ -372,6 +372,10 @@ Jason approved a revised reading preview in PR #15. Use antique gold (`#d6b477`)
 Jason’s latest feedback supersedes the earlier direction to ornament each section heading. Keep the nine H2s as antique-gold text alone, with their existing spacing and natural wrapping. For this comparison preview, keep the title’s small wandering four-point star. It stays outside the lettering and out of keyboard navigation and the screen-reader experience. The star is static for reduced-motion readers.
 
 The broader warm-light and sparse-sparkle atmosphere remains an unapproved future exploration. This treatment is for visual review of the Magnolia Note. Its use on other Notes and any production publication require separate decisions. [Jason’s feedback on PR #15](https://github.com/JLyve/personal-website/pull/15#issuecomment-7113122067)
+
+### What Is Worth Cultivating? (approved December 30, 2026)
+
+Jason approved the existing gold Newsreader headings, reading column and small title star for this text-only Deep Note in [PR #26](https://github.com/JLyve/personal-website/pull/26). Preserve the six plain section headings, reduced-motion behavior and the separate espresso-and-gold share card. This approval covers this Note only. Other Notes retain their current treatment, and the homepage selections stay unchanged.
 
 ## Editorial selection & measurement
 

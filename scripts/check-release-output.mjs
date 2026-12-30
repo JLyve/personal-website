@@ -17,6 +17,7 @@ const shareOrigin = mode === 'combined' && process.env.CF_PAGES_URL
 
 const essay = '/reading/you-can-always-come-home/';
 const magnolia = '/blog/making-difficult-information-easier-to-use/';
+const publishedNotes = new Map();
 const routes = new Map([
   ['/', 'WebSite'],
   ['/about/', 'ProfilePage'],
@@ -39,6 +40,7 @@ if (mode !== 'held') {
       const route = `/${collection}/${id}/`;
       assert.ok(!routes.has(route), 'Duplicate publication route: ' + route);
       routes.set(route, type);
+      if (collection === 'blog') publishedNotes.set(route, frontmatter);
     }
   }
   assert.ok(routes.has(essay) && routes.has(magnolia), 'Both launch articles must remain published.');
@@ -97,13 +99,21 @@ for (const [route, html] of routePages) {
   const structuredData = JSON.parse(structuredMarkup[0][1]);
   assert.equal(structuredData['@type'], routes.get(route));
   assert.equal(structuredData.url ?? structuredData.mainEntityOfPage, canonical);
-  if (route === essay || route === magnolia) {
+  const note = publishedNotes.get(route);
+  if (route === essay || route === magnolia || note?.author === 'Jason Lyvers') {
     assert.equal(structuredData.author['@id'], new URL('/about/#jason-lyvers', site).href);
   }
-  if (route === magnolia && mode === 'release') {
-    assert.ok(structuredData.datePublished, 'Magnolia needs a publication date.');
+  if (note) {
+    assert.equal(structuredData.headline, note.title);
+    assert.equal(structuredData.description, note.description);
+    assert.equal(structuredData.articleSection, note.format);
+    assert.deepEqual(structuredData.keywords, note.tags);
+    assert.equal(structuredData.datePublished, new Date(note.pubDate).toISOString());
+    if (!note.updatedDate) assert.ok(!('dateModified' in structuredData), 'Unexpected update date on ' + route);
     assert.ok(tags(html, 'time').some(({ datetime }) => datetime === structuredData.datePublished),
-      'Magnolia’s visible and structured publication dates must match.');
+      'Visible and structured publication dates must match on ' + route);
+    assert.ok(tags(routePages.get('/blog/'), 'a').some(({ href }) => href === route),
+      'Missing Note in the collection: ' + route);
   }
 }
 

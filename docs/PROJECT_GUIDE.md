@@ -238,11 +238,11 @@ Normal builds use the Reading collection for the navigation link and use the app
 
 Both approved entries are published in their normal collections so the ordinary build produces the six launch pages. Magnolia uses the **December 17, 2026** release date in the note, Notes index, and existing structured data. The Reading essay retains age **49**, its collection-ordering date, and the existing essay template. Run `npm run build`, `npm run check:release -- release`, and `npm run check:search` for the ordinary release build. [Mandatory launch gates](TECHNICAL_AUDIT_ROADMAP.md#mandatory-launch-gates)
 
-### What Is Worth Cultivating? review
+### What Is Worth Cultivating? release candidate
 
-The December 30 editorial handoff approves the article text for review. Only the `review/what-is-worth-cultivating` Pages branch includes this undated preview Note in Notes and at `/blog/what-is-worth-cultivating/`. Reproduce it locally with `CF_PAGES=1 CF_PAGES_BRANCH=review/what-is-worth-cultivating npm run build`. Check the search lock with the same environment. The proposed card builds from `src/assets/social/` only alongside the Note. Home stays curated as before.
+On December 30, 2026, Jason approved the article, presentation, metadata and share card for [PR #26](https://github.com/JLyve/personal-website/pull/26). The candidate uses the regular published Note workflow, the approved card in `public/social/` and the shared `BlogPosting` template. The Note appears at `/blog/what-is-worth-cultivating/` and in Notes. The production sitemap includes it automatically when eligible. Homepage selections remain unchanged.
 
-Review the Magnolia reading treatment, metadata and card with Jason. Before an approved release, confirm the actual publication date, set `status: published` and `pubDate`, move the approved card to `public/social/`, retire the temporary preview route and branch exception, and rerun release and search checks. Merge and publication require separate approval.
+The intended initial publication date is **December 30, 2026**. Confirm actual timing before merge. If the release moves, change `pubDate` to the actual initial date and repeat the release, search and preview checks. Do not add an update date for initial publication. The release candidate still requires explicit merge and publication approval. Verify the live deployment separately after an approved merge.
 
 ## How Codex makes and saves changes
 

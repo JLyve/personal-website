@@ -1,5 +1,6 @@
 ---
-status: preview
+status: published
+pubDate: 2026-12-30
 title: What Is Worth Cultivating?
 description: What happens to creativity, judgment, relationships, and personal growth when AI makes it easier to turn our ideas into tangible things?
 author: Jason Lyvers
