@@ -68,6 +68,26 @@ if (curatedCollection) {
     }));
 }
 
+const curatedLinks = new Set(collectionEntries.map(({ href }) => href));
+const recentEntries = [
+  ...notes.map(({ id, data }) => ({
+    kind: data.format,
+    title: data.title,
+    href: `${base}blog/${id}/`,
+    date: data.pubDate,
+  })),
+  ...reading.filter(({ data }) => data.status === 'published').map((entry) => ({
+    kind: 'Reading',
+    title: entry.data.commentary?.title ?? entry.data.title,
+    href: hasReadingPage(entry)
+      ? `${base}reading/${entry.id}/`
+      : `${base}reading/#entry-${entry.id}`,
+    date: entry.data.dateAdded,
+  })),
+].filter(({ href }) => !curatedLinks.has(href))
+  .sort((a, b) => b.date.valueOf() - a.date.valueOf() || a.href.localeCompare(b.href))
+  .slice(0, 3);
+
 const firstEntry = collectionEntries[0];
 if (firstEntry && !collectionEntries.some((entry) => entry.featured)) {
   collectionEntries[0] = { ...firstEntry, featured: true };
@@ -104,7 +124,7 @@ const supportingEntries = collectionEntries.filter((entry) => entry !== featured
             </div>
           )}
         </section>
-      ) : (
+      ) : recentEntries.length === 0 && (
         <section class="quiet-empty" aria-labelledby="empty-title">
           <div class="empty-sigil" aria-hidden="true">
             <span class="sigil-circle"></span>
@@ -128,6 +148,17 @@ const supportingEntries = collectionEntries.filter((entry) => entry !== featured
         </div>
       </section>
     )}
+
+    {recentEntries.length > 0 && (
+      <section class="recent section-shell" aria-labelledby="recent-title">
+        <h2 id="recent-title">Recently added</h2>
+        <ul>
+          {recentEntries.map(({ kind, title, href }) => (
+            <li><a href={href}><span class="section-kicker">{kind}</span>{title}</a></li>
+          ))}
+        </ul>
+      </section>
+    )}
   </main>
 </BaseLayout>
 
@@ -135,8 +166,8 @@ const supportingEntries = collectionEntries.filter((entry) => entry !== featured
   .collection-home { color: var(--color-text); }
   .section-shell { width: min(100% - 2rem, 1120px); margin-inline: auto; }
 
+  .collection-home { --opening-gap: clamp(3.5rem, 8vw, 7rem); }
   .opening {
-    --opening-gap: clamp(3.5rem, 8vw, 7rem);
     padding: clamp(8.5rem, 14vh, 10rem) 0 clamp(4.5rem, 7vw, 6rem);
     display: grid;
     grid-template-columns: minmax(280px, 0.72fr) minmax(0, 1.28fr);
@@ -214,6 +245,30 @@ const supportingEntries = collectionEntries.filter((entry) => entry !== featured
   .collection-thread span:nth-child(2) { left: 61%; }
   .collection-thread span:nth-child(3) { right: 0; }
 
+  .opening:has(+ .recent) { padding-bottom: 2.5rem; }
+  .recent {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.72fr) minmax(0, 1.28fr);
+    gap: 0.75rem var(--opening-gap);
+    padding-block: 1.5rem 3rem;
+    border-top: 1px solid rgba(205, 170, 112, 0.18);
+  }
+  .recent h2 { font-size: 1.65rem; letter-spacing: -0.02em; padding-top: 0.65rem; }
+  .recent ul { list-style: none; margin: 0; padding: 0; }
+  .recent li + li { border-top: 1px solid rgba(205, 170, 112, 0.12); }
+  .recent a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding-block: 0.75rem;
+    color: var(--color-text);
+    font: 400 1.35rem/1.2 'Newsreader', Georgia, serif;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+  }
+  .recent .section-kicker { margin: 0; font-family: 'Manrope', sans-serif; }
+  .recent a:is(:hover, :focus-visible) { color: #d6b477; }
+
   .quiet-empty {
     min-height: 470px;
     padding: clamp(2.3rem, 4vw, 3.8rem);
@@ -243,7 +298,7 @@ const supportingEntries = collectionEntries.filter((entry) => entry !== featured
 
 
   @media (max-width: 860px) {
-    .opening { --opening-gap: 2.75rem; }
+    .collection-home { --opening-gap: 2.75rem; }
     .featured-heading { grid-template-columns: 1fr; }
     .review-note { margin-left: 0; }
   }
@@ -251,6 +306,7 @@ const supportingEntries = collectionEntries.filter((entry) => entry !== featured
   @media (max-width: 720px) {
     .section-shell { width: min(100% - 1.5rem, 1120px); }
 
+    .recent { grid-template-columns: 1fr; }
     .opening {
       padding-top: 7.6rem;
       padding-bottom: 4.5rem;
