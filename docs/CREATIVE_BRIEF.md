@@ -379,7 +379,9 @@ Jason approved the existing gold Newsreader headings, reading column and small t
 
 ## Editorial selection & measurement
 
-### Homepage and contact maintenance (approved for preview)
+### Homepage and contact maintenance
+
+On December 31, 2026, Jason approved the hybrid homepage and aligned About contact controls in [PR #27](https://github.com/JLyve/personal-website/pull/27) for merge and production deployment.
 
 **From the collection** stays handpicked for relevance, originality, quality and variety. Keep the Reading lead, supporting Deep Note and excerpts described above. Change these selections by editorial decision only.
 

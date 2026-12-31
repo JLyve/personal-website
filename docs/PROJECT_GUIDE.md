@@ -159,7 +159,7 @@ The owner approved the following public-safe direction on November 17, 2026. Thi
 - Keep the flexible **Field Note**, **Deep Note**, and **Experiment** formats defined in the Editorial Guide.
 - Present professional work through relevant Notes, not through a separate portfolio or “case study” section.
 - Keep Reading and About as separate experiences.
-- Maintain the [curated homepage and automatic discovery list](CREATIVE_BRIEF.md#homepage-and-contact-maintenance-approved-for-preview). After an approved publication, verify the next build updates Recently added while preserving From the collection. No homepage edit is needed for discovery.
+- Jason approved the [hybrid homepage and About contact controls](CREATIVE_BRIEF.md#homepage-and-contact-maintenance) for production on December 31, 2026 in [PR #27](https://github.com/JLyve/personal-website/pull/27). After an approved publication, verify the next build updates Recently added while preserving From the collection. No homepage edit is needed for discovery.
 - Keep all previews search-blocked.
 
 ### Notes collection implementation preview (approved November 30, 2026)
