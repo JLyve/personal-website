@@ -481,8 +481,7 @@ const notesHref = `${base}blog/`;
     letter-spacing: 0.04em;
   }
 
-  .preview-link-label a,
-  a.preview-link-label {
+  .preview-link-label a {
     color: inherit;
     text-underline-offset: 0.24rem;
   }
@@ -491,6 +490,7 @@ const notesHref = `${base}blog/`;
     margin-top: 1.35rem;
     display: flex;
     flex-wrap: wrap;
+    align-items: baseline;
     gap: 1.25rem 2.5rem;
   }
 
@@ -498,11 +498,8 @@ const notesHref = `${base}blog/`;
     background: none;
     border: 0;
     padding: 0;
-    font-family: inherit;
+    appearance: none;
     cursor: pointer;
-    text-decoration: underline;
-    text-underline-offset: 0.24rem;
-    min-height: 24px;
   }
 
   #copy-status:not(:empty) { margin-top: 0.75rem; font-size: 0.85rem; }
@@ -516,9 +513,12 @@ const notesHref = `${base}blog/`;
     border: 1px solid #ccb184;
   }
 
-  .preview-actions .preview-link-label:not([hidden]) {
+  .preview-actions .preview-link-label {
     margin: 0;
-    display: inline-block;
+    font-family: inherit;
+    line-height: max(24px, 1.5em);
+    text-decoration: underline;
+    text-underline-offset: 0.24rem;
   }
 
   .section-action a {
