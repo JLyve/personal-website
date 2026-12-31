@@ -58,7 +58,7 @@ Don't recommend a merge with a required decision missing or conflicting, failed 
 - Keep the website text-first. Images are optional, not mandatory for Notes or homepage cards.
 - Approved future public architecture: Notes is the editorial umbrella for short observations, researched explorations, professional work, and experiments. Reading and About remain separate experiences. Projects is not a separate future content type or public destination.
 - The Notes collection and Projects retirement shipped in PR #19. Preserve the legacy Projects redirects to Notes and keep fixtures out of normal builds.
-- Preserve the collection-first homepage. Curate the strongest Notes, Reading selections, and other approved collection material rather than an automatic latest-post feed. Professional work may appear through relevant Notes; do not create a replacement portfolio or “case study” section without a new approved decision.
+- Preserve the collection-first homepage. Keep **From the collection** handpicked. Build **Recently added** below it from published entries only, following the Creative Brief. Automatic discovery never grants editorial or publication approval. Professional work may appear through relevant Notes; do not create a replacement portfolio or “case study” section without a new approved decision.
 - Do not use “Blog” or “Writings” as public section labels. Use “Notes.” Technical Astro content paths may remain named `blog` until an approved migration.
 - Never fabricate personal stories, quotes, outcomes, research, testimonials, professional credentials, or finished Note content.
 - Placeholder copy must be clearly labeled and must not be deployed as owner-authored publication.

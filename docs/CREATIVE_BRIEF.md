@@ -379,7 +379,13 @@ Jason approved the existing gold Newsreader headings, reading column and small t
 
 ## Editorial selection & measurement
 
-Homepage content is handpicked for relevance to visitor JTBD, originality, quality, variety, freshness. Do not auto-promote every new Note. Strategy need not enforce a publishing schedule.
+### Homepage and contact maintenance (approved for preview)
+
+**From the collection** stays handpicked for relevance, originality, quality and variety. Keep the Reading lead, supporting Deep Note and excerpts described above. Change these selections by editorial decision only.
+
+**Recently added** sits beneath the selection. On each build, omit featured and supporting selections, then show up to three newest published Notes and Reading entries together. Order Notes by `pubDate` and Reading by `dateAdded`, which records collection order only. Show the existing format and linked title in a compact list. Link short Reading annotations directly to their journal entries. Omit unused rows and hide the entire section when empty. Exclude drafts, preview material and examples. Jason must explicitly approve publication before content enters this list.
+
+On About, retain **Email Jason** and its approved destination. Offer **Copy email address** alongside it with accessible confirmation. Reveal a selectable address for manual copying only if automatic copying fails.
 
 Potential indicators: qualified professional interest, engaging related-content exploration, organic discovery, and meaningful returns; set targets only after baseline evidence, not invented KPIs.
 
